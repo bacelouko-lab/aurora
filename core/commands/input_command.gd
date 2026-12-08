@@ -4,7 +4,8 @@
 class_name InputCommand
 extends RefCounted
 
-enum Action { NONE, JUMP, ATTACK, DASH, DODGE, SKILL_1, SKILL_2, SKILL_3, SKILL_4, SPECIAL }
+## Novos valores entram sempre no fim, para nao mudar os numeros dos antigos.
+enum Action { NONE, JUMP, ATTACK, DASH, DODGE, SKILL_1, SKILL_2, SKILL_3, SKILL_4, SPECIAL, DROP }
 
 var frame: int = 0
 var move_x: float = 0.0

@@ -109,7 +109,7 @@ func _process(_delta: float) -> void:
 func _add_help() -> void:
 	var layer := CanvasLayer.new()
 	var help := Label.new()
-	help.text = "Mover: A/D  Pular: Espaco  Descer: S+Espaco  Ataque: J  Dash: K  Esquiva: L\nSkills: U I  Especial: Ç  |  F3 debug  F4 hitboxes  F5 recolocar"
+	help.text = "Mover: A/D  Pular: W  Descer: S  Ataque: Z  Dash: AA/DD  Esquiva: Espaco\nSkills: U I  Especial: Ç  |  F3 debug  F4 hitboxes  F5 recolocar"
 	help.add_theme_font_size_override("font_size", 20)
 	help.add_theme_color_override("font_outline_color", Color.BLACK)
 	help.add_theme_constant_override("outline_size", 6)

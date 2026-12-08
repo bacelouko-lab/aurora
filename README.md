@@ -44,14 +44,15 @@ godot --headless --script res://tools/validate_data.gd
 | Ação | Teclado | Controle |
 | --- | --- | --- |
 | Mover | A/D ou setas | Analógico esquerdo / direcional |
-| Pular | Espaço | A |
-| Auto ataque | J | X |
-| Dash | K | RB |
-| Esquiva | L | B |
+| Pular | W | A |
+| Descer da plataforma | S | Baixo + A |
+| Auto ataque | Z | X |
+| Dash | Toque duplo em A ou D | RB |
+| Esquiva | Espaço | B |
 | Skills 1 a 4 | U, I, O, P | LB + X/Y/A/B |
 | Skill especial | Ç (ABNT2) / ; (US) | RT |
 | Poção HP / MP | 1 / 2 | Direcional cima / baixo |
-| Interagir | W ou seta para cima | Y |
+| Interagir | Y | Y |
 | Menu / Inventário | Esc / Tab | Start / Select |
 | Debug / hitboxes / recolocar monstros | F3 / F4 / F5 | — |
 
@@ -66,10 +67,10 @@ Na sala de testes você controla o personagem provisório (retângulo claro) con
 - **Brutamontes** (roxo): lento, com **super armor** durante o ataque (contorno laranja).
 
 O que testar:
-- Combo do GDD: J → J → U → K → J → L → I.
-- Juggle: U (Corte Ascendente) lança o alvo; pule (Espaço) e continue com J no ar. O alvo fica mais pesado a cada golpe e cai depois do limite.
+- Combo do GDD: Z → Z → U → DD → Z → Espaço → I.
+- Juggle: U (Corte Ascendente) lança o alvo; pule (W) e continue com Z no ar. O alvo fica mais pesado a cada golpe e cai depois do limite.
 - Especial (Ç): só sai com a barra de energia cheia (contorno amarelo no personagem). Enche ao acertar e ao apanhar.
-- Esquiva (L) tem invencibilidade; durante a recarga ela gasta 25 de energia.
+- Esquiva (Espaço) tem invencibilidade; durante a recarga ela gasta 25 de energia.
 - F4 mostra as hitboxes.
 
 Todos os números (frame data, velocidades, dano) estão em `data/combat/` e `data/enemies/`.

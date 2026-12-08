@@ -1,9 +1,16 @@
 ## Le teclado e controle e monta o InputCommand do quadro.
-## No controle, segurar LB transforma X/Y/A/B nas skills 1 a 4.
+## Teclado: toque duplo em A ou D = dash; S = descer da plataforma.
+## Controle: RB = dash; baixo + A = descer; segurar LB transforma X/Y/A/B
+## nas skills 1 a 4.
 class_name PlayerInput
 extends RefCounted
 
 const A := InputCommand.Action
+## Janela do toque duplo, em milissegundos.
+const DOUBLE_TAP_MS := 250
+
+var _last_tap_dir: float = 0.0
+var _last_tap_ms: int = -10000
 
 
 func build() -> InputCommand:
@@ -27,7 +34,34 @@ func build() -> InputCommand:
 	_add_if(cmd, &"skill_3", A.SKILL_3)
 	_add_if(cmd, &"skill_4", A.SKILL_4)
 	_add_if(cmd, &"special", A.SPECIAL)
+	if _keyboard():
+		_check_double_tap(cmd)
+		_add_if(cmd, &"move_down", A.DROP)
 	return cmd
+
+
+func _check_double_tap(cmd: InputCommand) -> void:
+	var dir := 0.0
+	if Input.is_action_just_pressed(&"move_left"):
+		dir = -1.0
+	elif Input.is_action_just_pressed(&"move_right"):
+		dir = 1.0
+	if dir != 0.0 and register_tap(dir, Time.get_ticks_msec()) and not cmd.has(A.DASH):
+		cmd.pressed.append(A.DASH)
+
+
+## Registra um toque de direcao. Retorna true se completou um toque duplo.
+func register_tap(dir: float, now_ms: int) -> bool:
+	if dir == _last_tap_dir and now_ms - _last_tap_ms <= DOUBLE_TAP_MS:
+		_last_tap_ms = -10000
+		return true
+	_last_tap_dir = dir
+	_last_tap_ms = now_ms
+	return false
+
+
+func _keyboard() -> bool:
+	return InputRouter.current_device == InputRouter.Device.KEYBOARD
 
 
 func _add_if(cmd: InputCommand, action: StringName, value: InputCommand.Action) -> void:

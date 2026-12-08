@@ -4,6 +4,9 @@
 ## As teclas usam physical_keycode: a posicao fisica da tecla, entao o mapa
 ## funciona igual em teclados ABNT2 e US (ex.: "Ç" no ABNT2 = ";" no US).
 ##
+## Teclado: W pula, S desce da plataforma, Espaco esquiva, Z ataca,
+## toque duplo em A/D da dash, Y interage.
+##
 ## Skills no controle: segurar LB (acao "skill_modifier") + X/Y/A/B.
 ## A combinacao e resolvida pelo gameplay (M1), nao aqui.
 extends Node
@@ -19,12 +22,13 @@ const DEADZONE := 0.25
 const DEFAULTS := {
 	&"move_left": [["key", KEY_A], ["key", KEY_LEFT], ["joy_button", JOY_BUTTON_DPAD_LEFT], ["joy_axis", JOY_AXIS_LEFT_X, -1.0]],
 	&"move_right": [["key", KEY_D], ["key", KEY_RIGHT], ["joy_button", JOY_BUTTON_DPAD_RIGHT], ["joy_axis", JOY_AXIS_LEFT_X, 1.0]],
-	&"move_up": [["key", KEY_W], ["key", KEY_UP], ["joy_axis", JOY_AXIS_LEFT_Y, -1.0]],
+	&"move_up": [["key", KEY_UP], ["joy_axis", JOY_AXIS_LEFT_Y, -1.0]],
 	&"move_down": [["key", KEY_S], ["key", KEY_DOWN], ["joy_axis", JOY_AXIS_LEFT_Y, 1.0]],
-	&"jump": [["key", KEY_SPACE], ["joy_button", JOY_BUTTON_A]],
-	&"attack": [["key", KEY_J], ["joy_button", JOY_BUTTON_X]],
-	&"dash": [["key", KEY_K], ["joy_button", JOY_BUTTON_RIGHT_SHOULDER]],
-	&"dodge": [["key", KEY_L], ["joy_button", JOY_BUTTON_B]],
+	&"jump": [["key", KEY_W], ["joy_button", JOY_BUTTON_A]],
+	&"attack": [["key", KEY_Z], ["joy_button", JOY_BUTTON_X]],
+	## No teclado o dash tambem sai com toque duplo em A ou D (PlayerInput).
+	&"dash": [["joy_button", JOY_BUTTON_RIGHT_SHOULDER]],
+	&"dodge": [["key", KEY_SPACE], ["joy_button", JOY_BUTTON_B]],
 	&"skill_1": [["key", KEY_U]],
 	&"skill_2": [["key", KEY_I]],
 	&"skill_3": [["key", KEY_O]],
@@ -33,7 +37,7 @@ const DEFAULTS := {
 	&"special": [["key", KEY_SEMICOLON], ["joy_axis", JOY_AXIS_TRIGGER_RIGHT, 1.0]],
 	&"potion_hp": [["key", KEY_1], ["joy_button", JOY_BUTTON_DPAD_UP]],
 	&"potion_mp": [["key", KEY_2], ["joy_button", JOY_BUTTON_DPAD_DOWN]],
-	&"interact": [["key", KEY_W], ["key", KEY_UP], ["joy_button", JOY_BUTTON_Y]],
+	&"interact": [["key", KEY_Y], ["joy_button", JOY_BUTTON_Y]],
 	&"menu": [["key", KEY_ESCAPE], ["joy_button", JOY_BUTTON_START]],
 	&"inventory": [["key", KEY_TAB], ["joy_button", JOY_BUTTON_BACK]],
 	&"debug_toggle": [["key", KEY_F3]],

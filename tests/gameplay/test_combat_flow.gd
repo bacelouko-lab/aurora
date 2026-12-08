@@ -125,3 +125,15 @@ func test_special_requires_full_energy() -> void:
 	await wait_physics_frames(10)
 	assert_eq(_player.state, Player.State.ATTACK)
 	assert_true(_player.energy.is_empty(), "o especial gasta a barra inteira")
+
+
+func test_drop_through_platform() -> void:
+	var platform := LevelGeometry.new()
+	platform.platforms = [Rect2(-200, -300, 400, 24)]
+	_root.add_child(platform)
+	_player.position = Vector2(0, -305)
+	await wait_physics_frames(20)
+	assert_true(_player.is_on_floor(), "deve estar em pe na plataforma")
+	_input.timeline = {_input.frame + 2: [A.DROP]}
+	await wait_physics_frames(40)
+	assert_gt(_player.position.y, -100.0, "deve ter descido da plataforma")

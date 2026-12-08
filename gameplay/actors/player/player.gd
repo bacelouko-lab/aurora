@@ -14,7 +14,7 @@ const BODY_SIZE := Vector2(56, 110)
 const GROUND_CHAIN: Array[StringName] = [&"attack.sword_ground_1", &"attack.sword_ground_2", &"attack.sword_ground_3"]
 const AIR_CHAIN: Array[StringName] = [&"attack.sword_air_1", &"attack.sword_air_2"]
 ## Ordem de prioridade para escolher qual acao vai para o buffer.
-const BUFFER_ORDER: Array[InputCommand.Action] = [A.SPECIAL, A.DODGE, A.DASH, A.SKILL_1, A.SKILL_2, A.SKILL_3, A.SKILL_4, A.ATTACK, A.JUMP]
+const BUFFER_ORDER: Array[InputCommand.Action] = [A.SPECIAL, A.DODGE, A.DASH, A.SKILL_1, A.SKILL_2, A.SKILL_3, A.SKILL_4, A.ATTACK, A.JUMP, A.DROP]
 const CHAIN_RESET_FRAMES := 30
 const ATTACK_AIR_GRAVITY := 0.35
 const OUT_OF_COMBAT_FRAMES := 300
@@ -215,6 +215,7 @@ func _try_buffered() -> bool:
 func _try_action(action: InputCommand.Action) -> bool:
 	match action:
 		A.JUMP: return _try_jump()
+		A.DROP: return _try_drop()
 		A.ATTACK: return _try_auto_attack()
 		A.DASH: return _try_dash()
 		A.DODGE: return _try_dodge()
@@ -251,16 +252,24 @@ func _can_start(priority: CancelRules.Priority) -> bool:
 func _try_jump() -> bool:
 	if not _can_start(P.AUTO):
 		return false
-	if _cmd.down_held and is_on_floor() and _standing_on_platform():
-		_drop_frames = 14
-		set_collision_mask_value(2, false)
-		position.y += 2.0
+	if _cmd.down_held and _try_drop():
 		return true
 	if not (is_on_floor() or _coyote > 0):
 		return false
 	_leave_current_action()
 	velocity.y = -move.jump_velocity
 	_coyote = 0
+	return true
+
+
+## Desce de uma plataforma fina (S no teclado; baixo + A no controle).
+func _try_drop() -> bool:
+	if not _can_start(P.AUTO) or not is_on_floor() or not _standing_on_platform():
+		return false
+	_leave_current_action()
+	_drop_frames = 14
+	set_collision_mask_value(2, false)
+	position.y += 2.0
 	return true
 
 
