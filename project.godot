@@ -1,0 +1,63 @@
+; Project Aurora - Action RPG 2D
+; Configuracao do projeto Godot. Edite pelo editor sempre que possivel.
+
+config_version=5
+
+[application]
+
+config/name="Project Aurora"
+config/description="Action RPG 2D side-scroll."
+config/version="0.0.1"
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[autoload]
+
+EventBus="*res://core/autoload/event_bus.gd"
+Settings="*res://core/autoload/settings.gd"
+DataRegistry="*res://core/autoload/data_registry.gd"
+GameState="*res://core/autoload/game_state.gd"
+InputRouter="*res://core/autoload/input_router.gd"
+SceneRouter="*res://core/autoload/scene_router.gd"
+DebugOverlay="*res://presentation/debug/debug_overlay.gd"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/unused_variable=1
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_2="platform"
+2d_physics/layer_3="player"
+2d_physics/layer_4="enemy"
+2d_physics/layer_5="player_hitbox"
+2d_physics/layer_6="enemy_hitbox"
+2d_physics/layer_7="player_hurtbox"
+2d_physics/layer_8="enemy_hurtbox"
+2d_physics/layer_9="pickup"
+
+[physics]
+
+common/physics_ticks_per_second=60
+common/max_physics_steps_per_frame=8
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/canvas_textures/default_texture_filter=1

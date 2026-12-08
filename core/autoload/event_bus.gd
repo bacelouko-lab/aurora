@@ -1,0 +1,26 @@
+## Barramento de eventos global.
+## Sistemas desacoplados se comunicam por aqui: quem produz um evento nao
+## conhece quem o consome. Ex.: o combate emite damage_dealt e a apresentacao
+## mostra o numero de dano.
+extends Node
+
+# Combate
+signal damage_dealt(attacker: Node, target: Node, amount: int, is_crit: bool)
+signal actor_died(actor: Node)
+
+# Progressao
+signal exp_gained(amount: int, source: StringName)
+signal level_up(new_level: int)
+
+# Itens e economia
+signal item_dropped(item_id: StringName, position: Vector2)
+signal item_picked(item_id: StringName)
+signal gold_changed(new_amount: int, delta: int, source: StringName)
+
+# Mundo
+signal area_entered(map_id: StringName, area_id: StringName)
+signal map_unlocked(map_id: StringName)
+
+# Sistema
+signal input_device_changed(device: int)
+signal data_loaded(count: int)

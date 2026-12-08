@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  test:
+    name: Testes e validacao de dados
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Instalar Godot
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+      - name: Importar projeto
+        run: godot --headless --import
+      - name: Validar dados
+        run: godot --headless --script res://tools/validate_data.gd
+      - name: Rodar testes (GUT)
+        run: godot --headless -s addons/gut/gut_cmdln.gd -gconfig=res://.gutconfig.json
+      - name: Iniciar o jogo (smoke test)
+        run: godot --headless --quit-after 180
+
+  export:
+    name: Exportar builds
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Instalar Godot e templates de exportacao
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+          curl -sSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$dest"
+          unzip -q -j templates.tpz 'templates/linux_release.x86_64' 'templates/windows_release_x86_64.exe' 'templates/version.txt' -d "$dest"
+      - name: Importar projeto
+        run: godot --headless --import
+      - name: Exportar Windows e Linux
+        run: |
+          mkdir -p build/windows build/linux
+          godot --headless --export-release "Windows Desktop" build/windows/Aurora.exe
+          godot --headless --export-release "Linux" build/linux/Aurora.x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-windows
+          path: build/windows/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-linux
+          path: build/linux/
