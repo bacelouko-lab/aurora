@@ -11,9 +11,8 @@ Action RPG 2D side-scroll para PC (Steam), feito em **Godot 4.7**. Lança offlin
 ## Como abrir
 
 1. Instale o [Godot 4.7.2](https://godotengine.org/download) (versão padrão, não a .NET).
-2. Instale o [Git LFS](https://git-lfs.com) e rode `git lfs install` uma vez.
-3. Clone o repositório e abra a pasta no Godot (Importar → `project.godot`).
-4. Aperte F5. O jogo abre na sala de testes. F3 mostra/esconde o overlay de debug.
+2. Clone o repositório e abra a pasta no Godot (Importar → `project.godot`).
+3. Aperte F5. O jogo abre na sala de testes. F3 mostra/esconde o overlay de debug.
 
 ## Comandos úteis
 
