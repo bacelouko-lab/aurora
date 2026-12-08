@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.sword_ground_2"
+name_key = "ATTACK_SWORD_GROUND_2"
+kind = 0
+startup = 5
+active = 3
+recovery = 13
+cancel_from = 9
+damage_scale = 1.1
+hitstun = 18
+push = Vector2(90, 0)
+lunge = Vector2(160, 0)
+hitstop = 3

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.training_dummy"
+name_key = "ENEMY_TRAINING_DUMMY"
+max_hp = 99999.0
+behavior = 0
+body_size = Vector2(80, 150)
+color = Color(0.85, 0.65, 0.35, 1)
+regen_when_idle = true
+knockback_scale = 0.7

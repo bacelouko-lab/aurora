@@ -22,6 +22,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"debug_toggle"):
 		visible = not visible
 		return
+	if event.is_action_pressed(&"debug_hitboxes"):
+		HitboxComponent.debug_draw = not HitboxComponent.debug_draw
 	for action: StringName in InputRouter.DEFAULTS:
 		if event.is_action_pressed(action):
 			_last_action = action
@@ -39,5 +41,13 @@ func _process(_delta: float) -> void:
 		"Dispositivo: %s" % device,
 		"Ultima acao: %s" % _last_action,
 		"Dados: %d definicoes, %d erros" % [DataRegistry.count(), DataRegistry.load_errors.size()],
-		"F3: esconder",
+		_player_line(),
+		"F3: esconder | F4: hitboxes (%s) | F5: recolocar" % ("on" if HitboxComponent.debug_draw else "off"),
 	])
+
+
+func _player_line() -> String:
+	var p := get_tree().get_first_node_in_group(&"player") as Player
+	if p == null:
+		return "Jogador: -"
+	return "Jogador: %s quadro %d | vel (%.0f, %.0f)" % [Player.State.keys()[p.state], p.state_frame, p.velocity.x, p.velocity.y]

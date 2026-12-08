@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.enemy_brute_smash"
+name_key = "ATTACK_ENEMY_BRUTE_SMASH"
+kind = 3
+startup = 36
+active = 6
+recovery = 40
+cancel_from = 82
+damage_scale = 2.0
+reaction = 3
+hitstun = 30
+push = Vector2(380, -320)
+hitstop = 7
+energy_gain = 0.0
+hitbox_size = Vector2(170, 110)
+hitbox_offset = Vector2(85, -60)

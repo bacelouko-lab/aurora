@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.test_slime"
+name_key = "ENEMY_TEST_SLIME"
+max_hp = 260.0
+attack = 8.0
+move_speed = 150.0
+attack_id = &"attack.enemy_slime_tackle"
+body_size = Vector2(90, 80)
+color = Color(0.55, 0.8, 0.45, 1)

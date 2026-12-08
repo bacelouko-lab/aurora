@@ -37,6 +37,8 @@ const DEFAULTS := {
 	&"menu": [["key", KEY_ESCAPE], ["joy_button", JOY_BUTTON_START]],
 	&"inventory": [["key", KEY_TAB], ["joy_button", JOY_BUTTON_BACK]],
 	&"debug_toggle": [["key", KEY_F3]],
+	&"debug_hitboxes": [["key", KEY_F4]],
+	&"debug_respawn": [["key", KEY_F5]],
 }
 
 var current_device: Device = Device.KEYBOARD
@@ -143,6 +145,15 @@ func get_prompt(action: StringName) -> String:
 		var pad := _is_gamepad_event(ev)
 		if pad == (current_device == Device.GAMEPAD):
 			if ev is InputEventKey:
-				return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical((ev as InputEventKey).physical_keycode))
+				return _key_label((ev as InputEventKey).physical_keycode)
 			return ev.as_text()
 	return "?"
+
+
+## Nome da tecla no layout do jogador (ex.: "Ç" no ABNT2). Sem tela
+## (testes, servidor), usa o nome da tecla fisica.
+func _key_label(physical: Key) -> String:
+	var keycode := physical
+	if DisplayServer.get_name() != "headless":
+		keycode = DisplayServer.keyboard_get_keycode_from_physical(physical)
+	return OS.get_keycode_string(keycode)

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.test_brute"
+name_key = "ENEMY_TEST_BRUTE"
+max_hp = 600.0
+attack = 14.0
+defense = 20.0
+move_speed = 110.0
+attack_range = 150.0
+attack_cooldown = 2.4
+attack_id = &"attack.enemy_brute_smash"
+super_armor_when_attacking = true
+knockback_scale = 0.5
+body_size = Vector2(130, 170)
+color = Color(0.7, 0.45, 0.75, 1)

@@ -7,6 +7,8 @@ extends Node
 # Combate
 signal damage_dealt(attacker: Node, target: Node, amount: int, is_crit: bool)
 signal actor_died(actor: Node)
+signal hit_landed(attacker: Node, target: Node, attack: AttackData)
+signal combo_changed(hits: int)
 
 # Progressao
 signal exp_gained(amount: int, source: StringName)
@@ -20,6 +22,9 @@ signal gold_changed(new_amount: int, delta: int, source: StringName)
 # Mundo
 signal area_entered(map_id: StringName, area_id: StringName)
 signal map_unlocked(map_id: StringName)
+
+# Camera e efeitos
+signal camera_shake(intensity: float, frames: int)
 
 # Sistema
 signal input_device_changed(device: int)

@@ -12,7 +12,7 @@ Action RPG 2D side-scroll para PC (Steam), feito em **Godot 4.7**. Lança offlin
 
 1. Instale o [Godot 4.7.2](https://godotengine.org/download) (versão padrão, não a .NET).
 2. Clone o repositório e abra a pasta no Godot (Importar → `project.godot`).
-3. Aperte F5. O jogo abre na sala de testes. F3 mostra/esconde o overlay de debug.
+3. Aperte F5. O jogo abre na sala de testes do combate.
 
 ## Comandos úteis
 
@@ -53,6 +53,24 @@ godot --headless --script res://tools/validate_data.gd
 | Poção HP / MP | 1 / 2 | Direcional cima / baixo |
 | Interagir | W ou seta para cima | Y |
 | Menu / Inventário | Esc / Tab | Start / Select |
-| Debug | F3 | — |
+| Debug / hitboxes / recolocar monstros | F3 / F4 / F5 | — |
 
 As teclas usam a posição física, então funcionam igual em teclados ABNT2 e US.
+
+## Estado atual: M1 (protótipo de combate)
+
+Na sala de testes você controla o personagem provisório (retângulo claro) contra:
+
+- **Boneco de dano** (laranja): não ataca, regenera, mostra dano total e DPS.
+- **Slimes de teste** (verdes): patrulham, perseguem e dão uma investida telegrafada (piscam antes).
+- **Brutamontes** (roxo): lento, com **super armor** durante o ataque (contorno laranja).
+
+O que testar:
+- Combo do GDD: J → J → U → K → J → L → I.
+- Juggle: U (Corte Ascendente) lança o alvo; pule (Espaço) e continue com J no ar. O alvo fica mais pesado a cada golpe e cai depois do limite.
+- Especial (Ç): só sai com a barra de energia cheia (contorno amarelo no personagem). Enche ao acertar e ao apanhar.
+- Esquiva (L) tem invencibilidade; durante a recarga ela gasta 25 de energia.
+- F4 mostra as hitboxes.
+
+Todos os números (frame data, velocidades, dano) estão em `data/combat/` e `data/enemies/`.
+Para gerar imagens de um combo roteirizado: `godot --rendering-driver opengl3 --script res://tools/capture_combat.gd`.

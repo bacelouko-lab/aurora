@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.special_fury_blade"
+name_key = "ATTACK_SPECIAL_FURY_BLADE"
+kind = 2
+startup = 10
+active = 30
+recovery = 16
+cancel_from = 56
+hits = 6
+damage_scale = 0.9
+reaction = 0
+hitstun = 26
+push = Vector2(40, -160)
+hitstop = 3
+energy_gain = 0.0
+hitbox_size = Vector2(220, 140)
+hitbox_offset = Vector2(70, -70)
+energy_cost = 100.0
