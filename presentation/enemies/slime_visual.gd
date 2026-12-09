@@ -31,6 +31,7 @@ func _init(p_enemy: Node2D = null) -> void:
 func _ready() -> void:
 	for n: String in ["corpo", "folha", "olhos_abertos", "olhos_fechados", "olhos_tontos", "boca_aberta", "boca_sorriso"]:
 		_tex[n] = load(DIR + n + ".png") as Texture2D
+	add_child(ContactShadow.new(Vector2(40, 8)))
 	_root.scale = Vector2(ART_SCALE, ART_SCALE)
 	_root.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_root)

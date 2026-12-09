@@ -116,9 +116,9 @@ func _build_ground() -> void:
 	var strip := _tex(TILES + "chao_solido_meio_repetivel.png")
 	var dirt := _tex(TILES + "terra_preenchimento.png")
 	var strip_h := strip.get_height() * ART_SCALE
-	# Na arte (2x) as folhas ocupam ~18 px acima do contorno e a grama vem logo
-	# abaixo; o pe deve afundar uns 5 px na grama.
-	var top := GROUND_Y - 16.0
+	# Na arte (2x) as folhas ocupam ~18 px acima do contorno e a faixa de grama
+	# vem logo abaixo; o pe pisa no meio da grama (~11 px abaixo do contorno).
+	var top := GROUND_Y - 20.0
 	_tiled(dirt, Rect2(-200, top + strip_h - 6.0, WIDTH + 400, 700), DIRT_SCALE, -6)
 	_tiled(strip, Rect2(-200, top, WIDTH + 400, strip_h), ART_SCALE, -5)
 	# Degrade suave na emenda entre a faixa e a terra.
@@ -157,7 +157,7 @@ func _mushroom_top() -> float:
 
 func _build_platforms() -> void:
 	for p: Vector2 in WOOD:
-		_prop("plataforma_madeira", Vector2(p.x, p.y - 14.0), false, -3)
+		_prop("plataforma_madeira", Vector2(p.x, p.y - 18.0), false, -3)
 	for x: float in MUSHROOMS:
 		var tex := _tex(TILES + "cogumelo_plataforma.png")
 		_prop("cogumelo_plataforma", Vector2(x - tex.get_width() * ART_SCALE / 2.0, GROUND_Y + 4.0), true, -3)

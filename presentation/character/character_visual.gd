@@ -92,6 +92,7 @@ func _init(p_player: Node2D = null) -> void:
 
 
 func _ready() -> void:
+	add_child(ContactShadow.new(Vector2(34, 8)))
 	_rig.scale = Vector2(ART_SCALE, ART_SCALE)
 	_rig.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(_rig)
