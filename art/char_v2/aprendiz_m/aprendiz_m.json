@@ -1,14 +1,15 @@
 {
  "personagem": "aprendiz_m",
  "celula": [
-  274,
-  415
+  472,
+  414
  ],
  "pivo": [
-  137,
-  407
+  236,
+  406
  ],
  "escala_2x": true,
+ "olha_para": "direita",
  "animacoes": {
   "parado": {
    "arquivo": "aprendiz_m_parado.png",
@@ -18,59 +19,79 @@
    "quadro_acerto": null,
    "ancoras": [
     {
-     "mao": null,
      "cabeca": {
-      "x": 132,
-      "y": 65,
+      "x": 232,
+      "y": 58,
       "angulo": 0
      },
      "costas": {
-      "x": 121,
-      "y": 142,
+      "x": 220,
+      "y": 143,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 214,
+      "y": 254,
+      "angulo": 70,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 130,
-      "y": 63,
+      "x": 231,
+      "y": 60,
       "angulo": 0
      },
      "costas": {
-      "x": 122,
-      "y": 140,
+      "x": 221,
+      "y": 141,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 214,
+      "y": 254,
+      "angulo": 70,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 130,
-      "y": 63,
+      "x": 230,
+      "y": 56,
       "angulo": 0
      },
      "costas": {
-      "x": 122,
-      "y": 140,
+      "x": 220,
+      "y": 141,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 214,
+      "y": 254,
+      "angulo": 70,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 131,
-      "y": 65,
+      "x": 232,
+      "y": 62,
       "angulo": 0
      },
      "costas": {
-      "x": 121,
-      "y": 142,
+      "x": 220,
+      "y": 143,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 214,
+      "y": 254,
+      "angulo": 70,
+      "frente": true
      }
     }
    ]
@@ -83,115 +104,155 @@
    "quadro_acerto": null,
    "ancoras": [
     {
-     "mao": null,
      "cabeca": {
-      "x": 140,
-      "y": 136,
+      "x": 245,
+      "y": 93,
       "angulo": 0
      },
      "costas": {
-      "x": 132,
-      "y": 193,
+      "x": 228,
+      "y": 165,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 288,
+      "y": 194,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 141,
-      "y": 144,
+      "x": 245,
+      "y": 101,
       "angulo": 0
      },
      "costas": {
-      "x": 131,
-      "y": 199,
+      "x": 228,
+      "y": 171,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 250,
+      "y": 242,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 138,
-      "y": 133,
+      "x": 185,
+      "y": 327,
       "angulo": 0
      },
      "costas": {
-      "x": 130,
-      "y": 191,
+      "x": 225,
+      "y": 163,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 272,
+      "y": 216,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 141,
-      "y": 129,
+      "x": 245,
+      "y": 83,
       "angulo": 0
      },
      "costas": {
-      "x": 114,
-      "y": 187,
+      "x": 208,
+      "y": 158,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 296,
+      "y": 170,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 140,
-      "y": 143,
+      "x": 244,
+      "y": 101,
       "angulo": 0
      },
      "costas": {
-      "x": 133,
-      "y": 198,
+      "x": 230,
+      "y": 170,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 280,
+      "y": 236,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 143,
-      "y": 148,
+      "x": 247,
+      "y": 108,
       "angulo": 0
      },
      "costas": {
-      "x": 138,
-      "y": 202,
+      "x": 235,
+      "y": 175,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 262,
+      "y": 262,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 140,
-      "y": 133,
+      "x": 244,
+      "y": 89,
       "angulo": 0
      },
      "costas": {
-      "x": 124,
-      "y": 191,
+      "x": 215,
+      "y": 162,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 290,
+      "y": 196,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 142,
-      "y": 130,
+      "x": 246,
+      "y": 83,
       "angulo": 0
      },
      "costas": {
-      "x": 113,
-      "y": 187,
+      "x": 207,
+      "y": 158,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 298,
+      "y": 166,
+      "angulo": -30,
+      "frente": true
      }
     }
    ]
@@ -204,45 +265,60 @@
    "quadro_acerto": null,
    "ancoras": [
     {
-     "mao": null,
      "cabeca": {
-      "x": 155,
-      "y": 159,
+      "x": 258,
+      "y": 148,
       "angulo": 0
      },
      "costas": {
-      "x": 136,
-      "y": 209,
+      "x": 235,
+      "y": 201,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 142,
+      "y": 246,
+      "angulo": 160,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 134,
-      "y": 159,
+      "x": 234,
+      "y": 148,
       "angulo": 0
      },
      "costas": {
-      "x": 116,
-      "y": 210,
+      "x": 214,
+      "y": 202,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 288,
+      "y": 226,
+      "angulo": -30,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 136,
-      "y": 163,
+      "x": 236,
+      "y": 153,
       "angulo": 0
      },
      "costas": {
-      "x": 116,
-      "y": 213,
+      "x": 213,
+      "y": 206,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 286,
+      "y": 246,
+      "angulo": -30,
+      "frente": true
      }
     }
    ]
@@ -255,17 +331,22 @@
    "quadro_acerto": null,
    "ancoras": [
     {
-     "mao": null,
      "cabeca": {
-      "x": 135,
-      "y": 130,
+      "x": 239,
+      "y": 114,
       "angulo": 0
      },
      "costas": {
-      "x": 125,
-      "y": 185,
+      "x": 224,
+      "y": 176,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 284,
+      "y": 218,
+      "angulo": -30,
+      "frente": true
      }
     }
    ]
@@ -278,34 +359,810 @@
    "quadro_acerto": null,
    "ancoras": [
     {
-     "mao": null,
      "cabeca": {
-      "x": 145,
-      "y": 160,
+      "x": 246,
+      "y": 149,
       "angulo": 0
      },
      "costas": {
-      "x": 120,
-      "y": 209,
+      "x": 219,
+      "y": 201,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 228,
+      "y": 278,
+      "angulo": 45,
+      "frente": true
      }
     },
     {
-     "mao": null,
      "cabeca": {
-      "x": 138,
-      "y": 94,
+      "x": 237,
+      "y": 76,
       "angulo": 0
      },
      "costas": {
-      "x": 123,
-      "y": 164,
+      "x": 220,
+      "y": 155,
       "angulo": 0,
       "frente": false
+     },
+     "mao": {
+      "x": 214,
+      "y": 240,
+      "angulo": 70,
+      "frente": true
      }
     }
    ]
+  },
+  "ataque1": {
+   "arquivo": "aprendiz_m_ataque1.png",
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 245,
+      "y": 92,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 161,
+      "y": 165,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 177,
+      "y": 148,
+      "angulo": -100,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 251,
+      "y": 102,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 194,
+      "y": 172,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 342,
+      "y": 171,
+      "angulo": 0,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 254,
+      "y": 127,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 179,
+      "y": 186,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 321,
+      "y": 250,
+      "angulo": 35,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 232,
+      "y": 96,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 192,
+      "y": 165,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 257,
+      "y": 224,
+      "angulo": -45,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "ataque2": {
+   "arquivo": "aprendiz_m_ataque2.png",
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 126,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 210,
+      "y": 183,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 277,
+      "y": 221,
+      "angulo": 0,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 212,
+      "y": 118,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 206,
+      "y": 179,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 297,
+      "y": 152,
+      "angulo": -30,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 185,
+      "y": 107,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 185,
+      "y": 173,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 289,
+      "y": 103,
+      "angulo": -50,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 203,
+      "y": 122,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 172,
+      "y": 179,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 242,
+      "y": 229,
+      "angulo": -45,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "ataque3": {
+   "arquivo": "aprendiz_m_ataque3.png",
+   "quadros": 5,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 2,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 210,
+      "y": 356,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 190,
+      "y": 220,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 201,
+      "y": 149,
+      "angulo": -90,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 230,
+      "y": 126,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 190,
+      "y": 190,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 165,
+      "y": 113,
+      "angulo": -100,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 238,
+      "y": 156,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 174,
+      "y": 199,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 289,
+      "y": 116,
+      "angulo": -45,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 272,
+      "y": 206,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 177,
+      "y": 237,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 289,
+      "y": 355,
+      "angulo": 60,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 226,
+      "y": 121,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 194,
+      "y": 179,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 274,
+      "y": 231,
+      "angulo": -45,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "ataque_ar": {
+   "arquivo": "aprendiz_m_ataque_ar.png",
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 250,
+      "y": 142,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 171,
+      "y": 194,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 177,
+      "y": 188,
+      "angulo": -110,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 242,
+      "y": 154,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 218,
+      "y": 201,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 293,
+      "y": 280,
+      "angulo": 35,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 179,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 185,
+      "y": 221,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 271,
+      "y": 333,
+      "angulo": 60,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 223,
+      "y": 144,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 194,
+      "y": 194,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 257,
+      "y": 247,
+      "angulo": -45,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "dash": {
+   "arquivo": "aprendiz_m_dash.png",
+   "quadros": 4,
+   "fps": 14,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 258,
+      "y": 193,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 212,
+      "y": 231,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 157,
+      "y": 264,
+      "angulo": 160,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 263,
+      "y": 212,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 154,
+      "y": 245,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 151,
+      "y": 255,
+      "angulo": 170,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 266,
+      "y": 216,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 149,
+      "y": 245,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 151,
+      "y": 255,
+      "angulo": 170,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 231,
+      "y": 222,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 191,
+      "y": 230,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 136,
+      "y": 269,
+      "angulo": 145,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "esquiva": {
+   "arquivo": "aprendiz_m_esquiva.png",
+   "quadros": 5,
+   "fps": 14,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 265,
+      "y": 249,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 147,
+      "y": 271,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 176,
+      "y": 253,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 124,
+      "y": 266,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 116,
+      "y": 301,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 90,
+      "y": 293,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 127,
+      "y": 365,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 119,
+      "y": 281,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 195,
+      "y": 178,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 156,
+      "y": 220,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "dano": {
+   "arquivo": "aprendiz_m_dano.png",
+   "quadros": 2,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 199,
+      "y": 87,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 222,
+      "y": 161,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 334,
+      "y": 168,
+      "angulo": -30,
+      "frente": true
+     }
+    },
+    {
+     "cabeca": {
+      "x": 216,
+      "y": 87,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 226,
+      "y": 158,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": {
+      "x": 322,
+      "y": 188,
+      "angulo": -30,
+      "frente": true
+     }
+    }
+   ]
+  },
+  "derrubado": {
+   "arquivo": "aprendiz_m_derrubado.png",
+   "quadros": 3,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 196,
+      "y": 158,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 184,
+      "y": 204,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 176,
+      "y": 281,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 137,
+      "y": 290,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 192,
+      "y": 360,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 159,
+      "y": 340,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "levantar": {
+   "arquivo": "aprendiz_m_levantar.png",
+   "quadros": 4,
+   "fps": 8,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 234,
+      "y": 270,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 186,
+      "y": 277,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 249,
+      "y": 238,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 208,
+      "y": 258,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 294,
+      "y": 223,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 270,
+      "y": 250,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 212,
+      "y": 98,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 178,
+      "y": 170,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "morte": {
+   "arquivo": "aprendiz_m_morte.png",
+   "quadros": 5,
+   "fps": 8,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 201,
+      "y": 138,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 187,
+      "y": 190,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 209,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 202,
+      "y": 240,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 228,
+      "y": 266,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 185,
+      "y": 277,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 260,
+      "y": 340,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 211,
+      "y": 323,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 306,
+      "y": 352,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 258,
+      "y": 331,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
   }
- }
+ },
+ "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo."
 }

@@ -67,6 +67,8 @@ var _chain_air := false
 var _chain_timer: int = 0
 var _cooldowns: Dictionary = {}   # StringName -> segundos restantes
 var _stun_frames: int = 0
+## O ultimo golpe recebido derruba (knockdown ou lancamento).
+var _knocked := false
 var _combat_frames: int = OUT_OF_COMBAT_FRAMES
 var _hitbox: HitboxComponent
 var _spawn: Vector2
@@ -448,6 +450,7 @@ func on_hit(info: HitInfo) -> bool:
 	_leave_current_action()
 	state = State.HITSTUN
 	_stun_frames = info.attack.hitstun
+	_knocked = info.attack.reaction in [AttackData.Reaction.KNOCKDOWN, AttackData.Reaction.LAUNCH]
 	if info.attack.reaction == AttackData.Reaction.KNOCKDOWN:
 		_stun_frames += 20
 	velocity = info.pushed()
@@ -577,6 +580,11 @@ func current_attack_id() -> StringName:
 
 
 ## Ataque em andamento (null fora de ataque). Usado pelo visual.
+## Caido por um golpe forte (o visual mostra derrubado e depois levantar).
+func is_knocked_down() -> bool:
+	return state == State.HITSTUN and _knocked
+
+
 func current_attack() -> AttackData:
 	return _attack if state == State.ATTACK else null
 
