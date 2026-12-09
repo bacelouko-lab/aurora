@@ -6,6 +6,7 @@ const SCENES := {
 	&"boot": "res://scenes/boot/boot.tscn",
 	&"training_room": "res://scenes/dev/training_room.tscn",
 	&"map_01": "res://scenes/maps/map_01.tscn",
+	&"map_01_boss": "res://scenes/maps/map_01_boss.tscn",
 }
 
 var current_scene_id: StringName = &""

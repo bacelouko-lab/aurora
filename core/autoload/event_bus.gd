@@ -12,6 +12,13 @@ signal player_died(exp_lost: int)
 signal hit_landed(attacker: Node, target: Node, attack: AttackData)
 signal attack_missed(attacker: Node, target: Node)
 signal combo_changed(hits: int)
+## Um projetil apareceu (a apresentacao coloca o visual).
+signal projectile_spawned(projectile: Node2D)
+## Um projetil acabou (acertou, bateu no chao ou expirou).
+signal projectile_ended(visual_id: StringName, position: Vector2)
+## Um chefe entrou em cena ou mudou de fase (barra de vida do chefe).
+signal boss_engaged(boss: Node)
+signal boss_phase_changed(boss: Node, phase: int)
 
 # Progressao
 signal exp_gained(amount: int, source: StringName)

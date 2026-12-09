@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.boss_alpha_claw"
+name_key = "ATTACK_BOSS_ALPHA_CLAW"
+kind = 3
+startup = 26
+active = 8
+recovery = 30
+cancel_from = 64
+damage_scale = 1.2
+reaction = 1
+hitstun = 22
+push = Vector2(420, -260)
+lunge = Vector2(0, 0)
+hitstop = 6
+energy_gain = 0.0
+hitbox_size = Vector2(220, 180)
+hitbox_offset = Vector2(190, -120)

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.boss_alpha_charge"
+name_key = "ATTACK_BOSS_ALPHA_CHARGE"
+kind = 3
+startup = 40
+active = 30
+recovery = 40
+cancel_from = 110
+damage_scale = 1.5
+reaction = 3
+hitstun = 22
+push = Vector2(600, -300)
+lunge = Vector2(1100, 0)
+hitstop = 6
+energy_gain = 0.0
+hitbox_size = Vector2(260, 220)
+hitbox_offset = Vector2(130, -140)

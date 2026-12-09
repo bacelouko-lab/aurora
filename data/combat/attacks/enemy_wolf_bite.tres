@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.enemy_wolf_bite"
+name_key = "ATTACK_ENEMY_WOLF_BITE"
+kind = 3
+startup = 20
+active = 8
+recovery = 34
+cancel_from = 62
+damage_scale = 1.2
+reaction = 1
+hitstun = 22
+push = Vector2(380, -200)
+lunge = Vector2(700, 0)
+hitstop = 4
+energy_gain = 0.0
+hitbox_size = Vector2(140, 90)
+hitbox_offset = Vector2(110, -90)

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.slime_wolf"
+name_key = "ENEMY_SLIME_WOLF"
+visual_id = &"enemy.slime_wolf"
+level = 4
+exp = 140
+loot_table_id = &"loot.slime_wolf"
+max_hp = 900.0
+attack = 14.0
+move_speed = 260.0
+aggro_range = 700.0
+attack_id = &"attack.enemy_wolf_bite"
+body_size = Vector2(200, 150)
+color = Color(0.45, 0.95, 0.75, 1)
+defense = 5.0
+attack_range = 200.0
+attack_cooldown = 1.8
+super_armor_when_attacking = true
+knockback_scale = 0.5
+elite = true

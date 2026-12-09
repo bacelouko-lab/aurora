@@ -41,10 +41,12 @@ func _build(spawn: Vector2, bounds: Rect2) -> void:
 	camera.snap_to_target()
 	room.add_child(DamageNumbers.new())
 	room.add_child(CombatVfx.new(player))
+	room.add_child(ProjectileVfx.new())
 	var hud := CombatHud.new()
 	hud.player = player
 	room.add_child(hud)
 	room.add_child(RpgHud.new())
+	room.add_child(BossBar.new())
 	room.add_child(CharacterWindow.new())
 	GameState.character_changed.connect(_refresh_visual)
 	GameState.character_loaded.connect(_refresh_visual)
@@ -56,19 +58,29 @@ func _refresh_visual() -> void:
 		visual.apply_character(GameState.character)
 
 
-## Coloca um monstro que renasce [param respawn] segundos depois de morrer.
+## Coloca um monstro que renasce [param respawn] segundos depois de morrer
+## (negativo = nao renasce, mas volta no F5).
 func add_spawn(enemy_id: StringName, pos: Vector2, respawn: float = 3.0) -> Enemy:
 	_spawns.append([enemy_id, pos, respawn])
 	return _spawn(_spawns.size() - 1)
 
 
 func _spawn(index: int) -> Enemy:
-	var e := Enemy.new()
-	e.data_id = _spawns[index][0]
-	e.position = _spawns[index][1]
+	var e := spawn_once(_spawns[index][0], _spawns[index][1])
+	if float(_spawns[index][2]) >= 0.0:
+		e.died.connect(func(_x: Enemy) -> void: _respawn_later(index))
+	return e
+
+
+## Coloca um monstro que nao renasce (invocados, chefe). Chefes podem pedir
+## invocacoes, que entram por aqui tambem.
+func spawn_once(enemy_id: StringName, pos: Vector2) -> Enemy:
+	var e := EnemyFactory.create(enemy_id)
+	e.position = pos
 	room.add_child(e)
 	EnemyVisuals.attach(e)
-	e.died.connect(func(_x: Enemy) -> void: _respawn_later(index))
+	if e is BossAlpha:
+		(e as BossAlpha).summon_requested.connect(func(id: StringName, at: Vector2) -> void: spawn_once.call_deferred(id, at))
 	return e
 
 

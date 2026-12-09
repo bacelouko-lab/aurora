@@ -31,6 +31,8 @@ static func _refs_of(data: GameData) -> Array[StringName]:
 	elif data is EnemyData:
 		refs.append((data as EnemyData).attack_id)
 		refs.append((data as EnemyData).loot_table_id)
+		refs.append_array((data as EnemyData).skill_attack_ids)
+		refs.append((data as EnemyData).summon_id)
 	elif data is SkillData:
 		refs.append((data as SkillData).attack_id)
 	elif data is ClassData:

@@ -3,7 +3,8 @@
 class_name EnemyData
 extends GameData
 
-enum Behavior { NONE, PATROL_CHASE }
+## RANGED: mantem distancia e atira; FLYER: voa e mergulha; BOSS: padrao de chefe.
+enum Behavior { NONE, PATROL_CHASE, RANGED, FLYER, BOSS }
 
 ## Visual com arte (ex.: "enemy.slime_drop"); vazio = forma provisoria.
 @export var visual_id: StringName = &""
@@ -29,6 +30,38 @@ enum Behavior { NONE, PATROL_CHASE }
 @export var color := Color(0.55, 0.8, 0.45)
 ## Regenera a vida cheia depois de alguns segundos sem apanhar (boneco).
 @export var regen_when_idle: bool = false
+## Resistencia: so reage (atordoado) a cada N golpes; 0 = reage a todos.
+@export var poise_hits: int = 0
+## Quadros atordoado quando a resistencia quebra.
+@export var stagger_frames: int = 90
+## Monstro de elite (aparece com destaque; usado pela apresentacao).
+@export var elite: bool = false
+
+@export_group("Distancia (RANGED)")
+## Velocidade do projetil (x para a frente, y para baixo); zero = ataque corpo a corpo.
+@export var projectile_speed := Vector2.ZERO
+## Gravidade do projetil (0 = reto).
+@export var projectile_gravity: float = 0.0
+## Visual do projetil (ex.: "projectile.spore").
+@export var projectile_visual: StringName = &""
+## Distancia que o atirador tenta manter do jogador.
+@export var keep_distance: float = 0.0
+
+@export_group("Voo (FLYER)")
+## Altura em que paira acima do jogador ou do ponto inicial.
+@export var hover_height: float = 0.0
+
+@export_group("Chefe (BOSS)")
+## Ataques extras do chefe, por papel: [onda de fogo, investida, brasas, uivo].
+@export var skill_attack_ids: Array[StringName] = []
+## Fracao da vida em que comeca a fase 2.
+@export var phase2_ratio: float = 0.5
+## Monstro invocado no uivo da fase 2 e quantos.
+@export var summon_id: StringName = &""
+@export var summon_count: int = 0
+## Velocidade da onda de fogo no chao e das brasas.
+@export var wave_speed: float = 700.0
+@export var ember_count: int = 3
 
 
 func validate() -> PackedStringArray:

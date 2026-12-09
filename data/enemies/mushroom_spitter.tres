@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.mushroom_spitter"
+name_key = "ENEMY_MUSHROOM_SPITTER"
+visual_id = &"enemy.mushroom_spitter"
+level = 2
+exp = 26
+loot_table_id = &"loot.mushroom_spitter"
+max_hp = 180.0
+attack = 8.0
+move_speed = 90.0
+aggro_range = 650.0
+attack_id = &"attack.enemy_mushroom_spit"
+body_size = Vector2(80, 90)
+color = Color(0.9, 0.3, 0.25, 1)
+behavior = 2
+attack_range = 520.0
+attack_cooldown = 2.2
+keep_distance = 360.0
+projectile_speed = Vector2(520, -260)
+projectile_gravity = 700.0
+projectile_visual = &"projectile.spore"

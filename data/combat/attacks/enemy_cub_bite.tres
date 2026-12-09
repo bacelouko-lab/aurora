@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.enemy_cub_bite"
+name_key = "ATTACK_ENEMY_CUB_BITE"
+kind = 3
+startup = 16
+active = 8
+recovery = 28
+cancel_from = 52
+damage_scale = 1.0
+reaction = 1
+hitstun = 22
+push = Vector2(260, -150)
+lunge = Vector2(600, 0)
+hitstop = 4
+energy_gain = 0.0
+hitbox_size = Vector2(110, 80)
+hitbox_offset = Vector2(80, -60)

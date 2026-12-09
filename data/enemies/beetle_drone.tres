@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.beetle_drone"
+name_key = "ENEMY_BEETLE_DRONE"
+visual_id = &"enemy.beetle_drone"
+level = 2
+exp = 28
+loot_table_id = &"loot.beetle_drone"
+max_hp = 150.0
+attack = 9.0
+move_speed = 220.0
+aggro_range = 600.0
+attack_id = &"attack.enemy_beetle_dive"
+body_size = Vector2(80, 70)
+color = Color(1, 0.75, 0.2, 1)
+behavior = 3
+attack_range = 260.0
+attack_cooldown = 2.0
+hover_height = 170.0

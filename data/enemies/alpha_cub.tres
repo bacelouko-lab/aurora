@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.alpha_cub"
+name_key = "ENEMY_ALPHA_CUB"
+visual_id = &"enemy.alpha_cub"
+level = 4
+exp = 15
+loot_table_id = &""
+max_hp = 260.0
+attack = 10.0
+move_speed = 300.0
+aggro_range = 1400.0
+attack_id = &"attack.enemy_cub_bite"
+body_size = Vector2(140, 110)
+color = Color(0.4, 0.35, 0.7, 1)
+attack_range = 160.0
+attack_cooldown = 1.6

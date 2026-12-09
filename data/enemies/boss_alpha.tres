@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.boss_alpha"
+name_key = "ENEMY_BOSS_ALPHA"
+visual_id = &"enemy.boss_alpha"
+level = 6
+exp = 800
+loot_table_id = &"loot.boss_alpha"
+max_hp = 4000.0
+attack = 18.0
+move_speed = 230.0
+aggro_range = 900.0
+attack_id = &"attack.boss_alpha_claw"
+body_size = Vector2(360, 300)
+color = Color(0.4, 0.35, 0.7, 1)
+behavior = 4
+defense = 10.0
+attack_range = 300.0
+attack_cooldown = 1.4
+super_armor_when_attacking = true
+knockback_scale = 0.2
+elite = true
+poise_hits = 14
+stagger_frames = 100
+skill_attack_ids = Array[StringName]([&"attack.boss_alpha_wave", &"attack.boss_alpha_charge", &"attack.boss_alpha_embers", &"attack.boss_alpha_howl"])
+phase2_ratio = 0.5
+summon_id = &"enemy.alpha_cub"
+summon_count = 2
+wave_speed = 700.0
+ember_count = 4

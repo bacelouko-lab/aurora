@@ -36,8 +36,12 @@ var total_damage_taken: int = 0
 ## Desliga as formas provisorias quando ha um visual de verdade (ex.: SlimeVisual).
 var show_placeholder := true
 
+## Ataque em andamento (ou o proximo); _base_attack e o ataque do EnemyData.
 var _attack: AttackData
+var _base_attack: AttackData
 var _hitbox: HitboxComponent
+var _poise: int = 0
+var _staggered := false
 var _stun_frames: int = 0
 var _attack_timer: float = 0.0
 var _home_x: float
@@ -58,9 +62,10 @@ func _ready() -> void:
 	stats.flee = 0.0
 	_home_x = position.x
 	if data.attack_id != &"":
-		_attack = DataRegistry.get_data(data.attack_id) as AttackData
+		_base_attack = DataRegistry.get_data(data.attack_id) as AttackData
+		_attack = _base_attack
 	_setup_body()
-	state = State.PATROL if data.behavior == EnemyData.Behavior.PATROL_CHASE else State.IDLE
+	state = State.IDLE if data.behavior == EnemyData.Behavior.NONE else State.PATROL
 
 
 func _setup_body() -> void:
@@ -152,18 +157,41 @@ func _start_attack() -> void:
 
 func _state_attack(delta: float) -> void:
 	var f := state_frame
-	var active := _attack.is_active_frame(f)
+	var active := _attack.is_active_frame(f) and _attack_uses_hitbox()
 	if active != _hitbox.is_active():
 		_hitbox.set_active(active)
-	if active and _attack.lunge.x != 0.0:
+	if f == _attack.startup:
+		_on_attack_released()
+	if _attack.is_active_frame(f) and _attack.lunge.x != 0.0:
 		velocity.x = _attack.lunge.x * facing
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 	_apply_gravity(delta, 1.0)
 	if f >= _attack.total_frames():
-		_hitbox.end()
-		_attack_timer = data.attack_cooldown
-		_set_state(State.CHASE)
+		_end_attack()
+
+
+func _end_attack() -> void:
+	_hitbox.end()
+	_attack_timer = data.attack_cooldown
+	_set_state(State.CHASE)
+
+
+## O ataque atual usa a hitbox do corpo? Ataques que so atiram dizem que nao.
+func _attack_uses_hitbox() -> bool:
+	return data.projectile_speed == Vector2.ZERO
+
+
+## Primeiro quadro ativo: atiradores soltam o projetil aqui.
+func _on_attack_released() -> void:
+	if data.projectile_speed != Vector2.ZERO:
+		_fire(data.projectile_speed, data.projectile_gravity, data.projectile_visual, Vector2(_attack.hitbox_offset.x * facing, _attack.hitbox_offset.y))
+
+
+func _fire(speed: Vector2, grav: float, visual: StringName, offset: Vector2) -> Projectile:
+	var p := Projectile.launch(get_parent(), _attack, stats, global_position + offset, Vector2(speed.x * facing, speed.y), visual)
+	p.gravity = grav
+	return p
 
 
 # --- Reacoes -----------------------------------------------------------------
@@ -189,6 +217,18 @@ func on_hit(info: HitInfo) -> bool:
 		_die(info)
 		return true
 	if _has_super_armor() and not airborne:
+		return true
+	if data.poise_hits > 0 and not airborne:
+		_poise += 1
+		if _poise < data.poise_hits:
+			return true
+		_poise = 0
+		if state == State.ATTACK:
+			_hitbox.end()
+		velocity.x = 0.0
+		_stun_frames = data.stagger_frames
+		_set_state(State.HITSTUN)
+		_staggered = true
 		return true
 	if state == State.ATTACK:
 		_hitbox.end()
@@ -288,6 +328,7 @@ func _state_dead() -> void:
 # --- Utilitarios -------------------------------------------------------------
 
 func _set_state(s: State) -> void:
+	_staggered = false
 	state = s
 	state_frame = 0
 
@@ -305,6 +346,16 @@ func is_dead() -> bool:
 	return state == State.DEAD
 
 
+## Ataque em andamento (para o visual escolher a pose).
+func current_attack() -> AttackData:
+	return _attack if state == State.ATTACK else null
+
+
+## Atordoado pela quebra de resistencia (visual mostra olhos tontos).
+func is_staggered() -> bool:
+	return _staggered
+
+
 # --- Visual provisorio -------------------------------------------------------
 
 func _draw() -> void:
@@ -314,11 +365,11 @@ func _draw() -> void:
 		color = color.lightened(0.6)   # telegrafia do ataque
 	if _flash > 0:
 		color = Color.WHITE
-	if _has_super_armor():
-		draw_rect(Rect2(Vector2(-size.x / 2.0, -size.y), size).grow(5), Color(1, 0.6, 0.1), false, 3.0)
 	if not show_placeholder:
 		_draw_hp_bar(size)
 		return
+	if _has_super_armor():
+		draw_rect(Rect2(Vector2(-size.x / 2.0, -size.y), size).grow(5), Color(1, 0.6, 0.1), false, 3.0)
 	var rect := Rect2(Vector2(-size.x / 2.0, -size.y), size)
 	if state == State.KNOCKDOWN:
 		rect = Rect2(Vector2(-size.y / 2.0, -size.x * 0.6), Vector2(size.y, size.x * 0.6))
@@ -329,7 +380,8 @@ func _draw() -> void:
 
 
 func _draw_hp_bar(size: Vector2) -> void:
-	if not data.regen_when_idle:
+	# Boneco nao mostra barra; chefe usa a barra grande no alto da tela.
+	if not data.regen_when_idle and data.behavior != EnemyData.Behavior.BOSS:
 		var w := size.x
 		draw_rect(Rect2(Vector2(-w / 2.0, -size.y - 18.0), Vector2(w, 6)), Color(0.15, 0.15, 0.15))
 		draw_rect(Rect2(Vector2(-w / 2.0, -size.y - 18.0), Vector2(w * hp.ratio(), 6)), Color(0.9, 0.3, 0.3))

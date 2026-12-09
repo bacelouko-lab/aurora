@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/attack_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"attack.enemy_mushroom_spit"
+name_key = "ATTACK_ENEMY_MUSHROOM_SPIT"
+kind = 3
+startup = 30
+active = 2
+recovery = 32
+cancel_from = 64
+damage_scale = 1.0
+reaction = 0
+hitstun = 18
+push = Vector2(180, -80)
+lunge = Vector2(0, 0)
+hitstop = 4
+energy_gain = 0.0
+hitbox_size = Vector2(44, 44)
+hitbox_offset = Vector2(60, -80)
