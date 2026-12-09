@@ -42,29 +42,38 @@ const BONES := {
 ## da camera) ficam do lado esquerdo do corpo, por cima; os "de tras", a direita.
 ## Camadas (Art Bible): Costa tras 0, cabelo tras 10, braco/perna de tras 20,
 ## arma de tras 30, corpo 40, cabelo frente 60, Topo 70, Costa frente 80,
-## braco/perna da frente 88-92, arma 91, VFX 100. O braco (parte de cima) da
-## frente fica sob o tronco para sair de dentro da manga.
+## braco/perna da frente 88-92, arma 91, VFX 100. O tronco nao tem manga: cada
+## manga e uma peca presa ao braco, com uma tampa que entra sob o ombro do
+## tronco. O braco da frente inteiro fica na frente do tronco: antebraco 43,
+## braco 44 (a pele extra cobre o cotovelo) e manga 45, abaixo da cabeca (46).
 ## Pecas _v2: membros com a ponta de baixo aberta e ~15 px a mais de pele, que
 ## ficam por cima da peca seguinte (z maior) para esconder o contorno da junta.
 const PARTS := {
 	&"arm_b_upper": [&"arm_b_upper", "braco_back", Vector2(22, -217), 20],
 	&"arm_b_fore": [&"arm_b_fore", "antebraco_back", Vector2(24, -164.5), 19],
-	&"arm_b_hand": [&"arm_b_hand", "mao_back", Vector2(24, -126), 21],
+	&"arm_b_hand": [&"arm_b_hand", "mao_back", Vector2(24, -126), 22],
+	&"sleeve_b": [&"arm_b_upper", "manga_back", Vector2(22, -236), 21],
 	&"leg_b_thigh": [&"leg_b_thigh", "coxa_back", Vector2(22, -116.5), 21],
 	&"leg_b_shin": [&"leg_b_shin", "canela_back", Vector2(24, -80.5), 20],
 	&"leg_b_boot": [&"leg_b_boot", "bota_back", Vector2(30, -48), 21],
-	&"leg_f_thigh": [&"leg_f_thigh", "coxa_front", Vector2(-22, -116.5), 38],
-	&"torso": [&"torso", "tronco", Vector2(0, -226), 40],
-	&"hip": [&"pelvis", "quadril_calcao", Vector2(0, -151), 42],
-	&"head": [&"head", "cabeca", Vector2(6, -324), 44],
-	&"leg_f_shin": [&"leg_f_shin", "canela_front", Vector2(-22, -80), 37],
+	&"leg_f_thigh": [&"leg_f_thigh", "coxa_front", Vector2(-22, -116.5), 37],
+	&"torso": [&"torso", "tronco", Vector2(3, -226), 40],
+	&"hip": [&"pelvis", "quadril_calcao", Vector2(0, -151), 41],
+	&"head": [&"head", "cabeca", Vector2(6, -324), 46],
+	&"leg_f_shin": [&"leg_f_shin", "canela_front", Vector2(-22, -80), 36],
 	&"leg_f_boot": [&"leg_f_boot", "bota_front", Vector2(-12, -47), 89],
-	&"arm_f_upper": [&"arm_f_upper", "braco_front", Vector2(-24, -218.5), 39],
-	&"arm_f_fore": [&"arm_f_fore", "antebraco_front", Vector2(-26, -166), 90],
+	&"arm_f_upper": [&"arm_f_upper", "braco_front", Vector2(-24, -218.5), 44],
+	&"sleeve_f": [&"arm_f_upper", "manga_front", Vector2(-24, -236), 45],
+	&"arm_f_fore": [&"arm_f_fore", "antebraco_front", Vector2(-26, -166), 43],
 	&"arm_f_hand": [&"arm_f_hand", "mao_front", Vector2(-26, -128), 92],
 }
-## O corpo feminino troca so cabeca e tronco (o tronco dela ja tem o cinto).
-const FEMALE_OVERRIDES := {&"torso": [Vector2(0, -206), 43], &"head": [Vector2(6, -324), 44]}
+## O corpo feminino troca cabeca, tronco (que ja tem o cinto) e mangas.
+const FEMALE_OVERRIDES := {
+	&"torso": [Vector2(3.5, -207), 42],
+	&"head": [Vector2(6, -324), 46],
+	&"sleeve_f": [Vector2(-24, -232), 45],
+	&"sleeve_b": [Vector2(22, -232), 21],
+}
 ## Onde cada equipamento visivel prende: [osso, ponto da pega no mundo, camada].
 const WEAPON_GRIP := Vector2(-26, -128)
 const TOP_CENTER := Vector2(-2, -352)
