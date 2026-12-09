@@ -1,5 +1,10 @@
-; Project Aurora - Action RPG 2D
-; Configuracao do projeto Godot. Edite pelo editor sempre que possivel.
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -26,7 +31,6 @@ DebugOverlay="*res://presentation/debug/debug_overlay.gd"
 
 gdscript/warnings/untyped_declaration=2
 gdscript/warnings/unsafe_call_argument=1
-gdscript/warnings/unused_variable=1
 
 [display]
 
@@ -41,6 +45,11 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/strings.pt_BR.translation")
+locale/fallback="pt_BR"
+
 [layer_names]
 
 2d_physics/layer_1="world"
@@ -52,18 +61,3 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 2d_physics/layer_7="player_hurtbox"
 2d_physics/layer_8="enemy_hurtbox"
 2d_physics/layer_9="pickup"
-
-[physics]
-
-common/physics_ticks_per_second=60
-common/max_physics_steps_per_frame=8
-
-[rendering]
-
-renderer/rendering_method="forward_plus"
-textures/canvas_textures/default_texture_filter=1
-
-[internationalization]
-
-locale/translations=PackedStringArray("res://localization/strings.pt_BR.translation")
-locale/fallback="pt_BR"
