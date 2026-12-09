@@ -5,6 +5,8 @@ extends GameData
 
 enum Behavior { NONE, PATROL_CHASE }
 
+## Visual com arte (ex.: "enemy.slime_drop"); vazio = forma provisoria.
+@export var visual_id: StringName = &""
 @export var level: int = 1
 ## EXP base ao morrer (reduzido se o jogador estiver muitos niveis acima).
 @export var exp: int = 10

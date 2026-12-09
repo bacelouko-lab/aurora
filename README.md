@@ -80,6 +80,11 @@ Critério do M2: matar monstros, ir do nível 1 ao 5, distribuir pontos, pegar e
 Números de regra ficam em `data/balance/main.tres` (atributos derivados, raridade, penalidade) e nos `.tres` de itens, afixos, skills e tabelas de loot.
 Folha de poses do personagem: `godot --rendering-driver opengl3 --script res://tools/capture_character.gd`.
 
+## Mapa 1 (Campos de Aurora), prévia com a arte final
+
+Na sala de treino, vá até o portal no canto direito e aperte **Y**. O Mapa 1 tem chão, plataformas de madeira e de cogumelo, fundo com parallax e 9 Gotinhas, que dão EXP e itens e renascem em 6 s. Lá o reset de pontos fica bloqueado, porque o mapa conta como instância. O portal da esquerda volta para a sala de treino.
+Captura: `godot --rendering-driver opengl3 --script res://tools/capture_map.gd`.
+
 ## M1 (protótipo de combate)
 
 Na sala de testes você enfrenta:

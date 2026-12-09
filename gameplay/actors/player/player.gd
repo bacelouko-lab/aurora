@@ -10,6 +10,8 @@ signal died
 ## O jogador apertou o atalho de pocao; quem tem o inventario decide.
 signal potion_requested(hp: bool)
 signal state_changed(new_state: State)
+## Apertou interagir (portais, NPCs). Quem estiver perto decide.
+signal interact_requested
 
 enum State { FREE, DASH, DODGE, ATTACK, HITSTUN }
 
@@ -516,6 +518,8 @@ func _resize_pool(pool: ResourcePool, new_max: float) -> void:
 
 
 func _check_potions() -> void:
+	if _cmd.has(A.INTERACT):
+		interact_requested.emit()
 	for action: InputCommand.Action in [A.POTION_HP, A.POTION_MP]:
 		if _cmd.has(action) and _cooldowns.get(&"potion", 0.0) <= 0.0:
 			_cooldowns[&"potion"] = POTION_COOLDOWN

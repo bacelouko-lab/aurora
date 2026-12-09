@@ -28,6 +28,7 @@ func build() -> InputCommand:
 		_add_if(cmd, &"jump", A.JUMP)
 		_add_if(cmd, &"attack", A.ATTACK)
 		_add_if(cmd, &"dodge", A.DODGE)
+		_add_if(cmd, &"interact", A.INTERACT)
 	_add_if(cmd, &"dash", A.DASH)
 	_add_if(cmd, &"skill_1", A.SKILL_1)
 	_add_if(cmd, &"skill_2", A.SKILL_2)
