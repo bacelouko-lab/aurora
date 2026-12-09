@@ -17,6 +17,12 @@ var _was_on_floor := true
 var _squash_vel := Vector2.ZERO
 
 
+## Arco do ombro (graus; negativo = para a frente). Fora disso a manga
+## descola do tronco, entao os golpes trabalham dentro dele.
+const SHOULDER_MIN := -70.0
+const SHOULDER_MAX := 90.0
+
+
 func setup(bones: Dictionary, rest: Dictionary) -> void:
 	_bones = bones
 	_rest = rest
@@ -30,7 +36,10 @@ func update(p: Node2D, delta: float) -> void:
 		k = clampf(k * 2.5, 0.0, 1.0)
 	for name: StringName in _bones:
 		var bone: Bone2D = _bones[name]
-		var target := deg_to_rad(float(pose.get(name, 0.0)))
+		var deg := float(pose.get(name, 0.0))
+		if name == &"arm_f_upper" or name == &"arm_b_upper":
+			deg = clampf(deg, SHOULDER_MIN, SHOULDER_MAX)
+		var target := deg_to_rad(deg)
 		bone.rotation = lerp_angle(bone.rotation, target, k)
 	var pelvis: Bone2D = _bones[&"pelvis"]
 	pelvis.position = (_rest[&"pelvis"] as Vector2) + Vector2(0, float(pose.get(&"_bob", 0.0)))

@@ -24,10 +24,10 @@ const BONES := {
 	&"pelvis": [&"", Vector2(0, -150)],
 	&"torso": [&"pelvis", Vector2(0, -190)],
 	&"head": [&"torso", Vector2(4, -262)],
-	&"arm_f_upper": [&"torso", Vector2(-24, -246)],
+	&"arm_f_upper": [&"torso", Vector2(-24, -241)],
 	&"arm_f_fore": [&"arm_f_upper", Vector2(-26, -199)],
 	&"arm_f_hand": [&"arm_f_fore", Vector2(-26, -146)],
-	&"arm_b_upper": [&"torso", Vector2(22, -246)],
+	&"arm_b_upper": [&"torso", Vector2(22, -241)],
 	&"arm_b_fore": [&"arm_b_upper", Vector2(24, -197)],
 	&"arm_b_hand": [&"arm_b_fore", Vector2(24, -146)],
 	&"leg_f_thigh": [&"pelvis", Vector2(-22, -140)],
@@ -46,6 +46,8 @@ const BONES := {
 ## manga e uma peca presa ao braco, com uma tampa que entra sob o ombro do
 ## tronco. O braco da frente inteiro fica na frente do tronco: antebraco 43,
 ## braco 44 (a pele extra cobre o cotovelo) e manga 45, abaixo da cabeca (46).
+## O ombro do tronco (recorte com borda suave) vai por cima de tudo isso (47)
+## para esconder a junta da manga; a manga mistura tronco (tampa) e braco.
 ## Pecas _v2: membros com a ponta de baixo aberta e ~15 px a mais de pele, que
 ## ficam por cima da peca seguinte (z maior) para esconder o contorno da junta.
 const PARTS := {
@@ -64,6 +66,7 @@ const PARTS := {
 	&"leg_f_boot": [&"leg_f_boot", "bota_front", Vector2(-12, -47), 89],
 	&"arm_f_upper": [&"arm_f_upper", "braco_front", Vector2(-24, -218.5), 44],
 	&"sleeve_f": [&"arm_f_upper", "manga_front", Vector2(-24, -236), 45],
+	&"shoulder_f": [&"torso", "ombro_front", Vector2(3, -226), 47],
 	&"arm_f_fore": [&"arm_f_fore", "antebraco_front", Vector2(-26, -166), 43],
 	&"arm_f_hand": [&"arm_f_hand", "mao_front", Vector2(-26, -128), 92],
 }
@@ -73,6 +76,7 @@ const FEMALE_OVERRIDES := {
 	&"head": [Vector2(6, -324), 46],
 	&"sleeve_f": [Vector2(-24, -232), 45],
 	&"sleeve_b": [Vector2(22, -232), 21],
+	&"shoulder_f": [Vector2(3.5, -207), 47],
 }
 ## Pecas que dobram (malha com pesos em vez de recorte rigido):
 ## peca -> [osso de cima, osso de baixo]. Perto da junta (a origem do osso de
@@ -88,6 +92,8 @@ const SKINNED := {
 	&"leg_b_thigh": [&"leg_b_thigh", &"leg_b_shin"],
 	&"leg_b_shin": [&"leg_b_thigh", &"leg_b_shin"],
 	&"torso": [&"torso", &"pelvis"],
+	&"sleeve_f": [&"torso", &"arm_f_upper"],
+	&"sleeve_b": [&"torso", &"arm_b_upper"],
 }
 ## Meia altura da faixa de mistura em volta da junta (px da arte 2x).
 const BLEND_HALF := 14.0
