@@ -43,6 +43,10 @@ const DEFAULTS := {
 	&"debug_toggle": [["key", KEY_F3]],
 	&"debug_hitboxes": [["key", KEY_F4]],
 	&"debug_respawn": [["key", KEY_F5]],
+	&"debug_exp": [["key", KEY_F6]],
+	&"debug_drop": [["key", KEY_F7]],
+	&"debug_save": [["key", KEY_F8]],
+	&"debug_look": [["key", KEY_F9]],
 }
 
 var current_device: Device = Device.KEYBOARD

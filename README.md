@@ -12,7 +12,7 @@ Action RPG 2D side-scroll para PC (Steam), feito em **Godot 4.7**. Lança offlin
 
 1. Instale o [Godot 4.7.2](https://godotengine.org/download) (versão padrão, não a .NET).
 2. Clone o repositório e abra a pasta no Godot (Importar → `project.godot`).
-3. Aperte F5. O jogo abre na sala de testes do combate.
+3. Aperte F5. O jogo abre na sala de testes com o seu personagem salvo.
 
 ## Comandos úteis
 
@@ -37,7 +37,9 @@ godot --headless --script res://tools/validate_data.gd
 | `data/` | Definições (`.tres`) e tabelas de balanceamento |
 | `scenes/` | Cenas montadas: boot, sala de testes, mapas |
 | `tests/` | Testes GUT |
-| `tools/` | Scripts de linha de comando (validador de dados) |
+| `art/` | Peças de arte prontas para o jogo (nomes por ID, ex.: `art/equip/weapon/dagger_beginner.png`) |
+| `localization/` | Textos do jogo (`strings.csv`, pt_BR) |
+| `tools/` | Scripts de linha de comando (validador de dados, capturas) |
 
 ## Controles padrão
 
@@ -55,23 +57,43 @@ godot --headless --script res://tools/validate_data.gd
 | Interagir | Y | Y |
 | Menu / Inventário | Esc / Tab | Start / Select |
 | Debug / hitboxes / recolocar monstros | F3 / F4 / F5 | — |
+| Teste: +EXP / soltar item / salvar / trocar aparência | F6 / F7 / F8 / F9 | — |
 
 As teclas usam a posição física, então funcionam igual em teclados ABNT2 e US.
 
-## Estado atual: M1 (protótipo de combate)
+## Estado atual: M2 (núcleo de RPG)
 
-Na sala de testes você controla o personagem provisório (retângulo claro) contra:
+O personagem agora é o Aprendiz desenhado (Skeleton2D com as peças do Art Bible) e é salvo.
+
+- **Save**: na primeira vez o jogo cria um Aprendiz no slot 1. Salva sozinho ao subir de nível, ao fechar a janela do personagem, a cada minuto se algo mudou e ao fechar o jogo (F8 salva na hora). Arquivo: `user://saves/slot_0.json` (no Windows, `%APPDATA%\Godot\app_userdata\Project Aurora\saves`), com backup `.bak` e verificação de integridade.
+- **EXP e nível**: monstros dão EXP (Geleia 25, Brutamontes 90; o boneco não dá). Cada nível dá 5 pontos de atributo e 1 de skill. Curva em `data/balance/exp_curve.csv`.
+- **Janela do personagem (Tab)**: equipamento (9 posições), inventário (40 espaços), atributos com "+", skills com "+" e atalhos U I O P. O jogo pausa enquanto ela está aberta. Passe o mouse num item para ver os atributos.
+- **Reset**: grátis, só na cidade. A sala de testes conta como cidade por enquanto.
+- **Loot**: monstros soltam ouro, poções e equipamentos. Nome na cor da raridade (branco comum, verde incomum, azul raro com feixe de luz). Incomum tem 1–2 afixos, raro 3–4. SOR aumenta a chance de raridade. Basta encostar para pegar.
+- **Poções**: 1 (HP) e 2 (MP). O Aprendiz começa com 5 poções vermelhas.
+- **Morte**: o personagem renasce na entrada. Do nível 11 em diante perde 5% do EXP do nível (nunca perde nível).
+- **Skills do Aprendiz**: Corte Ascendente (nível 1), Investida (nível 3), Lâmina Furiosa (especial), Vigor e Foco (passivas). Cada nível de skill aumenta o dano em 10%.
+- **Visual**: corpo masculino ou feminino, 3 cabelos e 3 cores (F9 percorre as 18 combinações até a tela de criação do M3). A arma e o Topo equipados aparecem no personagem.
+
+Critério do M2: matar monstros, ir do nível 1 ao 5, distribuir pontos, pegar e equipar itens com afixos, ver o visual mudar, fechar o jogo e voltar com tudo salvo.
+
+Números de regra ficam em `data/balance/main.tres` (atributos derivados, raridade, penalidade) e nos `.tres` de itens, afixos, skills e tabelas de loot.
+Folha de poses do personagem: `godot --rendering-driver opengl3 --script res://tools/capture_character.gd`.
+
+## M1 (protótipo de combate)
+
+Na sala de testes você enfrenta:
 
 - **Boneco de dano** (laranja): não ataca, regenera, mostra dano total e DPS.
-- **Slimes de teste** (verdes): patrulham, perseguem e dão uma investida telegrafada (piscam antes).
+- **Geleias** (verdes): patrulham, perseguem e dão uma investida telegrafada (piscam antes).
 - **Brutamontes** (roxo): lento, com **super armor** durante o ataque (contorno laranja).
 
 O que testar:
-- Combo do GDD: Z → Z → U → DD → Z → Espaço → I.
+- Combo do GDD: Z → Z → U → DD → Z → Espaço → I (a Investida libera no nível 3).
 - Juggle: U (Corte Ascendente) lança o alvo; pule (W) e continue com Z no ar. O alvo fica mais pesado a cada golpe e cai depois do limite.
-- Especial (Ç): só sai com a barra de energia cheia (contorno amarelo no personagem). Enche ao acertar e ao apanhar.
+- Especial (Ç): só sai com a barra de energia cheia. Enche ao acertar e ao apanhar.
 - Esquiva (Espaço) tem invencibilidade; durante a recarga ela gasta 25 de energia.
 - F4 mostra as hitboxes.
 
-Todos os números (frame data, velocidades, dano) estão em `data/combat/` e `data/enemies/`.
+Frame data, velocidades e monstros ficam em `data/combat/` e `data/enemies/`.
 Para gerar imagens de um combo roteirizado: `godot --rendering-driver opengl3 --script res://tools/capture_combat.gd`.

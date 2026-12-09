@@ -34,6 +34,8 @@ func build() -> InputCommand:
 	_add_if(cmd, &"skill_3", A.SKILL_3)
 	_add_if(cmd, &"skill_4", A.SKILL_4)
 	_add_if(cmd, &"special", A.SPECIAL)
+	_add_if(cmd, &"potion_hp", A.POTION_HP)
+	_add_if(cmd, &"potion_mp", A.POTION_MP)
 	if _keyboard():
 		_check_double_tap(cmd)
 		_add_if(cmd, &"move_down", A.DROP)

@@ -77,19 +77,23 @@ func _slot(pos: Vector2, id: StringName, key: String, special: bool = false) -> 
 	if id == &"":
 		_draw_root.draw_rect(rect, Color(1, 1, 1, 0.2), false, 2.0)
 		return
-	var data := DataRegistry.get_data(id) as AttackData
+	var data := player.attack_for_slot(id)
 	var ready := true
 	if special:
 		ready = player.energy.is_full()
 	elif data and data.cooldown > 0.0:
 		var left := player.get_cooldown_left(id)
-		var ratio := left / data.cooldown
+		var ratio := clampf(left / data.cooldown, 0.0, 1.0)
 		_draw_root.draw_rect(Rect2(pos, Vector2(size.x, size.y * ratio)), Color(0, 0, 0, 0.6))
 		ready = left <= 0.0
 	var border := Color(1, 0.85, 0.2) if special and ready else (Color(0.9, 0.9, 0.9) if ready else Color(0.4, 0.4, 0.4))
 	_draw_root.draw_rect(rect, border, false, 3.0)
-	var short_name := String(id).get_slice(".", 1).replace("skill_", "").replace("special_", "").replace("_", " ")
-	_draw_root.draw_string(_font, pos + Vector2(6, 46), short_name.left(10), HORIZONTAL_ALIGNMENT_LEFT, size.x - 8, 14)
+	var def := DataRegistry.get_data(id)
+	var short_name := tr(def.name_key) if def else String(id)
+	_draw_root.draw_string(_font, pos + Vector2(6, 30), short_name, HORIZONTAL_ALIGNMENT_LEFT, size.x - 8, 13)
+	var lv := player.skill_level(id)
+	if lv > 0 and def is SkillData:
+		_draw_root.draw_string(_font, pos + Vector2(6, 52), "Nv %d" % lv, HORIZONTAL_ALIGNMENT_LEFT, size.x - 8, 13)
 	_draw_root.draw_string(_font, pos + Vector2(6, 78), key, HORIZONTAL_ALIGNMENT_LEFT, size.x - 8, 16)
 
 

@@ -1,20 +1,27 @@
-## Personagem jogavel do prototipo de combate (M1).
-## Movimento (andar, pular, descer plataforma, dash, esquiva) e combate
-## (auto ataque, skills, especial, combo cancel com buffer de input).
-## Le comandos do CommandBus, nunca o teclado direto.
-## O visual e provisorio (formas simples) ate o Art Bible.
+## Personagem jogavel. Movimento (andar, pular, descer plataforma, dash,
+## esquiva) e combate (auto ataque, skills, especial, combo cancel com buffer).
+## Le comandos do CommandBus, nunca o teclado direto. Os atributos vem de fora
+## (apply_derived) e as skills por ID (set_skills); quem liga isso ao
+## personagem salvo e o CharacterLink.
 class_name Player
 extends CharacterBody2D
+
+signal died
+## O jogador apertou o atalho de pocao; quem tem o inventario decide.
+signal potion_requested(hp: bool)
+signal state_changed(new_state: State)
 
 enum State { FREE, DASH, DODGE, ATTACK, HITSTUN }
 
 const A := InputCommand.Action
 const P := CancelRules.Priority
-const BODY_SIZE := Vector2(56, 110)
+## Corpo do tamanho do visual do Art Bible (~200 px de altura na escala 1x).
+const BODY_SIZE := Vector2(64, 170)
 const GROUND_CHAIN: Array[StringName] = [&"attack.sword_ground_1", &"attack.sword_ground_2", &"attack.sword_ground_3"]
 const AIR_CHAIN: Array[StringName] = [&"attack.sword_air_1", &"attack.sword_air_2"]
 ## Ordem de prioridade para escolher qual acao vai para o buffer.
 const BUFFER_ORDER: Array[InputCommand.Action] = [A.SPECIAL, A.DODGE, A.DASH, A.SKILL_1, A.SKILL_2, A.SKILL_3, A.SKILL_4, A.ATTACK, A.JUMP, A.DROP]
+const POTION_COOLDOWN := 1.0
 const CHAIN_RESET_FRAMES := 30
 const ATTACK_AIR_GRAVITY := 0.35
 const OUT_OF_COMBAT_FRAMES := 300
@@ -23,13 +30,17 @@ const ENERGY_DECAY_PER_SECOND := 2.0
 const ENERGY_ON_DAMAGE_TAKEN := 6.0
 
 @export var player_id: int = 1
-@export var loadout: Array[StringName] = [&"attack.skill_rising_slash", &"attack.skill_charge", &"", &""]
-@export var special_id: StringName = &"attack.special_fury_blade"
+## Skills equipadas (IDs de SkillData; um AttackData direto tambem serve).
+@export var loadout: Array[StringName] = [&"skill.rising_slash", &"skill.charge", &"", &""]
+@export var special_id: StringName = &"skill.fury_blade"
+## Nivel de cada skill. Vazio = todas no nivel 1 (sala de treino, testes).
+var skill_levels: Dictionary = {}
 
 var move: MovementData
 var stats := DerivedStats.new()
 var hp := ResourcePool.new(300.0)
 var mp := ResourcePool.new(60.0, -1.0, 2.0)
+var dead := false
 var energy := ResourcePool.new(100.0, 0.0)
 var hurtbox: HurtboxComponent
 
@@ -57,11 +68,15 @@ var _stun_frames: int = 0
 var _combat_frames: int = OUT_OF_COMBAT_FRAMES
 var _hitbox: HitboxComponent
 var _spawn: Vector2
+var _last_state: State = State.FREE
 
 
 func _ready() -> void:
 	move = DataRegistry.get_data(&"movement.player") as MovementData
 	stats.attack = 20.0
+	stats.max_hp = 300.0
+	stats.max_mp = 60.0
+	stats.mp_regen = 2.0
 	_spawn = position
 	add_to_group(&"player")
 	_setup_body()
@@ -98,6 +113,9 @@ func _on_command(id: int, command: InputCommand) -> void:
 func _physics_process(delta: float) -> void:
 	CommandBus.submit(player_id, input_source.call(&"build"))
 	_tick_timers(delta)
+	if dead:
+		return
+	_check_potions()
 	if hitstop > 0:
 		hitstop -= 1
 		return
@@ -111,6 +129,9 @@ func _physics_process(delta: float) -> void:
 		State.HITSTUN: _state_hitstun(delta)
 	_update_drop()
 	move_and_slide()
+	if state != _last_state:
+		_last_state = state
+		state_changed.emit(state)
 	queue_redraw()
 
 
@@ -125,7 +146,7 @@ func _state_free(delta: float) -> void:
 		_coyote -= 1
 	var accel := move.acceleration * (1.0 if on_floor else move.air_control)
 	if _cmd.move_x != 0.0:
-		velocity.x = move_toward(velocity.x, _cmd.move_x * move.run_speed, accel * delta)
+		velocity.x = move_toward(velocity.x, _cmd.move_x * move.run_speed * stats.move_speed, accel * delta)
 		facing = signf(_cmd.move_x)
 	else:
 		var fric := move.friction if on_floor else move.friction * 0.3
@@ -219,11 +240,11 @@ func _try_action(action: InputCommand.Action) -> bool:
 		A.ATTACK: return _try_auto_attack()
 		A.DASH: return _try_dash()
 		A.DODGE: return _try_dodge()
-		A.SPECIAL: return _try_attack(special_id, P.SPECIAL)
-		A.SKILL_1: return _try_attack(loadout[0], P.SKILL)
-		A.SKILL_2: return _try_attack(loadout[1], P.SKILL)
-		A.SKILL_3: return _try_attack(loadout[2], P.SKILL)
-		A.SKILL_4: return _try_attack(loadout[3], P.SKILL)
+		A.SPECIAL: return _try_skill(special_id, P.SPECIAL)
+		A.SKILL_1: return _try_skill(loadout[0], P.SKILL)
+		A.SKILL_2: return _try_skill(loadout[1], P.SKILL)
+		A.SKILL_3: return _try_skill(loadout[2], P.SKILL)
+		A.SKILL_4: return _try_skill(loadout[3], P.SKILL)
 	return false
 
 
@@ -286,25 +307,61 @@ func _try_auto_attack() -> bool:
 	return true
 
 
-func _try_attack(id: StringName, priority: CancelRules.Priority) -> bool:
+## Resolve a skill para o ataque dela e aplica nivel (dano e recarga).
+func _try_skill(id: StringName, priority: CancelRules.Priority) -> bool:
+	if id == &"":
+		return false
+	var def := DataRegistry.get_data(id)
+	if def is AttackData:
+		return _try_attack(id, priority)
+	var skill := def as SkillData
+	if skill == null or skill.kind == SkillData.Kind.PASSIVE:
+		return false
+	var lv := skill_level(id)
+	if lv <= 0:
+		return false
+	var cd_cut := skill.cooldown_per_level * (lv - 1)
+	return _try_attack(skill.attack_id, priority, skill.damage_multiplier(lv), id, cd_cut)
+
+
+func skill_level(id: StringName) -> int:
+	if skill_levels.is_empty():
+		return 1
+	return int(skill_levels.get(id, 0))
+
+
+## Dados do ataque de um slot (para a HUD): aceita ID de skill ou de ataque.
+func attack_for_slot(id: StringName) -> AttackData:
+	var def := DataRegistry.get_data(id)
+	if def is SkillData:
+		return DataRegistry.get_data((def as SkillData).attack_id) as AttackData
+	return def as AttackData
+
+
+## [param cooldown_key] e o ID usado na recarga (a skill, para a HUD achar).
+func _try_attack(id: StringName, priority: CancelRules.Priority, multiplier: float = 1.0,
+		cooldown_key: StringName = &"", cooldown_cut: float = 0.0) -> bool:
 	var data := DataRegistry.get_data(id) as AttackData
 	if data == null:
 		return false
+	if cooldown_key == &"":
+		cooldown_key = id
 	if not is_on_floor() and not data.usable_in_air and data.kind != AttackData.Kind.SPECIAL:
 		return false
-	if _cooldowns.get(id, 0.0) > 0.0 or not _can_start(priority):
+	if _cooldowns.get(cooldown_key, 0.0) > 0.0 or not _can_start(priority):
 		return false
 	if not mp.can_spend(data.mp_cost) or not energy.can_spend(data.energy_cost):
 		return false
 	mp.spend(data.mp_cost)
 	energy.spend(data.energy_cost)
 	if data.cooldown > 0.0:
-		_cooldowns[id] = data.cooldown
-	_start_attack(data, priority)
+		var cd := (data.cooldown - cooldown_cut) * (1.0 - stats.cooldown_reduction)
+		_cooldowns[cooldown_key] = maxf(0.5, cd)
+	_start_attack(data, priority, multiplier)
 	return true
 
 
-func _start_attack(data: AttackData, priority: CancelRules.Priority) -> void:
+func _start_attack(data: AttackData, priority: CancelRules.Priority, multiplier: float = 1.0) -> void:
 	_leave_current_action()
 	if _cmd.move_x != 0.0:
 		facing = signf(_cmd.move_x)
@@ -314,7 +371,7 @@ func _start_attack(data: AttackData, priority: CancelRules.Priority) -> void:
 	state_frame = 0
 	_attack = data
 	_attack_priority = priority
-	_hitbox.begin(data, facing)
+	_hitbox.begin(data, facing, multiplier)
 	if is_on_floor():
 		velocity.x = 0.0
 	else:
@@ -398,24 +455,71 @@ func on_hit(info: HitInfo) -> bool:
 
 
 func _on_hit_landed(_target: HurtboxComponent, info: HitInfo) -> void:
-	energy.add(info.attack.energy_gain)
+	energy.add(info.attack.energy_gain * stats.energy_gain)
 	_combat_frames = 0
 	hitstop = info.attack.hitstop
 	EventBus.camera_shake.emit(2.0 + info.attack.hitstop, info.attack.hitstop + 2)
 
 
-## No M1 o jogador nao morre: volta ao ponto inicial com a vida cheia.
-## A penalidade de morte entra no M2.
+## HP zerou: para tudo e avisa. Quem ouve aplica a penalidade e chama respawn().
 func _on_hp_depleted() -> void:
+	if dead:
+		return
+	dead = true
+	_leave_current_action()
+	velocity = Vector2.ZERO
+	died.emit()
+
+
+## Volta ao ponto de entrada com HP e MP cheios.
+func respawn() -> void:
+	dead = false
 	hp.refill()
+	mp.refill()
 	position = _spawn
 	velocity = Vector2.ZERO
 	_leave_current_action()
-	hurtbox.invulnerable_frames = 60
+	hurtbox.invulnerable_frames = 90
 
 
-func respawn() -> void:
-	_on_hp_depleted()
+func set_spawn(point: Vector2) -> void:
+	_spawn = point
+
+
+# --- Atributos e skills vindos do personagem ----------------------------------
+
+## Aplica atributos derivados. HP e MP mantem a proporcao atual.
+func apply_derived(d: DerivedStats) -> void:
+	stats = d
+	_resize_pool(hp, d.max_hp)
+	_resize_pool(mp, d.max_mp)
+	hp.regen_per_second = d.hp_regen
+	mp.regen_per_second = d.mp_regen
+
+
+func set_skills(p_loadout: Array[StringName], p_special: StringName, p_levels: Dictionary) -> void:
+	loadout = p_loadout.duplicate()
+	special_id = p_special
+	skill_levels = p_levels.duplicate()
+
+
+func heal(hp_ratio: float, mp_ratio: float) -> void:
+	hp.add(hp.maximum * hp_ratio)
+	mp.add(mp.maximum * mp_ratio)
+
+
+func _resize_pool(pool: ResourcePool, new_max: float) -> void:
+	var ratio := pool.ratio()
+	pool.maximum = maxf(1.0, new_max)
+	pool.current = clampf(pool.maximum * ratio, 1.0 if not pool.is_empty() else 0.0, pool.maximum)
+	pool.changed.emit(pool.current, pool.maximum)
+
+
+func _check_potions() -> void:
+	for action: InputCommand.Action in [A.POTION_HP, A.POTION_MP]:
+		if _cmd.has(action) and _cooldowns.get(&"potion", 0.0) <= 0.0:
+			_cooldowns[&"potion"] = POTION_COOLDOWN
+			potion_requested.emit(action == A.POTION_HP)
 
 
 # --- Utilitarios -------------------------------------------------------------
@@ -444,6 +548,8 @@ func _tick_timers(delta: float) -> void:
 	for id: StringName in _cooldowns.keys():
 		_cooldowns[id] = maxf(0.0, _cooldowns[id] - delta)
 	mp.tick(delta)
+	if not dead:
+		hp.tick(delta)
 	if state != State.ATTACK and _chain_timer > 0:
 		_chain_timer -= 1
 	_combat_frames += 1
@@ -460,13 +566,25 @@ func current_attack_id() -> StringName:
 	return _attack.id if state == State.ATTACK and _attack else &""
 
 
+## Ataque em andamento (null fora de ataque). Usado pelo visual.
+func current_attack() -> AttackData:
+	return _attack if state == State.ATTACK else null
+
+
 func is_attacking() -> bool:
 	return state == State.ATTACK
 
 
 # --- Visual provisorio -------------------------------------------------------
 
+## Desliga as formas provisorias quando ha um visual de verdade.
+var show_placeholder := true
+
+
 func _draw() -> void:
+	if not show_placeholder:
+		_draw_debug_hitbox()
+		return
 	var color := Color(0.85, 0.9, 1.0)
 	match state:
 		State.ATTACK: color = Color(1.0, 0.85, 0.5)
@@ -480,7 +598,11 @@ func _draw() -> void:
 	if energy.is_full():
 		draw_rect(body.grow(4), Color(1, 0.9, 0.2), false, 3.0)
 	draw_rect(Rect2(Vector2(facing * 12.0 - 5.0, -BODY_SIZE.y + 18.0), Vector2(10, 10)), Color(0.1, 0.1, 0.15))
-	if state == State.ATTACK and _attack.is_active_frame(state_frame):
+	_draw_debug_hitbox()
+
+
+func _draw_debug_hitbox() -> void:
+	if state == State.ATTACK and _attack.is_active_frame(state_frame) and (show_placeholder or HitboxComponent.debug_draw):
 		var size := _attack.hitbox_size
 		var center := Vector2(_attack.hitbox_offset.x * facing, _attack.hitbox_offset.y)
 		draw_rect(Rect2(center - size / 2.0, size), Color(1, 1, 1, 0.35))

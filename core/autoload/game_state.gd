@@ -63,9 +63,12 @@ func load_or_create(slot: int) -> void:
 	current_slot = slot
 	var res := saves.load_slot(slot) if persistence_enabled else {"character": null}
 	var c: CharacterData = res["character"]
-	if c == null:
+	var created := c == null
+	if created:
 		c = create_default_character()
 	set_character(c)
+	if created:
+		save_now()
 
 
 func create_default_character() -> CharacterData:

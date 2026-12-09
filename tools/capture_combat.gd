@@ -5,7 +5,7 @@
 extends SceneTree
 
 const A := InputCommand.Action
-const SHOTS := [118, 150, 180, 205, 240]
+const SHOTS := [60, 118, 140, 150, 170, 180, 205, 240, 262]
 
 
 class MashInput:
@@ -28,8 +28,16 @@ var _room: Node
 
 
 func _initialize() -> void:
+	_start.call_deferred()
+
+
+func _start() -> void:
+	# Personagem padrao em memoria, sem tocar no save do jogador.
+	var gs: Node = root.get_node("GameState")
+	gs.set(&"persistence_enabled", false)
+	gs.call(&"set_character", gs.call(&"create_default_character"))
 	_room = (load("res://scenes/dev/training_room.tscn") as PackedScene).instantiate()
-	root.add_child.call_deferred(_room)
+	root.add_child(_room)
 
 
 func _physics_process(_delta: float) -> bool:
@@ -50,6 +58,15 @@ func _physics_process(_delta: float) -> bool:
 		player.input_source = input
 		player.get(&"energy").call(&"refill")
 		input.plan[230] = [1.0, [A.SPECIAL]]
+	if _frame == 250:
+		# Abre a janela do personagem com alguns itens gerados.
+		var gs: Node = root.get_node("GameState")
+		for id: String in ["item.leather_vest", "item.short_sword", "item.ring_copper", "item.cotton_gloves"]:
+			gs.call(&"pick_up", gs.get(&"loot").call(&"generate_item", StringName(id), SeededRng.new(_frame + id.length()), 3.0))
+		gs.call(&"grant_exp", 1000, 3, &"capture")
+		for child in _room.get_children():
+			if child.has_method(&"toggle"):
+				child.call(&"toggle")
 	if _frame in SHOTS:
 		_save(_frame)
 	return _frame > SHOTS.back() + 2

@@ -7,6 +7,8 @@ extends Node
 # Combate
 signal damage_dealt(attacker: Node, target: Node, amount: int, is_crit: bool)
 signal actor_died(actor: Node)
+## O jogador morreu; [param exp_lost] e a penalidade aplicada.
+signal player_died(exp_lost: int)
 signal hit_landed(attacker: Node, target: Node, attack: AttackData)
 signal attack_missed(attacker: Node, target: Node)
 signal combo_changed(hits: int)
@@ -18,6 +20,8 @@ signal level_up(new_level: int)
 # Itens e economia
 signal item_dropped(item_id: StringName, position: Vector2)
 signal item_picked(item_id: StringName)
+## Mensagem curta na tela (coleta, avisos).
+signal toast(text: String, color: Color)
 signal gold_changed(new_amount: int, delta: int, source: StringName)
 
 # Mundo

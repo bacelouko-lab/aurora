@@ -25,12 +25,13 @@ func has_save(slot: int) -> bool:
 
 
 func save(slot: int, c: CharacterData) -> Error:
-	# Ida e volta pelo JSON para o hash ver os mesmos tipos que o carregamento ve.
-	var payload: Dictionary = JSON.parse_string(JSON.stringify(c.to_dict()))
+	var payload := c.to_dict()
+	# O hash usa a ida e volta pelo JSON, para ver os mesmos tipos que o carregamento ve.
+	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(payload))
 	var doc := {
 		"schema_version": SCHEMA_VERSION,
 		"saved_at": Time.get_datetime_string_from_system(true),
-		"hash": _hash(payload),
+		"hash": _hash(round_trip),
 		"character": payload,
 	}
 	var path := slot_path(slot)

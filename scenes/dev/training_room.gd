@@ -1,5 +1,6 @@
-## Sala de testes do combate (M1): jogador, boneco de dano e monstros de
-## teste que renascem. F5 recoloca todos; F4 mostra as hitboxes.
+## Sala de testes (M1 combate + M2 RPG): jogador com o personagem salvo,
+## boneco de dano e monstros que dao EXP e loot. Conta como cidade (reset liberado).
+## F5 recoloca todos; F6 +EXP; F7 solta um item; F8 salva; F9 troca a aparencia.
 extends Node2D
 
 const BOUNDS := Rect2(-200, -500, 3200, 1750)
@@ -12,6 +13,8 @@ const SPAWNS := [
 ]
 
 var player: Player
+var visual: CharacterVisual
+var rewards := RewardSpawner.new()
 var dummy: Enemy
 var _dummy_label := Label.new()
 var _dps_window: Array[Vector2] = []   # (tempo, dano)
@@ -23,7 +26,16 @@ func _ready() -> void:
 	player = Player.new()
 	player.name = "Player"
 	player.position = Vector2(400, 880)
+	player.show_placeholder = false
 	add_child(player)
+	player.add_child(CharacterLink.new(player))
+	visual = CharacterVisual.new(player)
+	player.add_child(visual)
+	GameState.in_town = true
+	GameState.character_changed.connect(_refresh_visual)
+	GameState.character_loaded.connect(_refresh_visual)
+	_refresh_visual()
+	add_child(rewards)
 	for i in SPAWNS.size():
 		_spawn_enemy(i)
 	var cam := FollowCamera.new()
@@ -36,6 +48,8 @@ func _ready() -> void:
 	var hud := CombatHud.new()
 	hud.player = player
 	add_child(hud)
+	add_child(RpgHud.new())
+	add_child(CharacterWindow.new())
 	_dummy_label.add_theme_font_size_override("font_size", 20)
 	_dummy_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_dummy_label.add_theme_constant_override("outline_size", 6)
@@ -78,7 +92,14 @@ func _respawn_later(index: int) -> void:
 		_spawn_enemy(index)
 
 
+func _refresh_visual() -> void:
+	if GameState.has_character():
+		visual.apply_character(GameState.character)
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _debug_rpg_keys(event):
+		return
 	if event.is_action_pressed(&"debug_respawn"):
 		for child in get_children():
 			if child is Enemy:
@@ -106,14 +127,47 @@ func _process(_delta: float) -> void:
 	_dummy_label.position = dummy.position + Vector2(-140, -200)
 
 
+## Atalhos de teste do M2. Retorna true se tratou a tecla.
+func _debug_rpg_keys(event: InputEvent) -> bool:
+	if not GameState.has_character():
+		return false
+	if event.is_action_pressed(&"debug_exp"):
+		var c := GameState.character
+		GameState.grant_exp(maxi(1, GameState.progression.exp_to_next(c.level) / 2), c.level, &"debug")
+	elif event.is_action_pressed(&"debug_drop"):
+		var table := DataRegistry.get_data(&"loot.test_brute") as LootTableData
+		var id: StringName = table.item_ids[randi() % table.item_ids.size()]
+		var item := GameState.loot.generate_item(id, SeededRng.new(), 1.0)
+		rewards.spawn_item(item, player.global_position + Vector2(player.facing * 80.0, -60))
+	elif event.is_action_pressed(&"debug_save"):
+		GameState.save_now()
+		EventBus.toast.emit("Jogo salvo (slot %d)" % (GameState.current_slot + 1), Color(0.6, 0.9, 1))
+	elif event.is_action_pressed(&"debug_look"):
+		_cycle_look()
+	else:
+		return false
+	return true
+
+
+## Percorre corpo x cabelo x cor (a tela de criacao chega no M3).
+func _cycle_look() -> void:
+	var c := GameState.character
+	var index := (1 if c.body == &"f" else 0) * 9 + (c.hair - 1) * 3 + c.hair_color
+	index = (index + 1) % 18
+	c.body = &"f" if index >= 9 else &"m"
+	c.hair = (index % 9) / 3 + 1
+	c.hair_color = index % 3
+	GameState.notify_changed()
+
+
 func _add_help() -> void:
 	var layer := CanvasLayer.new()
 	var help := Label.new()
-	help.text = "Mover: A/D  Pular: W  Descer: S  Ataque: Z  Dash: AA/DD  Esquiva: Espaco\nSkills: U I  Especial: Ç  |  F3 debug  F4 hitboxes  F5 recolocar"
-	help.add_theme_font_size_override("font_size", 20)
+	help.text = "Mover: A/D  Pular: W  Descer: S  Ataque: Z  Dash: AA/DD  Esquiva: Espaco\nSkills: U I O P  Especial: Ç  Pocoes: 1 2  Personagem: Tab\nF3 debug  F4 hitboxes  F5 recolocar  F6 +EXP  F7 item  F8 salvar  F9 aparencia"
+	help.add_theme_font_size_override("font_size", 17)
 	help.add_theme_color_override("font_outline_color", Color.BLACK)
 	help.add_theme_constant_override("outline_size", 6)
-	help.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	help.position = Vector2(40, -60)
+	help.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	help.position = Vector2(-820, 24)
 	layer.add_child(help)
 	add_child(layer)
