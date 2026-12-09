@@ -94,7 +94,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_parado_mao.png"
   },
   "correr": {
    "arquivo": "aprendiz_m_correr.png",
@@ -255,7 +256,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_correr_mao.png"
   },
   "pulo_subindo": {
    "arquivo": "aprendiz_m_pulo_subindo.png",
@@ -321,7 +323,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_pulo_subindo_mao.png"
   },
   "caindo": {
    "arquivo": "aprendiz_m_caindo.png",
@@ -349,7 +352,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_caindo_mao.png"
   },
   "aterrissar": {
    "arquivo": "aprendiz_m_aterrissar.png",
@@ -396,7 +400,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_aterrissar_mao.png"
   },
   "ataque1": {
    "arquivo": "aprendiz_m_ataque1.png",
@@ -481,7 +486,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_ataque1_mao.png"
   },
   "ataque2": {
    "arquivo": "aprendiz_m_ataque2.png",
@@ -566,7 +572,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_ataque2_mao.png"
   },
   "ataque3": {
    "arquivo": "aprendiz_m_ataque3.png",
@@ -670,7 +677,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_ataque3_mao.png"
   },
   "ataque_ar": {
    "arquivo": "aprendiz_m_ataque_ar.png",
@@ -755,7 +763,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_ataque_ar_mao.png"
   },
   "dash": {
    "arquivo": "aprendiz_m_dash.png",
@@ -840,7 +849,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_dash_mao.png"
   },
   "esquiva": {
    "arquivo": "aprendiz_m_esquiva.png",
@@ -966,7 +976,8 @@
       "frente": true
      }
     }
-   ]
+   ],
+   "arquivo_mao": "aprendiz_m_dano_mao.png"
   },
   "derrubado": {
    "arquivo": "aprendiz_m_derrubado.png",
@@ -1178,7 +1189,7 @@
    ],
    "aponta_para": "direita",
    "ancora": "mao",
-   "nota": "coloque a empunhadura no ponto mao e gire pelo angulo"
+   "nota": "ordem: corpo -> arma (empunhadura no ponto mao, girada pelo angulo) -> tira _mao por cima (dedos fechando no cabo)"
   },
   "faixa": {
    "arquivo": "item_faixa.png",

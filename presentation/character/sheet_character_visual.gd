@@ -33,6 +33,7 @@ var enabled := true
 var _body := Node2D.new()          # vira com scale.x; tudo dentro olha para a direita
 var _sprite := AnimatedSprite2D.new()
 var _weapon := Sprite2D.new()
+var _hand := AnimatedSprite2D.new()  # dedos e punho por cima do cabo (tira _mao)
 var _headband := Sprite2D.new()
 var _sheet_weapon: Texture2D       # adaga V2 da ficha; null = usa a do visual antigo
 var _sheet_grip := Vector2.ZERO
@@ -60,6 +61,10 @@ func _ready() -> void:
 	_weapon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_weapon.scale = Vector2.ONE * ART_SCALE
 	_body.add_child(_weapon)
+	_hand.texture_filter = _sprite.texture_filter
+	_hand.scale = _sprite.scale
+	_hand.centered = false
+	_body.add_child(_hand)
 	_headband.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_headband.scale = Vector2.ONE * ART_SCALE
 	_headband.z_index = 2
@@ -78,16 +83,22 @@ func load_sheet(id: String) -> bool:
 	_pivot = Vector2(float(d["pivo"][0]), float(d["pivo"][1]))
 	var frames := SpriteFrames.new()
 	frames.remove_animation(&"default")
+	var hand_frames := SpriteFrames.new()
+	hand_frames.remove_animation(&"default")
 	var dir := (SHEETS % [id, id]).get_base_dir() + "/"
 	for anim_name: String in d["animacoes"]:
 		var a: Dictionary = d["animacoes"][anim_name]
 		var n := StringName(anim_name)
 		_add_animation(frames, n, load(dir + String(a["arquivo"])) as Texture2D, cell, a)
+		if a.get("arquivo_mao") != null:
+			_add_animation(hand_frames, n, load(dir + String(a["arquivo_mao"])) as Texture2D, cell, a)
 		_anchors[n] = a.get("ancoras", [])
 		_hit_frame[n] = int(a["quadro_acerto"]) if a.get("quadro_acerto") != null else -1
 	_load_items(dir, d.get("itens", {}))
 	_sprite.sprite_frames = frames
 	_sprite.offset = -_pivot          # pes do personagem na origem do ator
+	_hand.sprite_frames = hand_frames
+	_hand.offset = -_pivot
 	sheet_id = id
 	return true
 
@@ -174,8 +185,14 @@ func _update_weapon() -> void:
 	var src: Sprite2D = fallback.get(&"_weapon") if fallback else null
 	var hand: Variant = anchor("mao")
 	_weapon.visible = hand != null and src != null and src.texture != null
+	var has_hand := _hand.sprite_frames.has_animation(_sprite.animation)
+	_hand.visible = _weapon.visible and has_hand
 	if not _weapon.visible:
 		return
+	if has_hand:
+		_hand.animation = _sprite.animation
+		_hand.frame = _sprite.frame
+		_hand.z_index = 1 if hand["front"] else -1
 	# So existe uma arma V2 ate agora: qualquer arma equipada usa a adaga da ficha.
 	_weapon.texture = _sheet_weapon if _sheet_weapon else src.texture
 	var size := _weapon.texture.get_size()
