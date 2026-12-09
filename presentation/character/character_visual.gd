@@ -142,7 +142,7 @@ func _ready() -> void:
 	_attach(_weapon, &"arm_f_hand", 91)
 	_hair_front.material = _hair_material
 	_hair_back.material = _hair_material
-	_anim.setup(_bones, _rest)
+	_anim.setup(_bones, _rest, _rig, _build_ik_targets())
 	apply_appearance(body, hair_style, hair_color)
 
 
@@ -178,6 +178,19 @@ func _build_parts() -> void:
 		s.z_index = PARTS[name][3]
 		(_bones[bone] as Node).add_child(s)
 		_sprites[name] = s
+
+
+## Alvos de IK (Marker2D) de cada mao e pe, filhos do esqueleto: o animador
+## move estes pontos e os membros seguem. Podem ser animados por fora.
+func _build_ik_targets() -> Dictionary:
+	var targets := {}
+	for key: StringName in CharacterAnimator.LIMBS:
+		var m := Marker2D.new()
+		m.name = String(key)
+		m.gizmo_extents = 12.0
+		_rig.add_child(m)
+		targets[key] = m
+	return targets
 
 
 func _attach(s: Sprite2D, bone: StringName, z: int) -> void:
