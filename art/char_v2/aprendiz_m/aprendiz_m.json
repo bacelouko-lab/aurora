@@ -1173,6 +1173,72 @@
      "mao": null
     }
    ]
+  },
+  "ataque1_adaga": {
+   "arquivo": "aprendiz_m_ataque1_adaga.png",
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "arma_desenhada": true,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 260,
+      "y": 88,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 134,
+      "y": 161,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 253,
+      "y": 103,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 174,
+      "y": 171,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 274,
+      "y": 116,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 187,
+      "y": 178,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 89,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 202,
+      "y": 161,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
   }
  },
  "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo.",

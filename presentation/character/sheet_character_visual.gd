@@ -30,6 +30,9 @@ var fallback: Node2D
 var sheet_id := "aprendiz_m"
 ## Desligado (ex.: corpo feminino ainda sem ficha): so o visual antigo aparece.
 var enabled := true
+## Teste A/B: golpe 1 com a adaga desenhada na tira (ataque1_adaga) em vez do
+## item preso na mao. false volta ao ataque1 antigo.
+var drawn_weapon_attack1 := true
 var _body := Node2D.new()          # vira com scale.x; tudo dentro olha para a direita
 var _sprite := AnimatedSprite2D.new()
 var _weapon := Sprite2D.new()
@@ -229,7 +232,10 @@ func _animation_for_state() -> StringName:
 		Player.State.ATTACK:
 			_oneshot = &""
 			var a := player.call(&"current_attack") as AttackData
-			return ATTACK_ANIMS.get(a.id, &"ataque_ar" if not on_floor else &"ataque1") if a else &"ataque1"
+			var anim: StringName = ATTACK_ANIMS.get(a.id, &"ataque_ar" if not on_floor else &"ataque1") if a else &"ataque1"
+			if anim == &"ataque1" and drawn_weapon_attack1 and has_animation(&"ataque1_adaga"):
+				return &"ataque1_adaga"
+			return anim
 		Player.State.DASH:
 			return &"dash"
 		Player.State.DODGE:
