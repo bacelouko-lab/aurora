@@ -24,7 +24,7 @@ const DEFAULTS := {
 	&"move_right": [["key", KEY_D], ["key", KEY_RIGHT], ["joy_button", JOY_BUTTON_DPAD_RIGHT], ["joy_axis", JOY_AXIS_LEFT_X, 1.0]],
 	&"move_up": [["key", KEY_UP], ["joy_axis", JOY_AXIS_LEFT_Y, -1.0]],
 	&"move_down": [["key", KEY_S], ["key", KEY_DOWN], ["joy_axis", JOY_AXIS_LEFT_Y, 1.0]],
-	&"jump": [["key", KEY_W], ["joy_button", JOY_BUTTON_A]],
+	&"jump": [["key", KEY_W], ["key", KEY_UP], ["joy_button", JOY_BUTTON_A]],
 	&"attack": [["key", KEY_Z], ["joy_button", JOY_BUTTON_X]],
 	## No teclado o dash tambem sai com toque duplo em A ou D (PlayerInput).
 	&"dash": [["joy_button", JOY_BUTTON_RIGHT_SHOULDER]],

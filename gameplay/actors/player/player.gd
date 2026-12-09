@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 # --- Estados -----------------------------------------------------------------
 
 func _state_free(delta: float) -> void:
-	var on_floor := is_on_floor()
+	var on_floor := is_grounded()
 	if on_floor:
 		_coyote = move.coyote_frames
 		_air_dash_used = false
@@ -277,7 +277,7 @@ func _try_jump() -> bool:
 		return false
 	if _cmd.down_held and _try_drop():
 		return true
-	if not (is_on_floor() or _coyote > 0):
+	if not (is_grounded() or _coyote > 0):
 		return false
 	_leave_current_action()
 	velocity.y = -move.jump_velocity
@@ -530,6 +530,12 @@ func _check_potions() -> void:
 
 func _apply_gravity(delta: float, mult: float) -> void:
 	velocity.y = minf(velocity.y + move.gravity * mult * delta, move.max_fall_speed)
+
+
+## No chao: is_on_floor() ou um teste de 4 px para baixo (mais robusto quando
+## o quadro de fisica nao registrou o contato).
+func is_grounded() -> bool:
+	return is_on_floor() or (velocity.y >= 0.0 and test_move(global_transform, Vector2(0, 4)))
 
 
 func _standing_on_platform() -> bool:

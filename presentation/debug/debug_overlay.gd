@@ -50,4 +50,4 @@ func _player_line() -> String:
 	var p := get_tree().get_first_node_in_group(&"player") as Player
 	if p == null:
 		return "Jogador: -"
-	return "Jogador: %s quadro %d | vel (%.0f, %.0f)" % [Player.State.keys()[p.state], p.state_frame, p.velocity.x, p.velocity.y]
+	return "Jogador: %s quadro %d | vel (%.0f, %.0f) | chao: %s" % [Player.State.keys()[p.state], p.state_frame, p.velocity.x, p.velocity.y, "sim" if p.is_grounded() else "nao"]
