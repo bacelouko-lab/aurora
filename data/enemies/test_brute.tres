@@ -17,3 +17,6 @@ super_armor_when_attacking = true
 knockback_scale = 0.5
 body_size = Vector2(130, 170)
 color = Color(0.7, 0.45, 0.75, 1)
+level = 4
+exp = 90
+loot_table_id = &"loot.test_brute"

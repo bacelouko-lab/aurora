@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AffixData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/affix_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"affix.max_hp"
+name_key = "AFFIX_MAX_HP"
+stat = &"max_hp"
+allowed_slots = Array[int]([1, 2, 3, 6, 7])
+min_per_level = 3.0
+max_per_level = 6.0
+floor_min = 8
+floor_max = 15
+weight = 1.2
+percent = false

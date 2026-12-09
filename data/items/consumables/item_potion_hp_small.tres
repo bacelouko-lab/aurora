@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.potion_hp_small"
+name_key = "ITEM_POTION_HP_SMALL"
+slot = 8
+level = 1
+max_stack = 99
+heal_hp_ratio = 0.3
+heal_mp_ratio = 0.0
+buy_price = 25

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skill.fury_blade"
+name_key = "SKILL_FURY_BLADE"
+kind = 1
+unlock_level = 1
+max_level = 3
+description_key = "SKILL_DESC_FURY_BLADE"
+attack_id = &"attack.special_fury_blade"

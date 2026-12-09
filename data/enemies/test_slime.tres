@@ -12,3 +12,6 @@ move_speed = 150.0
 attack_id = &"attack.enemy_slime_tackle"
 body_size = Vector2(90, 80)
 color = Color(0.55, 0.8, 0.45, 1)
+level = 2
+exp = 25
+loot_table_id = &"loot.test_slime"

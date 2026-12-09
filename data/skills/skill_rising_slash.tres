@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skill.rising_slash"
+name_key = "SKILL_RISING_SLASH"
+kind = 0
+unlock_level = 1
+max_level = 5
+description_key = "SKILL_DESC_RISING_SLASH"
+attack_id = &"attack.skill_rising_slash"

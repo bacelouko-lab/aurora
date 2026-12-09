@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.leather_vest"
+name_key = "ITEM_LEATHER_VEST"
+slot = 3
+level = 4
+base_stats = {"defense": 9.0, "max_hp": 20.0}
+buy_price = 200
+hides_hair = 0

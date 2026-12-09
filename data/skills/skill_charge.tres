@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skill.charge"
+name_key = "SKILL_CHARGE"
+kind = 0
+unlock_level = 3
+max_level = 5
+description_key = "SKILL_DESC_CHARGE"
+attack_id = &"attack.skill_charge"
+cooldown_per_level = 0.3

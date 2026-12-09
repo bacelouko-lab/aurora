@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.short_sword"
+name_key = "ITEM_SHORT_SWORD"
+slot = 0
+level = 4
+base_stats = {"attack": 16.0, "crit_chance": 0.02}
+buy_price = 180
+hides_hair = 0

@@ -10,6 +10,8 @@ signal hit_landed(target: HurtboxComponent, info: HitInfo)
 
 var attack: AttackData
 var direction: float = 1.0
+## Multiplicador de dano do ataque atual (nivel da skill).
+var multiplier: float = 1.0
 var _active := false
 var _hit_counts: Dictionary = {}       # HurtboxComponent -> acertos
 var _last_hit_frame: Dictionary = {}   # HurtboxComponent -> quadro do ultimo acerto
@@ -27,9 +29,10 @@ func _ready() -> void:
 
 
 ## Prepara a hitbox para um novo ataque.
-func begin(p_attack: AttackData, p_direction: float) -> void:
+func begin(p_attack: AttackData, p_direction: float, p_multiplier: float = 1.0) -> void:
 	attack = p_attack
 	direction = p_direction
+	multiplier = p_multiplier
 	_hit_counts.clear()
 	_last_hit_frame.clear()
 	_frames_active = 0
@@ -72,6 +75,7 @@ func _physics_process(_delta: float) -> void:
 		info.attacker = owner_actor()
 		info.attack = attack
 		info.direction = direction
+		info.multiplier = multiplier
 		if hurtbox.receive_hit(info):
 			_hit_counts[hurtbox] = count + 1
 			_last_hit_frame[hurtbox] = _frames_active

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ClassData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/class_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"class.novice"
+name_key = "CLASS_NOVICE"
+max_level = 10
+weapon_type = &"dagger"
+skills = Array[StringName]([&"skill.rising_slash", &"skill.charge", &"skill.fury_blade", &"skill.vigor", &"skill.focus"])

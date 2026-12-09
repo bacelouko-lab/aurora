@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.cotton_gloves"
+name_key = "ITEM_COTTON_GLOVES"
+slot = 5
+level = 2
+base_stats = {"defense": 1.0, "attack": 2.0}
+buy_price = 60
+hides_hair = 0

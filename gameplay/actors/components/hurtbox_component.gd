@@ -36,9 +36,12 @@ func is_invulnerable() -> bool:
 func receive_hit(info: HitInfo) -> bool:
 	if is_invulnerable() or owner_actor == null:
 		return false
-	var atk: DamageFormula.CombatStats = info.attacker.call(&"get_combat_stats")
-	var def: DamageFormula.CombatStats = owner_actor.call(&"get_combat_stats")
-	var result := DamageFormula.compute(atk, def, info.attack, _rng)
+	var atk: DerivedStats = info.attacker.call(&"get_combat_stats")
+	var def: DerivedStats = owner_actor.call(&"get_combat_stats")
+	var result := DamageFormula.compute(atk, def, info.attack, _rng, info.multiplier)
+	if result.is_miss:
+		EventBus.attack_missed.emit(info.attacker, owner_actor)
+		return false
 	info.damage = result.amount
 	info.is_crit = result.is_crit
 	var accepted: bool = owner_actor.call(&"on_hit", info)

@@ -1,0 +1,98 @@
+keys,pt_BR
+CLASS_NOVICE,Aprendiz
+CLASS_SWORDSMAN_PREVIEW,Espadachim (bloqueado)
+SKILL_RISING_SLASH,Corte Ascendente
+SKILL_DESC_RISING_SLASH,Golpe que joga o inimigo para o alto.
+SKILL_CHARGE,Investida
+SKILL_DESC_CHARGE,Avanca empurrando o inimigo.
+SKILL_FURY_BLADE,Lamina Furiosa
+SKILL_DESC_FURY_BLADE,Especial: sequencia de cortes. Usa a energia cheia.
+SKILL_VIGOR,Vigor
+SKILL_DESC_VIGOR,"Passiva: +15 HP maximo e +0,2 HP/s por nivel."
+SKILL_FOCUS,Foco
+SKILL_DESC_FOCUS,Passiva: +1% de chance de critico por nivel.
+AFFIX_STR,Forca
+AFFIX_AGI,Agilidade
+AFFIX_INT,Inteligencia
+AFFIX_VIT,Vitalidade
+AFFIX_DEX,Destreza
+AFFIX_LUK,Sorte
+AFFIX_ATTACK,Ataque
+AFFIX_MAGIC_ATTACK,Ataque Magico
+AFFIX_DEFENSE,Defesa
+AFFIX_MAGIC_DEFENSE,Defesa Magica
+AFFIX_MAX_HP,HP Maximo
+AFFIX_MAX_MP,MP Maximo
+AFFIX_CRIT,Critico
+AFFIX_ATTACK_SPEED,Vel. de Ataque
+AFFIX_MOVE_SPEED,Vel. de Movimento
+AFFIX_HP_REGEN,Regeneracao de HP
+AFFIX_DROP,Bonus de Drop
+ITEM_DAGGER_BEGINNER,Adaga de Aprendiz
+ITEM_SWORD_WOOD,Espada de Madeira
+ITEM_SHORT_SWORD,Espada Curta
+ITEM_HEADBAND_BEGINNER,Faixa de Aprendiz
+ITEM_LEATHER_CAP,Gorro de Couro
+ITEM_CAPE_TATTERED,Capa Rasgada
+ITEM_COTTON_SHIRT,Camisa de Algodao
+ITEM_LEATHER_VEST,Colete de Couro
+ITEM_SANDALS,Sandalias
+ITEM_COTTON_GLOVES,Luvas de Algodao
+ITEM_RING_COPPER,Anel de Cobre
+ITEM_NECKLACE_BEAD,Colar de Contas
+ITEM_POTION_HP_SMALL,Pocao Vermelha
+ITEM_POTION_MP_SMALL,Pocao Azul
+UI_CHARACTER,Personagem
+UI_INVENTORY,Inventario
+UI_EQUIPMENT,Equipamento
+UI_ATTRIBUTES,Atributos
+UI_SKILLS,Skills
+UI_RESET,Resetar
+UI_LEVEL,Nivel
+UI_GOLD,Ouro
+UI_POINTS,Pontos
+UI_EQUIP,Equipar
+UI_UNEQUIP,Tirar
+UI_LEVEL_UP,SUBIU DE NIVEL!
+UI_RESET_TOWN_ONLY,So pode resetar na cidade
+UI_LEVEL_TOO_LOW,Nivel insuficiente
+UI_INVENTORY_FULL,Inventario cheio
+STAT_STR,FOR
+STAT_AGI,AGI
+STAT_INT,INT
+STAT_VIT,VIT
+STAT_DEX,DES
+STAT_LUK,SOR
+RARITY_0,Comum
+RARITY_1,Incomum
+RARITY_2,Raro
+RARITY_3,Epico
+SLOT_0,Arma
+SLOT_1,Topo
+SLOT_2,Costa
+SLOT_3,Armadura
+SLOT_4,Botas
+SLOT_5,Luvas
+SLOT_6,Anel 1
+SLOT_7,Anel 2
+SLOT_8,Colar
+DSTAT_MAX_HP,HP
+DSTAT_MAX_MP,MP
+DSTAT_ATTACK,Ataque
+DSTAT_RANGED_ATTACK,Ataque a distancia
+DSTAT_MAGIC_ATTACK,Ataque magico
+DSTAT_DEFENSE,Defesa
+DSTAT_MAGIC_DEFENSE,Defesa magica
+DSTAT_CRIT_CHANCE,Critico
+DSTAT_CRIT_MULTIPLIER,Dano critico
+DSTAT_ATTACK_SPEED,Vel. ataque
+DSTAT_MOVE_SPEED,Vel. movimento
+DSTAT_HP_REGEN,Regen. HP
+DSTAT_MP_REGEN,Regen. MP
+DSTAT_FLEE,Esquiva
+DSTAT_DROP_BONUS,Bonus de drop
+DSTAT_ENERGY_GAIN,Ganho de energia
+DSTAT_COOLDOWN_REDUCTION,Reducao de recarga
+ENEMY_TRAINING_DUMMY,Boneco de Treino
+ENEMY_TEST_SLIME,Geleia
+ENEMY_TEST_BRUTE,Brutamontes

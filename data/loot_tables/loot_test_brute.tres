@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/loot_table_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"loot.test_brute"
+name_key = "LOOT_TEST_BRUTE"
+gold_chance = 1.0
+gold_min = 12
+gold_max = 25
+item_ids = Array[StringName]([&"item.potion_hp_small", &"item.potion_mp_small", &"item.leather_vest", &"item.short_sword", &"item.leather_cap", &"item.ring_copper", &"item.necklace_bead", &"item.cotton_gloves"])
+chances = PackedFloat32Array(0.3, 0.15, 0.06, 0.05, 0.06, 0.05, 0.04, 0.06)
+max_items = 3

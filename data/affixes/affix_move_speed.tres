@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AffixData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/affix_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"affix.move_speed"
+name_key = "AFFIX_MOVE_SPEED"
+stat = &"move_speed"
+allowed_slots = Array[int]([4])
+min_per_level = 0.004
+max_per_level = 0.008
+floor_min = 0.02
+floor_max = 0.05
+weight = 1.0
+percent = true

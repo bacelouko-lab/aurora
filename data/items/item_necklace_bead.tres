@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/item_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.necklace_bead"
+name_key = "ITEM_NECKLACE_BEAD"
+slot = 7
+level = 5
+base_stats = {"max_mp": 10.0, "mp_regen": 0.2}
+buy_price = 220
+hides_hair = 0

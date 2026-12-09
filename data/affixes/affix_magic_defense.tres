@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AffixData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/affix_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"affix.magic_defense"
+name_key = "AFFIX_MAGIC_DEFENSE"
+stat = &"magic_defense"
+allowed_slots = Array[int]([1, 2, 3])
+min_per_level = 0.6
+max_per_level = 1.2
+floor_min = 2
+floor_max = 3
+weight = 0.8
+percent = false

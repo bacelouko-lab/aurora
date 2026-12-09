@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AffixData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/affix_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"affix.agi"
+name_key = "AFFIX_AGI"
+stat = &"agi"
+allowed_slots = Array[int]([0, 1, 2, 3, 4, 5, 6, 7])
+min_per_level = 0.3
+max_per_level = 0.6
+floor_min = 1
+floor_max = 2
+weight = 1.0
+percent = false

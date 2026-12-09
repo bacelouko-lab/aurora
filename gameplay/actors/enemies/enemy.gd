@@ -22,7 +22,7 @@ signal died(enemy: Enemy)
 @export var data_id: StringName = &"enemy.test_slime"
 
 var data: EnemyData
-var stats := DamageFormula.CombatStats.new()
+var stats := DerivedStats.new()
 var hp: ResourcePool
 var juggle := JuggleState.new()
 var hurtbox: HurtboxComponent
@@ -52,6 +52,7 @@ func _ready() -> void:
 	stats.attack = data.attack
 	stats.defense = data.defense
 	stats.crit_chance = 0.0
+	stats.flee = 0.0
 	_home_x = position.x
 	if data.attack_id != &"":
 		_attack = DataRegistry.get_data(data.attack_id) as AttackData
@@ -164,7 +165,7 @@ func _state_attack(delta: float) -> void:
 
 # --- Reacoes -----------------------------------------------------------------
 
-func get_combat_stats() -> DamageFormula.CombatStats:
+func get_combat_stats() -> DerivedStats:
 	return stats
 
 

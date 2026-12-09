@@ -5,6 +5,11 @@ extends GameData
 
 enum Behavior { NONE, PATROL_CHASE }
 
+@export var level: int = 1
+## EXP base ao morrer (reduzido se o jogador estiver muitos niveis acima).
+@export var exp: int = 10
+## Tabela de drop (LootTableData); vazio = nao dropa nada.
+@export var loot_table_id: StringName = &""
 @export var max_hp: float = 120.0
 @export var attack: float = 8.0
 @export var defense: float = 0.0

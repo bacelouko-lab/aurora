@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LootTableData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/loot_table_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"loot.test_slime"
+name_key = "LOOT_TEST_SLIME"
+gold_chance = 0.7
+gold_min = 3
+gold_max = 8
+item_ids = Array[StringName]([&"item.potion_hp_small", &"item.potion_mp_small", &"item.cotton_shirt", &"item.sandals", &"item.headband_beginner", &"item.cape_tattered", &"item.cotton_gloves", &"item.sword_wood", &"item.leather_cap", &"item.ring_copper"])
+chances = PackedFloat32Array(0.12, 0.06, 0.04, 0.04, 0.03, 0.03, 0.03, 0.02, 0.02, 0.01)
+max_items = 2

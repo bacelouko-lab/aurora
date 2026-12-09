@@ -8,6 +8,7 @@ extends Node
 signal damage_dealt(attacker: Node, target: Node, amount: int, is_crit: bool)
 signal actor_died(actor: Node)
 signal hit_landed(attacker: Node, target: Node, attack: AttackData)
+signal attack_missed(attacker: Node, target: Node)
 signal combo_changed(hits: int)
 
 # Progressao

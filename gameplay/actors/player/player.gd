@@ -27,7 +27,7 @@ const ENERGY_ON_DAMAGE_TAKEN := 6.0
 @export var special_id: StringName = &"attack.special_fury_blade"
 
 var move: MovementData
-var stats := DamageFormula.CombatStats.new()
+var stats := DerivedStats.new()
 var hp := ResourcePool.new(300.0)
 var mp := ResourcePool.new(60.0, -1.0, 2.0)
 var energy := ResourcePool.new(100.0, 0.0)
@@ -377,7 +377,7 @@ func _leave_current_action() -> void:
 
 # --- Combate -----------------------------------------------------------------
 
-func get_combat_stats() -> DamageFormula.CombatStats:
+func get_combat_stats() -> DerivedStats:
 	return stats
 
 
