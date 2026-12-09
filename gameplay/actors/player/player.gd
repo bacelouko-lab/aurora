@@ -152,7 +152,7 @@ func _state_free(delta: float) -> void:
 		var fric := move.friction if on_floor else move.friction * 0.3
 		velocity.x = move_toward(velocity.x, 0.0, fric * delta)
 	_apply_gravity(delta, 1.0)
-	var min_jump := -move.jump_velocity * 0.45
+	var min_jump := -move.jump_velocity * move.min_jump_ratio
 	if not on_floor and not _cmd.jump_held and velocity.y < min_jump:
 		velocity.y = min_jump
 	_try_buffered()

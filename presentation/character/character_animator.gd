@@ -111,18 +111,18 @@ func _pose_attack(a: AttackData, frame: int) -> Dictionary:
 
 ## [pose de preparo, pose final] de cada tipo de golpe.
 func _attack_style(a: AttackData) -> Array[Dictionary]:
-	var legs := {&"leg_f_thigh": -25.0, &"leg_f_shin": 15.0, &"leg_b_thigh": 25.0, &"leg_b_shin": 10.0}
+	var legs := {&"leg_f_thigh": -12.0, &"leg_f_shin": 8.0, &"leg_b_thigh": 12.0, &"leg_b_shin": 6.0}
 	var windup: Dictionary
 	var strike: Dictionary
 	if a.reaction == AttackData.Reaction.LAUNCH:
-		windup = {&"torso": 10.0, &"arm_f_upper": 10.0, &"arm_f_fore": -10.0, &"arm_f_hand": 40.0, &"arm_b_upper": 30.0}
-		strike = {&"torso": -14.0, &"arm_f_upper": -170.0, &"arm_f_fore": -20.0, &"arm_f_hand": -10.0, &"arm_b_upper": -40.0}
+		windup = {&"torso": 5.0, &"arm_f_upper": 10.0, &"arm_f_fore": -10.0, &"arm_f_hand": 40.0, &"arm_b_upper": 30.0}
+		strike = {&"torso": -7.0, &"arm_f_upper": -170.0, &"arm_f_fore": -20.0, &"arm_f_hand": -10.0, &"arm_b_upper": -40.0}
 	elif String(a.id).ends_with("_2") or a.lunge.x > 0.0:
-		windup = {&"torso": 6.0, &"arm_f_upper": 30.0, &"arm_f_fore": -100.0, &"arm_f_hand": 90.0, &"arm_b_upper": -20.0}
-		strike = {&"torso": -12.0, &"arm_f_upper": -95.0, &"arm_f_fore": -5.0, &"arm_f_hand": 90.0, &"arm_b_upper": 40.0}
+		windup = {&"torso": 4.0, &"arm_f_upper": 30.0, &"arm_f_fore": -100.0, &"arm_f_hand": 90.0, &"arm_b_upper": -20.0}
+		strike = {&"torso": -6.0, &"arm_f_upper": -95.0, &"arm_f_fore": -5.0, &"arm_f_hand": 90.0, &"arm_b_upper": 40.0}
 	else:
-		windup = {&"torso": 8.0, &"arm_f_upper": -165.0, &"arm_f_fore": -25.0, &"arm_f_hand": 20.0, &"arm_b_upper": 20.0}
-		strike = {&"torso": -10.0, &"arm_f_upper": -35.0, &"arm_f_fore": -15.0, &"arm_f_hand": 10.0, &"arm_b_upper": 35.0}
+		windup = {&"torso": 4.0, &"arm_f_upper": -165.0, &"arm_f_fore": -25.0, &"arm_f_hand": 20.0, &"arm_b_upper": 20.0}
+		strike = {&"torso": -6.0, &"arm_f_upper": -35.0, &"arm_f_fore": -15.0, &"arm_f_hand": 10.0, &"arm_b_upper": 35.0}
 	windup.merge(legs)
 	strike.merge(legs)
 	return [windup, strike]
