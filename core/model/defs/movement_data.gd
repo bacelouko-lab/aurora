@@ -9,6 +9,8 @@ extends GameData
 @export var friction: float = 4200.0
 @export var air_control: float = 0.8
 @export var jump_velocity: float = 980.0
+## Soltar o pulo cedo corta a subida para esta fracao da velocidade (pulo curto).
+@export var min_jump_ratio: float = 0.45
 @export var gravity: float = 2600.0
 @export var max_fall_speed: float = 1500.0
 ## Quadros apos sair da plataforma em que ainda da para pular.

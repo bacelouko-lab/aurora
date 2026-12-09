@@ -33,6 +33,9 @@ var state_frame: int = 0
 var hitstop: int = 0
 var total_damage_taken: int = 0
 
+## Desliga as formas provisorias quando ha um visual de verdade (ex.: SlimeVisual).
+var show_placeholder := true
+
 var _attack: AttackData
 var _hitbox: HitboxComponent
 var _stun_frames: int = 0
@@ -313,13 +316,29 @@ func _draw() -> void:
 		color = Color.WHITE
 	if _has_super_armor():
 		draw_rect(Rect2(Vector2(-size.x / 2.0, -size.y), size).grow(5), Color(1, 0.6, 0.1), false, 3.0)
+	if not show_placeholder:
+		_draw_hp_bar(size)
+		return
 	var rect := Rect2(Vector2(-size.x / 2.0, -size.y), size)
 	if state == State.KNOCKDOWN:
 		rect = Rect2(Vector2(-size.y / 2.0, -size.x * 0.6), Vector2(size.y, size.x * 0.6))
 	draw_rect(rect, color)
 	if state != State.KNOCKDOWN:
 		draw_rect(Rect2(Vector2(facing * size.x * 0.25 - 5.0, -size.y + 16.0), Vector2(10, 10)), Color(0.1, 0.1, 0.15))
+	_draw_hp_bar(size)
+
+
+func _draw_hp_bar(size: Vector2) -> void:
 	if not data.regen_when_idle:
 		var w := size.x
 		draw_rect(Rect2(Vector2(-w / 2.0, -size.y - 18.0), Vector2(w, 6)), Color(0.15, 0.15, 0.15))
 		draw_rect(Rect2(Vector2(-w / 2.0, -size.y - 18.0), Vector2(w * hp.ratio(), 6)), Color(0.9, 0.3, 0.3))
+
+
+## Telegrafia do ataque (piscar antes do golpe). Usado pelo visual.
+func is_telegraphing() -> bool:
+	return state == State.ATTACK and _attack != null and state_frame < _attack.startup
+
+
+func is_flashing() -> bool:
+	return _flash > 0

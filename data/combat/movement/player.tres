@@ -6,3 +6,5 @@
 script = ExtResource("1_s")
 id = &"movement.player"
 name_key = "MOVEMENT_PLAYER"
+jump_velocity = 1200.0
+min_jump_ratio = 0.6

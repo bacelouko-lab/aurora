@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"enemy.slime_drop"
+name_key = "ENEMY_SLIME_DROP"
+visual_id = &"enemy.slime_drop"
+level = 1
+exp = 20
+loot_table_id = &"loot.slime_drop"
+max_hp = 200.0
+attack = 7.0
+move_speed = 140.0
+aggro_range = 480.0
+attack_id = &"attack.enemy_slime_tackle"
+body_size = Vector2(96, 72)
+color = Color(0.5, 0.9, 0.75, 1)

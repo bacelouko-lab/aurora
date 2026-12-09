@@ -10,6 +10,8 @@ signal died
 ## O jogador apertou o atalho de pocao; quem tem o inventario decide.
 signal potion_requested(hp: bool)
 signal state_changed(new_state: State)
+## Apertou interagir (portais, NPCs). Quem estiver perto decide.
+signal interact_requested
 
 enum State { FREE, DASH, DODGE, ATTACK, HITSTUN }
 
@@ -152,7 +154,7 @@ func _state_free(delta: float) -> void:
 		var fric := move.friction if on_floor else move.friction * 0.3
 		velocity.x = move_toward(velocity.x, 0.0, fric * delta)
 	_apply_gravity(delta, 1.0)
-	var min_jump := -move.jump_velocity * 0.45
+	var min_jump := -move.jump_velocity * move.min_jump_ratio
 	if not on_floor and not _cmd.jump_held and velocity.y < min_jump:
 		velocity.y = min_jump
 	_try_buffered()
@@ -516,6 +518,8 @@ func _resize_pool(pool: ResourcePool, new_max: float) -> void:
 
 
 func _check_potions() -> void:
+	if _cmd.has(A.INTERACT):
+		interact_requested.emit()
 	for action: InputCommand.Action in [A.POTION_HP, A.POTION_MP]:
 		if _cmd.has(action) and _cooldowns.get(&"potion", 0.0) <= 0.0:
 			_cooldowns[&"potion"] = POTION_COOLDOWN

@@ -11,6 +11,8 @@ const PLATFORM_LAYER := 2     # camada "platform"
 @export var platforms: Array[Rect2] = []
 @export var solid_color := Color(0.30, 0.33, 0.40)
 @export var platform_color := Color(0.45, 0.55, 0.40)
+## Desenha os retangulos (sala de testes). Mapas com arte desligam.
+@export var show_shapes := true
 
 
 func _ready() -> void:
@@ -31,9 +33,11 @@ func _add_block(rect: Rect2, one_way: bool) -> void:
 	shape.shape = box
 	shape.one_way_collision = one_way
 	body.add_child(shape)
+	add_child(body)
+	if not show_shapes:
+		return
 	var visual := ColorRect.new()
 	visual.size = rect.size
 	visual.position = -rect.size / 2.0
 	visual.color = platform_color if one_way else solid_color
 	body.add_child(visual)
-	add_child(body)
