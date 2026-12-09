@@ -39,6 +39,8 @@ func _build() -> void:
 			root.add_child(e)
 			e.set_physics_process(false)
 			(load("res://presentation/enemies/enemy_visuals.gd") as GDScript).call(&"attach", e)
+			if e.get(&"_home_y") != null:
+				e.position.y += float((e.get(&"data") as Resource).get(&"hover_height")) * float(ROWS[r][1])   # voador sobe no _ready
 			_enemies.append(e)
 			_setup.append([r, c])
 

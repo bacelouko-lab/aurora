@@ -26,7 +26,7 @@ func _part_list() -> Array:
 		{&"n": &"torso", &"f": "torso", &"c": Vector2(60, -300), &"z": 2},
 		{&"n": &"leg_fn", &"f": "pata_frente_perto", &"c": Vector2(-170, -138), &"p": Vector2(-170, -250), &"z": 3},
 		{&"n": &"leg_bn", &"f": "pata_tras_perto", &"c": Vector2(200, -142), &"p": Vector2(200, -250), &"z": 3},
-		{&"n": &"mane", &"f": "juba_fase1_azul", &"c": Vector2(-40, -480), &"p": Vector2(-40, -380), &"z": 4},
+		{&"n": &"mane", &"f": "juba_fase1_azul", &"c": Vector2(-130, -470), &"p": Vector2(-130, -370), &"z": 4},
 		{&"n": &"jaw", &"f": "mandibula", &"c": Vector2(-330, -300), &"p": Vector2(-270, -340), &"z": 5},
 		{&"n": &"head", &"f": "cabeca", &"c": Vector2(-240, -390), &"p": Vector2(-140, -300), &"z": 6},
 		{&"n": &"eyes", &"f": "olhos_bravos", &"c": Vector2(-250, -410), &"z": 7, &"parent": &"head"},
@@ -42,8 +42,8 @@ func _ready() -> void:
 	leg_swing = 14.0
 	step_rate = 8.0
 	_add_flame(&"tail", Vector2(420, -540), 1.0)
-	_add_flame(&"mane", Vector2(-80, -640), 1.1)
-	_add_flame(&"mane", Vector2(80, -600), 0.9)
+	_add_flame(&"mane", Vector2(-170, -630), 1.1)
+	_add_flame(&"mane", Vector2(-10, -590), 0.9)
 
 
 func _add_flame(part: StringName, at: Vector2, size: float) -> void:
@@ -93,6 +93,15 @@ func _animate_skill(state: int, skill: int) -> void:
 		BossAlpha.Skill.WAVE:
 			_pose(&"head", -12.0, Vector2(-10, 30))
 			_pose(&"leg_fn", 30.0, Vector2(-20, 0))
+
+
+## O aviso do chefe e so o olho vermelho-laranja: sem piscar a cor do corpo,
+## que deixava o roxo rosado.
+func _update_color(state: int) -> void:
+	var c := Color(2.0, 2.0, 2.0) if enemy.is_flashing() else Color.WHITE
+	if state == Enemy.State.DEAD:
+		c.a = 0.6
+	modulate = c
 
 
 func _eyes_file(state: int) -> String:
