@@ -16,8 +16,13 @@ const ATTACK_ANIMS := {
 	&"attack.sword_ground_3": &"ataque3", &"attack.skill_rising_slash": &"ataque3",
 	&"attack.special_fury_blade": &"ataque3", &"attack.skill_charge": &"ataque2",
 }
-## Pega da arma: distancia do cabo ate o centro da imagem (px da arte 2x).
+## Pega da arma antiga (sem item na ficha): distancia do cabo a borda esquerda.
 const GRIP_FROM_LEFT := 18.0
+## Quadros com a cabeca deitada: a ancora cabeca ainda nao tem angulo, entao a
+## faixa some neles (provisorio ate a arte marcar o angulo).
+const HEADBAND_HIDDEN := {
+	&"esquiva": [1, 2], &"derrubado": [0, 1, 2], &"levantar": [0], &"morte": [3, 4],
+}
 
 var player: Node2D
 ## Visual antigo usado quando falta animacao; tambem fornece a arma equipada.
@@ -28,6 +33,10 @@ var enabled := true
 var _body := Node2D.new()          # vira com scale.x; tudo dentro olha para a direita
 var _sprite := AnimatedSprite2D.new()
 var _weapon := Sprite2D.new()
+var _headband := Sprite2D.new()
+var _sheet_weapon: Texture2D       # adaga V2 da ficha; null = usa a do visual antigo
+var _sheet_grip := Vector2.ZERO
+var _headband_offset := Vector2.ZERO
 var _anchors: Dictionary = {}      # animacao -> Array de ancoras por quadro
 var _hit_frame: Dictionary = {}    # animacao -> quadro do acerto
 var _pivot := Vector2.ZERO
@@ -51,6 +60,10 @@ func _ready() -> void:
 	_weapon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_weapon.scale = Vector2.ONE * ART_SCALE
 	_body.add_child(_weapon)
+	_headband.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_headband.scale = Vector2.ONE * ART_SCALE
+	_headband.z_index = 2
+	_body.add_child(_headband)
 	load_sheet(sheet_id)
 	_sprite.animation_finished.connect(func() -> void: _oneshot = &"")
 
@@ -72,6 +85,7 @@ func load_sheet(id: String) -> bool:
 		_add_animation(frames, n, load(dir + String(a["arquivo"])) as Texture2D, cell, a)
 		_anchors[n] = a.get("ancoras", [])
 		_hit_frame[n] = int(a["quadro_acerto"]) if a.get("quadro_acerto") != null else -1
+	_load_items(dir, d.get("itens", {}))
 	_sprite.sprite_frames = frames
 	_sprite.offset = -_pivot          # pes do personagem na origem do ator
 	sheet_id = id
@@ -87,6 +101,18 @@ func _add_animation(frames: SpriteFrames, n: StringName, tex: Texture2D, cell: V
 		at.atlas = tex
 		at.region = Rect2(Vector2(cell.x * i, 0), cell)
 		frames.add_frame(n, at)
+
+
+## Itens desenhados no estilo da ficha (adaga na mao, faixa na cabeca).
+func _load_items(dir: String, items: Dictionary) -> void:
+	var adaga: Dictionary = items.get("adaga", {})
+	_sheet_weapon = load(dir + String(adaga["arquivo"])) as Texture2D if adaga else null
+	if adaga:
+		_sheet_grip = Vector2(float(adaga["empunhadura"][0]), float(adaga["empunhadura"][1]))
+	var faixa: Dictionary = items.get("faixa", {})
+	_headband.texture = load(dir + String(faixa["arquivo"])) as Texture2D if faixa else null
+	if faixa:
+		_headband_offset = Vector2(float(faixa["deslocamento_do_centro"][0]), float(faixa["deslocamento_do_centro"][1]))
 
 
 func has_animation(n: StringName) -> bool:
@@ -124,6 +150,7 @@ func _process(_delta: float) -> void:
 	elif _sprite.animation != want or (not _sprite.is_playing() and _sprite.sprite_frames.get_animation_loop(want)):
 		_sprite.play(want)
 	_update_weapon()
+	_update_headband()
 
 
 ## Quadro do golpe pelo tempo do ataque: preparo ate o quadro de acerto,
@@ -149,11 +176,22 @@ func _update_weapon() -> void:
 	_weapon.visible = hand != null and src != null and src.texture != null
 	if not _weapon.visible:
 		return
-	_weapon.texture = src.texture
-	_weapon.offset = Vector2(_weapon.texture.get_width() * 0.5 - GRIP_FROM_LEFT, 0.0)
+	# So existe uma arma V2 ate agora: qualquer arma equipada usa a adaga da ficha.
+	_weapon.texture = _sheet_weapon if _sheet_weapon else src.texture
+	var size := _weapon.texture.get_size()
+	_weapon.offset = size * 0.5 - _sheet_grip if _sheet_weapon \
+		else Vector2(size.x * 0.5 - GRIP_FROM_LEFT, 0.0)
 	_weapon.position = hand["pos"]
 	_weapon.rotation_degrees = hand["angle"]
 	_weapon.z_index = 1 if hand["front"] else -1
+
+
+func _update_headband() -> void:
+	var head: Variant = anchor("cabeca")
+	var hidden: Array = HEADBAND_HIDDEN.get(_sprite.animation, [])
+	_headband.visible = _headband.texture != null and head != null and not (_sprite.frame in hidden)
+	if _headband.visible:
+		_headband.position = head["pos"] + _headband_offset * ART_SCALE
 
 
 ## Animacao da ficha para o estado do jogador; vazio = sem animacao.

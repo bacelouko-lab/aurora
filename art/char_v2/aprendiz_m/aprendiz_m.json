@@ -1164,5 +1164,34 @@
    ]
   }
  },
- "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo."
+ "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo.",
+ "itens": {
+  "adaga": {
+   "arquivo": "item_adaga.png",
+   "tamanho": [
+    122,
+    46
+   ],
+   "empunhadura": [
+    24,
+    23
+   ],
+   "aponta_para": "direita",
+   "ancora": "mao",
+   "nota": "coloque a empunhadura no ponto mao e gire pelo angulo"
+  },
+  "faixa": {
+   "arquivo": "item_faixa.png",
+   "tamanho": [
+    112,
+    76
+   ],
+   "ancora": "cabeca",
+   "deslocamento_do_centro": [
+    2,
+    14
+   ],
+   "nota": "centro da imagem = ponto cabeca + deslocamento; desenhar por cima do corpo"
+  }
+ }
 }
