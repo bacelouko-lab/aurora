@@ -8,9 +8,9 @@ const ART_SCALE := 0.5
 const DIR := "res://art/enemy/slime_drop/"
 ## Posicoes na arte 2x (base do corpo em 0,0).
 const BODY_CENTER := Vector2(0, -75)
-const LEAF_POS := Vector2(14, -150)
-const EYES_POS := Vector2(10, -82)
-const MOUTH_POS := Vector2(10, -48)
+const LEAF_POS := Vector2(-14, -150)
+const EYES_POS := Vector2(-10, -82)
+const MOUTH_POS := Vector2(-10, -48)
 const BLINK_EVERY := 3.2
 
 var enemy: Node2D
@@ -53,7 +53,8 @@ func _process(delta: float) -> void:
 	_time += delta
 	var state: int = enemy.get(&"state")
 	var facing: float = enemy.get(&"facing")
-	scale.x = -1.0 if facing < 0.0 else 1.0
+	# A arte da Gotinha olha para a esquerda.
+	scale.x = -1.0 if facing > 0.0 else 1.0
 	var target := _target_squash(state)
 	_squash = _squash.lerp(target, clampf(14.0 * delta, 0.0, 1.0))
 	_root.scale = Vector2(ART_SCALE * _squash.x, ART_SCALE * _squash.y)
