@@ -74,6 +74,27 @@ const FEMALE_OVERRIDES := {
 	&"sleeve_f": [Vector2(-24, -232), 45],
 	&"sleeve_b": [Vector2(22, -232), 21],
 }
+## Pecas que dobram (malha com pesos em vez de recorte rigido):
+## peca -> [osso de cima, osso de baixo]. Perto da junta (a origem do osso de
+## baixo) os vertices das duas pecas misturam os dois ossos, entao cotovelo,
+## joelho e cintura dobram como borracha e a sobreposicao continua colada.
+const SKINNED := {
+	&"arm_f_upper": [&"arm_f_upper", &"arm_f_fore"],
+	&"arm_f_fore": [&"arm_f_upper", &"arm_f_fore"],
+	&"arm_b_upper": [&"arm_b_upper", &"arm_b_fore"],
+	&"arm_b_fore": [&"arm_b_upper", &"arm_b_fore"],
+	&"leg_f_thigh": [&"leg_f_thigh", &"leg_f_shin"],
+	&"leg_f_shin": [&"leg_f_thigh", &"leg_f_shin"],
+	&"leg_b_thigh": [&"leg_b_thigh", &"leg_b_shin"],
+	&"leg_b_shin": [&"leg_b_thigh", &"leg_b_shin"],
+	&"torso": [&"torso", &"pelvis"],
+}
+## Meia altura da faixa de mistura em volta da junta (px da arte 2x).
+const BLEND_HALF := 14.0
+const BLEND_HALF_TORSO := 22.0
+## Espaco entre as linhas de vertices da malha (px da arte 2x).
+const MESH_STEP := 8.0
+
 ## Onde cada equipamento visivel prende: [osso, ponto da pega no mundo, camada].
 const WEAPON_GRIP := Vector2(-26, -128)
 const TOP_CENTER := Vector2(-2, -352)
@@ -85,7 +106,8 @@ var hair_color: int = 0
 
 var _rig := Skeleton2D.new()
 var _bones: Dictionary = {}       # StringName -> Bone2D
-var _sprites: Dictionary = {}     # StringName -> Sprite2D
+var _sprites: Dictionary = {}     # StringName -> Sprite2D (pecas rigidas)
+var _polys: Dictionary = {}       # StringName -> Polygon2D (pecas que dobram)
 var _rest: Dictionary = {}        # StringName -> Vector2 (posicao local de descanso)
 var _hair_front := Sprite2D.new()
 var _hair_back := Sprite2D.new()
@@ -136,6 +158,13 @@ func _build_bones() -> void:
 
 func _build_parts() -> void:
 	for name: StringName in PARTS:
+		if SKINNED.has(name):
+			var poly := Polygon2D.new()
+			poly.name = "mesh_" + String(name)
+			_rig.add_child(poly)
+			poly.skeleton = poly.get_path_to(_rig)
+			_polys[name] = poly
+			continue
 		var s := Sprite2D.new()
 		s.name = "spr_" + String(name)
 		var bone: StringName = PARTS[name][0]
@@ -158,7 +187,6 @@ func apply_appearance(p_body: StringName, p_hair: int, p_color: int) -> void:
 	if _sprites.is_empty():
 		return
 	for name: StringName in PARTS:
-		var s: Sprite2D = _sprites[name]
 		var file: String = PARTS[name][1]
 		var center: Vector2 = PARTS[name][2]
 		var z: int = PARTS[name][3]
@@ -167,11 +195,61 @@ func apply_appearance(p_body: StringName, p_hair: int, p_color: int) -> void:
 			dir = BODY_DIR % "f"
 			center = FEMALE_OVERRIDES[name][0]
 			z = FEMALE_OVERRIDES[name][1]
-		s.texture = load(dir + file + ".png") as Texture2D
+		var tex := load(dir + file + ".png") as Texture2D
+		if _polys.has(name):
+			_build_mesh(_polys[name], name, tex, center, z)
+			continue
+		var s: Sprite2D = _sprites[name]
+		s.texture = tex
 		s.position = center - (BONES[PARTS[name][0]][1] as Vector2)
 		s.z_index = z
 	_set_hair_textures()
 	_apply_hair_color()
+
+
+## Malha em grade sobre a peca (coordenadas do esqueleto), com pesos de dois
+## ossos que se misturam na faixa em volta da junta.
+func _build_mesh(poly: Polygon2D, name: StringName, tex: Texture2D, center: Vector2, z: int) -> void:
+	poly.texture = tex
+	poly.z_index = z
+	poly.clear_bones()
+	var size := tex.get_size()
+	var cols := 3
+	var rows := maxi(2, ceili(size.y / MESH_STEP))
+	var verts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	for r: int in rows + 1:
+		for c: int in cols + 1:
+			var uv := Vector2(size.x * c / cols, size.y * r / rows)
+			uvs.append(uv)
+			verts.append(center - size / 2.0 + uv)
+	var quads: Array = []
+	for r: int in rows:
+		for c: int in cols:
+			var i := r * (cols + 1) + c
+			quads.append(PackedInt32Array([i, i + 1, i + cols + 2, i + cols + 1]))
+	poly.polygon = verts
+	poly.uv = uvs
+	poly.polygons = quads
+	_set_mesh_weights(poly, name, verts)
+
+
+func _set_mesh_weights(poly: Polygon2D, name: StringName, verts: PackedVector2Array) -> void:
+	var upper: StringName = SKINNED[name][0]
+	var lower: StringName = SKINNED[name][1]
+	# Junta: a origem do osso de baixo; no tronco o "de baixo" e a pelve, pai do
+	# tronco, entao a junta e a origem do proprio tronco.
+	var joint_bone: StringName = &"torso" if name == &"torso" else lower
+	var joint_y: float = (BONES[joint_bone][1] as Vector2).y
+	var half := BLEND_HALF_TORSO if name == &"torso" else BLEND_HALF
+	var w_up := PackedFloat32Array()
+	var w_low := PackedFloat32Array()
+	for v: Vector2 in verts:
+		var t := smoothstep(joint_y - half, joint_y + half, v.y)
+		w_up.append(1.0 - t)
+		w_low.append(t)
+	poly.add_bone(_rig.get_path_to(_bones[upper]), w_up)
+	poly.add_bone(_rig.get_path_to(_bones[lower]), w_low)
 
 
 func _set_hair_textures() -> void:
