@@ -7,6 +7,8 @@ extends Node
 var room: Node2D
 var player: Player
 var visual: CharacterVisual
+## Arte V2 (sprite sheets); cai no visual antigo onde ainda nao ha animacao.
+var sheet_visual: SheetCharacterVisual
 var camera: FollowCamera
 var rewards := RewardSpawner.new()
 ## Cada entrada: [id do monstro, posicao, segundos para renascer].
@@ -31,6 +33,8 @@ func _build(spawn: Vector2, bounds: Rect2) -> void:
 	player.add_child(CharacterLink.new(player))
 	visual = CharacterVisual.new(player)
 	player.add_child(visual)
+	sheet_visual = SheetCharacterVisual.new(player, visual)
+	player.add_child(sheet_visual)
 	player.interact_requested.connect(_on_interact)
 	room.add_child(rewards)
 	camera = FollowCamera.new()
@@ -56,6 +60,8 @@ func _build(spawn: Vector2, bounds: Rect2) -> void:
 func _refresh_visual() -> void:
 	if GameState.has_character() and is_instance_valid(visual):
 		visual.apply_character(GameState.character)
+		# Por enquanto so existe a ficha do Aprendiz masculino.
+		sheet_visual.enabled = GameState.character.body == &"m"
 
 
 ## Coloca um monstro que renasce [param respawn] segundos depois de morrer

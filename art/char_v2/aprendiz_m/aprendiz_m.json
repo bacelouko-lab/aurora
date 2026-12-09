@@ -1,0 +1,311 @@
+{
+ "personagem": "aprendiz_m",
+ "celula": [
+  274,
+  415
+ ],
+ "pivo": [
+  137,
+  407
+ ],
+ "escala_2x": true,
+ "animacoes": {
+  "parado": {
+   "arquivo": "aprendiz_m_parado.png",
+   "quadros": 4,
+   "fps": 6,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 132,
+      "y": 65,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 121,
+      "y": 142,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 130,
+      "y": 63,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 122,
+      "y": 140,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 130,
+      "y": 63,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 122,
+      "y": 140,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 131,
+      "y": 65,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 121,
+      "y": 142,
+      "angulo": 0,
+      "frente": false
+     }
+    }
+   ]
+  },
+  "correr": {
+   "arquivo": "aprendiz_m_correr.png",
+   "quadros": 8,
+   "fps": 12,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 140,
+      "y": 136,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 132,
+      "y": 193,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 141,
+      "y": 144,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 131,
+      "y": 199,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 138,
+      "y": 133,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 130,
+      "y": 191,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 141,
+      "y": 129,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 114,
+      "y": 187,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 140,
+      "y": 143,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 133,
+      "y": 198,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 143,
+      "y": 148,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 138,
+      "y": 202,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 140,
+      "y": 133,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 124,
+      "y": 191,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 142,
+      "y": 130,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 113,
+      "y": 187,
+      "angulo": 0,
+      "frente": false
+     }
+    }
+   ]
+  },
+  "pulo_subindo": {
+   "arquivo": "aprendiz_m_pulo_subindo.png",
+   "quadros": 3,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 155,
+      "y": 159,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 136,
+      "y": 209,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 134,
+      "y": 159,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 116,
+      "y": 210,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 136,
+      "y": 163,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 116,
+      "y": 213,
+      "angulo": 0,
+      "frente": false
+     }
+    }
+   ]
+  },
+  "caindo": {
+   "arquivo": "aprendiz_m_caindo.png",
+   "quadros": 1,
+   "fps": 8,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 135,
+      "y": 130,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 125,
+      "y": 185,
+      "angulo": 0,
+      "frente": false
+     }
+    }
+   ]
+  },
+  "aterrissar": {
+   "arquivo": "aprendiz_m_aterrissar.png",
+   "quadros": 2,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 145,
+      "y": 160,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 120,
+      "y": 209,
+      "angulo": 0,
+      "frente": false
+     }
+    },
+    {
+     "mao": null,
+     "cabeca": {
+      "x": 138,
+      "y": 94,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 123,
+      "y": 164,
+      "angulo": 0,
+      "frente": false
+     }
+    }
+   ]
+  }
+ }
+}
