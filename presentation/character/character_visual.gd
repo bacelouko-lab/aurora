@@ -24,12 +24,12 @@ const BONES := {
 	&"pelvis": [&"", Vector2(0, -150)],
 	&"torso": [&"pelvis", Vector2(0, -190)],
 	&"head": [&"torso", Vector2(4, -262)],
-	&"arm_f_upper": [&"torso", Vector2(-38, -252)],
-	&"arm_f_fore": [&"arm_f_upper", Vector2(-40, -203)],
-	&"arm_f_hand": [&"arm_f_fore", Vector2(-40, -150)],
-	&"arm_b_upper": [&"torso", Vector2(30, -252)],
-	&"arm_b_fore": [&"arm_b_upper", Vector2(32, -203)],
-	&"arm_b_hand": [&"arm_b_fore", Vector2(32, -150)],
+	&"arm_f_upper": [&"torso", Vector2(-24, -246)],
+	&"arm_f_fore": [&"arm_f_upper", Vector2(-26, -199)],
+	&"arm_f_hand": [&"arm_f_fore", Vector2(-26, -146)],
+	&"arm_b_upper": [&"torso", Vector2(22, -246)],
+	&"arm_b_fore": [&"arm_b_upper", Vector2(24, -197)],
+	&"arm_b_hand": [&"arm_b_fore", Vector2(24, -146)],
 	&"leg_f_thigh": [&"pelvis", Vector2(-22, -140)],
 	&"leg_f_shin": [&"leg_f_thigh", Vector2(-22, -106)],
 	&"leg_f_boot": [&"leg_f_shin", Vector2(-22, -70)],
@@ -45,9 +45,9 @@ const BONES := {
 ## braco/perna da frente 88-92, arma 91, VFX 100. O braco (parte de cima) da
 ## frente fica sob o tronco para sair de dentro da manga.
 const PARTS := {
-	&"arm_b_upper": [&"arm_b_upper", "braco_back", Vector2(30, -228), 20],
-	&"arm_b_fore": [&"arm_b_fore", "antebraco_back", Vector2(32, -178), 20],
-	&"arm_b_hand": [&"arm_b_hand", "mao_back", Vector2(32, -132), 21],
+	&"arm_b_upper": [&"arm_b_upper", "braco_back", Vector2(22, -224), 20],
+	&"arm_b_fore": [&"arm_b_fore", "antebraco_back", Vector2(24, -172), 20],
+	&"arm_b_hand": [&"arm_b_hand", "mao_back", Vector2(24, -126), 21],
 	&"leg_b_thigh": [&"leg_b_thigh", "coxa_back", Vector2(22, -124), 20],
 	&"leg_b_shin": [&"leg_b_shin", "canela_back", Vector2(24, -88), 20],
 	&"leg_b_boot": [&"leg_b_boot", "bota_back", Vector2(30, -48), 21],
@@ -57,14 +57,14 @@ const PARTS := {
 	&"head": [&"head", "cabeca", Vector2(6, -324), 44],
 	&"leg_f_shin": [&"leg_f_shin", "canela_front", Vector2(-22, -88), 88],
 	&"leg_f_boot": [&"leg_f_boot", "bota_front", Vector2(-12, -47), 89],
-	&"arm_f_upper": [&"arm_f_upper", "braco_front", Vector2(-38, -230), 39],
-	&"arm_f_fore": [&"arm_f_fore", "antebraco_front", Vector2(-40, -178), 90],
-	&"arm_f_hand": [&"arm_f_hand", "mao_front", Vector2(-40, -132), 92],
+	&"arm_f_upper": [&"arm_f_upper", "braco_front", Vector2(-24, -226), 39],
+	&"arm_f_fore": [&"arm_f_fore", "antebraco_front", Vector2(-26, -174), 90],
+	&"arm_f_hand": [&"arm_f_hand", "mao_front", Vector2(-26, -128), 92],
 }
 ## O corpo feminino troca so cabeca e tronco (o tronco dela ja tem o cinto).
 const FEMALE_OVERRIDES := {&"torso": [Vector2(0, -206), 43], &"head": [Vector2(6, -324), 44]}
 ## Onde cada equipamento visivel prende: [osso, ponto da pega no mundo, camada].
-const WEAPON_GRIP := Vector2(-40, -132)
+const WEAPON_GRIP := Vector2(-26, -128)
 const TOP_CENTER := Vector2(-2, -352)
 
 var player: Node2D

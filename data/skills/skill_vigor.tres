@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://core/model/defs/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/passiva_agilidade.png" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -11,3 +12,4 @@ unlock_level = 2
 max_level = 5
 description_key = "SKILL_DESC_VIGOR"
 passive_per_level = {"max_hp": 15.0, "hp_regen": 0.2}
+icon = ExtResource("2")

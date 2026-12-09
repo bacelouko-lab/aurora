@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://core/model/defs/skill_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/icons/especial_chuva_de_cortes.png" id="2"]
 
 [resource]
 script = ExtResource("1")
@@ -11,3 +12,4 @@ unlock_level = 1
 max_level = 3
 description_key = "SKILL_DESC_FURY_BLADE"
 attack_id = &"attack.special_fury_blade"
+icon = ExtResource("2")

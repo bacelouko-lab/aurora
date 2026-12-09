@@ -18,9 +18,11 @@ func _on_damage(attacker: Node, target: Node, amount: int, is_crit: bool) -> voi
 	var from_player := attacker != null and attacker.is_in_group(&"player")
 	var color := Color(1, 0.85, 0.2) if is_crit else (Color.WHITE if from_player else Color(1, 0.35, 0.35))
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.add_theme_constant_override("outline_size", 8)
-	label.add_theme_font_size_override("font_size", 40 if is_crit else 30)
+	label.add_theme_color_override("font_outline_color", UiTheme.OUTLINE)
+	# Art Bible: fonte arredondada e grossa, contorno escuro de 3 px de cada lado.
+	label.add_theme_font_override("font", UiTheme.bold())
+	label.add_theme_constant_override("outline_size", 6)
+	label.add_theme_font_size_override("font_size", 46 if is_crit else 34)
 	label.position = t.global_position + Vector2(randf_range(-30, 10), -150)
 	label.z_index = 50
 	add_child(label)

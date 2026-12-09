@@ -85,6 +85,8 @@ Folha de poses do personagem: `godot --rendering-driver opengl3 --script res://t
 Na sala de treino, vá até o portal no canto direito e aperte **Y**. O Mapa 1 tem chão, plataformas de madeira e de cogumelo, fundo com parallax e 9 Gotinhas, que dão EXP e itens e renascem em 6 s. Lá o reset de pontos fica bloqueado, porque o mapa conta como instância. O portal da esquerda volta para a sala de treino.
 Captura: `godot --rendering-driver opengl3 --script res://tools/capture_map.gd`.
 
+HUD e efeitos usam a arte do Art Bible (`art/ui`, `art/vfx`). A fonte é a Fredoka (licença OFL, em `art/fonts/OFL.txt`).
+
 ## M1 (protótipo de combate)
 
 Na sala de testes você enfrenta:

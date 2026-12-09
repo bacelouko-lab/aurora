@@ -17,6 +17,8 @@ enum Kind { ACTIVE, SPECIAL, PASSIVE }
 ## Passivas: atributo derivado -> valor por nivel (ex.: {"max_hp": 12}).
 @export var passive_per_level: Dictionary = {}
 @export var description_key: String = ""
+## Icone do slot (arte do HUD).
+@export var icon: Texture2D
 
 
 func damage_multiplier(level: int) -> float:

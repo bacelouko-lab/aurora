@@ -40,6 +40,7 @@ func _build(spawn: Vector2, bounds: Rect2) -> void:
 	room.add_child(camera)
 	camera.snap_to_target()
 	room.add_child(DamageNumbers.new())
+	room.add_child(CombatVfx.new(player))
 	var hud := CombatHud.new()
 	hud.player = player
 	room.add_child(hud)

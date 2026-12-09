@@ -76,7 +76,7 @@ func _pose_run(speed: float) -> Dictionary:
 	return {&"torso": -8.0 * amp, &"head": 4.0,
 		&"leg_f_thigh": -32.0 * c * amp, &"leg_f_shin": (20.0 + 25.0 * maxf(0.0, c2)) * amp,
 		&"leg_b_thigh": 32.0 * c * amp, &"leg_b_shin": (20.0 + 25.0 * maxf(0.0, -c2)) * amp,
-		&"arm_f_upper": 30.0 * c * amp, &"arm_f_fore": -35.0, &"arm_b_upper": -30.0 * c * amp, &"arm_b_fore": -35.0,
+		&"arm_f_upper": 22.0 * c * amp, &"arm_f_fore": -35.0, &"arm_b_upper": -22.0 * c * amp, &"arm_b_fore": -35.0,
 		&"_bob": -absf(c) * 8.0 * amp}
 
 
