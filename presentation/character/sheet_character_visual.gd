@@ -30,11 +30,6 @@ const DEBUG_CYCLES := {
 	&"head": [&"faixa", &"elmo", &"chapeu", &""],
 	&"back": [&"", &"capa", &"mochila"],
 }
-## Quadros com a cabeca deitada: a ancora cabeca ainda nao tem angulo, entao o
-## item de cabeca some neles (provisorio ate a arte marcar o angulo).
-const HEAD_ITEM_HIDDEN := {
-	&"esquiva": [1, 2], &"derrubado": [0, 1, 2], &"levantar": [0], &"morte": [3, 4],
-}
 ## Pega da arma antiga (sem item na ficha): distancia do cabo a borda esquerda.
 const GRIP_FROM_LEFT := 18.0
 
@@ -85,6 +80,8 @@ func _ready() -> void:
 	_head.z_index = 2
 	load_sheet(sheet_id)
 	_sprite.animation_finished.connect(func() -> void: _oneshot = &"")
+	# O sprite pode avancar o quadro depois do nosso _process: reencaixa os itens.
+	_sprite.frame_changed.connect(_update_attachments)
 
 
 ## Carrega a ficha [param id] (pasta e JSON com o mesmo nome).
@@ -202,9 +199,15 @@ func _process(_delta: float) -> void:
 		_show_attack_frame(want, a, int(player.get(&"state_frame")))
 	elif _sprite.animation != want or (not _sprite.is_playing() and _sprite.sprite_frames.get_animation_loop(want)):
 		_sprite.play(want)
+	_update_attachments()
+
+
+func _update_attachments() -> void:
+	if not visible:
+		return
 	_update_weapon()
-	_update_attached(_head, head_item, anchor("cabeca"), HEAD_ITEM_HIDDEN.get(_sprite.animation, []))
-	_update_attached(_back, back_item, anchor("costas"), [])
+	_update_attached(_head, head_item, anchor("cabeca"))
+	_update_attached(_back, back_item, anchor("costas"))
 
 
 ## Troca pela versao com a arma desenhada (<anim>_<arma>) quando a ficha tem.
@@ -261,10 +264,11 @@ func _fallback_weapon() -> Texture2D:
 	return src.texture if src else null
 
 
-## Item de cabeca/costas: centro da imagem na ancora mais o deslocamento.
-func _update_attached(s: Sprite2D, item_name: StringName, at: Variant, hidden_frames: Array) -> void:
+## Item de cabeca/costas: o deslocamento gira pelo angulo da ancora e o item
+## gira junto (positivo = horario, inclinado para a frente).
+func _update_attached(s: Sprite2D, item_name: StringName, at: Variant) -> void:
 	var item: Dictionary = _items.get(item_name, {})
-	s.visible = not item.is_empty() and at != null and not (_sprite.frame in hidden_frames)
+	s.visible = not item.is_empty() and at != null
 	if not s.visible:
 		return
 	s.texture = item["tex"]

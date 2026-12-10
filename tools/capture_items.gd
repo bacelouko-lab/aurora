@@ -1,6 +1,6 @@
 ## Captura o aprendiz V2 com itens da ficha em quatro cenas: combo com a adaga
 ## desenhada, ataque2 com a espada, elmo + capa correndo e chapeu + mochila
-## parado e no dash. Salva user://captures/itens_<cena>.png (um quadro por
+## parado e no dash, e elmo + capa derrubado/levantando. Salva user://captures/itens_<cena>.png (um quadro por
 ## mudanca de animacao/quadro). Uso: xvfb-run godot --rendering-driver opengl3
 ## --script res://tools/capture_items.gd
 extends SceneTree
@@ -11,6 +11,7 @@ const SCENES := [
 	["espada", 130, &"espada", &"faixa", &"", 220, ["ataque2"]],
 	["elmo_capa", 240, &"adaga", &"elmo", &"capa", 300, ["correr"]],
 	["chapeu_mochila", 320, &"adaga", &"chapeu", &"mochila", 400, ["parado", "dash"]],
+	["elmo_capa_queda", 410, &"adaga", &"elmo", &"capa", 520, ["derrubado", "levantar"]],
 ]
 
 
@@ -65,7 +66,21 @@ func _physics_process(_delta: float) -> bool:
 			_compose(SCENES[i][0])
 	if _scene >= 0 and _frame < int(SCENES[_scene][5]):
 		_maybe_grab()
-	return _frame > 402
+	if _frame == 420:
+		_knockdown()
+	return _frame > 522
+
+
+func _knockdown() -> void:
+	var atk: Resource = load("res://core/model/defs/attack_data.gd").new()
+	atk.set(&"reaction", 3)
+	atk.set(&"hitstun", 14)
+	atk.set(&"push", Vector2(120, 0))
+	var info: RefCounted = load("res://gameplay/combat/hit_info.gd").new()
+	info.set(&"attack", atk)
+	info.set(&"direction", -1.0)
+	info.set(&"damage", 1)
+	(_room.get(&"player") as Object).call(&"on_hit", info)
 
 
 func _begin(i: int) -> void:
