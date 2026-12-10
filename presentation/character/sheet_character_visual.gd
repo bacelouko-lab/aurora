@@ -60,6 +60,7 @@ var _items: Dictionary = {}        # nome -> {tex, grip, offset}
 var _anchors: Dictionary = {}      # animacao -> Array de ancoras por quadro
 var _hit_frame: Dictionary = {}    # animacao -> quadro do acerto
 var _drawn: Dictionary = {}        # animacoes com a arma desenhada
+var _drawn_back: Dictionary = {}   # animacoes com o item de costas desenhado
 var _pivot := Vector2.ZERO
 var _was_on_floor := true
 var _was_knocked := false
@@ -109,6 +110,8 @@ func load_sheet(id: String) -> bool:
 			_add_animation(hand_frames, n, load(dir + String(a["arquivo_mao"])) as Texture2D, cell, a)
 		if bool(a.get("arma_desenhada", false)):
 			_drawn[n] = true
+		if bool(a.get("capa_desenhada", false)):
+			_drawn_back[n] = true
 		_anchors[n] = a.get("ancoras", [])
 		_hit_frame[n] = int(a["quadro_acerto"]) if a.get("quadro_acerto") != null else -1
 	_load_items(dir, d.get("itens", {}))
@@ -212,13 +215,19 @@ func _update_attachments() -> void:
 	_update_weapon()
 	_update_attached(_head, head_item, anchor("cabeca"))
 	var lying: Array = BACK_ITEM_HIDDEN.get(_sprite.animation, [])
-	_update_attached(_back, back_item, null if _sprite.frame in lying else anchor("costas"))
+	var drawn_back := _drawn_back.has(_sprite.animation)
+	_update_attached(_back, back_item, null if drawn_back or _sprite.frame in lying else anchor("costas"))
 
 
-## Troca pela versao com a arma desenhada (<anim>_<arma>) quando a ficha tem.
+## Troca pela versao com a arma desenhada quando a ficha tem: primeiro
+## <anim>_<arma>_<costas> (capa balancando na tira), depois <anim>_<arma>.
 func _with_weapon(n: StringName) -> StringName:
 	if n == &"" or weapon_item == &"" or not use_drawn_weapons:
 		return n
+	if back_item != &"":
+		var with_back := StringName("%s_%s_%s" % [n, weapon_item, back_item])
+		if has_animation(with_back):
+			return with_back
 	var drawn := StringName("%s_%s" % [n, weapon_item])
 	return drawn if has_animation(drawn) else n
 

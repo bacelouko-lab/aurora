@@ -11,6 +11,7 @@ const SCENES := [
 	["espada", 130, &"espada", &"faixa", &"", 220, ["ataque2"]],
 	["elmo_capa", 240, &"adaga", &"elmo", &"capa", 300, ["correr"]],
 	["chapeu_mochila", 320, &"adaga", &"chapeu", &"mochila", 400, ["parado", "dash"]],
+	["adaga_capa", 530, &"adaga", &"faixa", &"capa", 620, ["parado", "correr"]],
 	["elmo_capa_queda", 410, &"adaga", &"elmo", &"capa", 520, ["derrubado", "levantar"]],
 ]
 
@@ -26,6 +27,8 @@ class Script1:
 			cmd.pressed.append(InputCommand.Action.ATTACK)
 		if frame >= 240 and frame < 300:
 			cmd.move_x = 1.0 if frame < 270 else -1.0
+		if frame >= 570 and frame < 610:
+			cmd.move_x = 1.0
 		if frame == 370:
 			cmd.pressed.append(InputCommand.Action.DASH)
 		return cmd
@@ -68,7 +71,7 @@ func _physics_process(_delta: float) -> bool:
 		_maybe_grab()
 	if _frame == 420:
 		_knockdown()
-	return _frame > 522
+	return _frame > 622
 
 
 func _knockdown() -> void:

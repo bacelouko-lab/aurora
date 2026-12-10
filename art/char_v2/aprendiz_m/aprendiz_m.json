@@ -2041,6 +2041,136 @@
      "mao": null
     }
    ]
+  },
+  "parado_adaga_capa": {
+   "arquivo": "aprendiz_m_parado_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 4,
+   "fps": 6,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 237,
+      "y": 87,
+      "angulo": 2
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 241,
+      "y": 88,
+      "angulo": 2
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 237,
+      "y": 88,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 234,
+      "y": 88,
+      "angulo": 2
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "correr_adaga_capa": {
+   "arquivo": "aprendiz_m_correr_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 8,
+   "fps": 12,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 246,
+      "y": 120,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 252,
+      "y": 115,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 245,
+      "y": 102,
+      "angulo": 9
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 121,
+      "angulo": 9
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 130,
+      "angulo": 5
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 126,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 245,
+      "y": 116,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 242,
+      "y": 126,
+      "angulo": 7
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
   }
  },
  "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo.",
@@ -2143,5 +2273,6 @@
   }
  },
  "nota_arma_desenhada": "Animacoes *_adaga e *_espada ja trazem a arma desenhada (arma_desenhada=true, mao=null): com a adaga equipada use parado_adaga, correr_adaga, pulo_subindo_adaga, caindo_adaga, aterrissar_adaga, ataque1..3_adaga, ataque_ar_adaga, dash_adaga, dano_adaga, sem item de arma nem tira _mao. Esquiva, derrubado, levantar e morte sao iguais para todas as armas (sem arma). As animacoes sem sufixo continuam como reserva com item + tira _mao.",
- "nota_encaixe": "Cada quadro tem cabeca.angulo e costas.angulo (graus, positivo = inclinado pra frente/horario). Para itens de cabeca e costas: gire o deslocamento_do_centro pelo angulo, some ao ponto da ancora, e desenhe o item girado pelo mesmo angulo (horario). Espelhar tudo quando virado pra esquerda."
+ "nota_encaixe": "Cada quadro tem cabeca.angulo e costas.angulo (graus, positivo = inclinado pra frente/horario). Para itens de cabeca e costas: gire o deslocamento_do_centro pelo angulo, some ao ponto da ancora, e desenhe o item girado pelo mesmo angulo (horario). Espelhar tudo quando virado pra esquerda.",
+ "nota_capa_desenhada": "Animacoes *_capa ja tem a capa desenhada: com adaga + capa equipadas, use <anim>_adaga_capa quando existir e NAO desenhe item_capa. Se nao existir, cai para <anim>_adaga + item_capa por cima."
 }
