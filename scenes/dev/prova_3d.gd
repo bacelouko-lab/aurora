@@ -1,6 +1,7 @@
-## Cena de prova 3D: Aprendiz com shader toon, camera lateral, chao e fundo
-## do Mapa 1 em camadas e o HUD atual. Teclas 1 a 4 trocam os itens visiveis
-## pelo EquipmentService, e a aparencia sai so dos IDs equipados.
+## Versao minima jogavel em 3D (2.5D): Aprendiz com toon, combo de espada de
+## 3 golpes, pulo, bonecos de treino e efeitos de impacto (rastro da lamina,
+## faiscas, hit-stop, tremor de camera, numeros de dano, poeira).
+## Teclas 1 a 4 trocam os itens visiveis pelo EquipmentService.
 extends Node3D
 
 const BODY_ID := &"body.aprendiz_m"
@@ -10,22 +11,31 @@ const HOTKEYS := {
 	KEY_3: &"item.leather_cap",
 	KEY_4: &"item.backpack_beginner",
 }
-const HELP := "Mover: A/D ou setas   Ataque: Z\n1 adaga   2 espada   3 chapeu   4 mochila"
-const BG := "res://assets/backgrounds/map_01/"
+const HELP := "Mover: A/D ou setas   Pular: W   Ataque: Z (aperte de novo para o combo)\n1 adaga   2 espada   3 chapeu   4 mochila"
+const DUMMIES: Array[float] = [4.5, 9.0, 14.5]
+const RUN_DUST_SECONDS := 0.22
 
 var player: Player3D
-var camera: Camera3D
+var camera: SideCamera3D
+var trail: SwordTrail3D
+var _dust_left := 0.0
 
 
 func _ready() -> void:
 	_setup_character()
-	_build_world()
+	add_child(ProvaWorld3D.build())
 	player = Player3D.new()
 	player.name = "Player"
 	add_child(player)
 	player.setup(DataRegistry.get_data(BODY_ID) as CharacterModelData, GameState.lookup)
 	_refresh_appearance()
 	GameState.character.equipment.changed.connect(func(_s: Equipment.Slot) -> void: _refresh_appearance())
+	for x: float in DUMMIES:
+		var d := TrainingDummy3D.new()
+		d.position = Vector3(x, 0, 0)
+		add_child(d)
+	_setup_camera()
+	_setup_effects()
 	var hud := CombatHud.new()
 	hud.player = player
 	add_child(hud)
@@ -33,9 +43,36 @@ func _ready() -> void:
 	add_child(PlaySession.help_label(HELP))
 
 
-func _process(_delta: float) -> void:
-	if player:
-		camera.position.x = lerpf(camera.position.x, player.position.x, 0.08)
+func _setup_camera() -> void:
+	camera = SideCamera3D.new()
+	camera.target = player
+	add_child(camera)
+	camera.make_current()
+
+
+func _setup_effects() -> void:
+	trail = SwordTrail3D.new()
+	trail.source = player.visual.blade_points
+	add_child(trail)
+	player.hit_landed.connect(_on_hit)
+	player.jumped.connect(func() -> void: Dust3D.spawn(self, player.global_position, 8, 0.25))
+	player.landed.connect(func() -> void: Dust3D.spawn(self, player.global_position, 12, 0.35))
+
+
+func _process(delta: float) -> void:
+	var atk := player.combo.current() if player.combo else null
+	trail.emitting = atk != null and player.combo.frame <= atk.startup + atk.active + 3
+	_dust_left -= delta
+	if player.is_on_floor() and absf(player.velocity.x) > 2.0 and _dust_left <= 0.0:
+		_dust_left = RUN_DUST_SECONDS
+		Dust3D.spawn(self, player.global_position - Vector3(player.facing * 0.2, 0, 0), 3, 0.1)
+
+
+func _on_hit(_target: Node3D, at: Vector3, result: DamageFormula.Result, attack: AttackData) -> void:
+	var strong := attack.hitstop >= 8
+	HitSpark3D.spawn(self, at, 1.5 if strong else 1.0, player.facing)
+	DamageNumber3D.spawn(self, at, result.amount, result.is_crit)
+	camera.add_trauma(0.55 if strong else 0.3)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -59,48 +96,3 @@ func _setup_character() -> void:
 
 func _refresh_appearance() -> void:
 	player.visual.set_appearance(Appearance.from_equipment(GameState.character.equipment, GameState.lookup))
-
-
-func _build_world() -> void:
-	camera = Camera3D.new()
-	camera.fov = 30.0
-	camera.position = Vector3(0, 2.6, 14)
-	camera.rotation_degrees.x = -4.0
-	add_child(camera)
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-35, 10, 0)
-	sun.light_color = Color(1.0, 0.95, 0.85)
-	add_child(sun)
-	var env := WorldEnvironment.new()
-	env.environment = Environment.new()
-	env.environment.background_mode = Environment.BG_COLOR
-	env.environment.background_color = Color(0.55, 0.32, 0.17)
-	add_child(env)
-	_backdrop("fundo_distante.png", Vector3(0, 9, -40), 30.0)
-	for i: int in 3:
-		_backdrop("fundo_medio.png", Vector3(-30 + i * 30, 1.0, -12), 10.0)
-	for i: int in 7:
-		_backdrop("chao.png", Vector3(-17 + i * 5.6, -0.45, -0.6), 1.15)
-	_backdrop("plataforma.png", Vector3(7, 2.2, -0.6), 0.87)
-	var ground := StaticBody3D.new()
-	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(60, 2, 4)
-	shape.shape = box
-	shape.position.y = -1.0
-	ground.add_child(shape)
-	add_child(ground)
-
-
-## Plano 2D desenhado sem luz, com [param height] metros de altura.
-func _backdrop(file: String, pos: Vector3, height: float) -> Sprite3D:
-	var tex := load(BG + file) as Texture2D
-	var s := Sprite3D.new()
-	s.texture = tex
-	s.pixel_size = height / tex.get_height()
-	s.shaded = false
-	s.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	s.position = pos
-	add_child(s)
-	return s

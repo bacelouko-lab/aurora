@@ -107,7 +107,7 @@ Para gerar imagens de um combo roteirizado: `godot --rendering-driver opengl3 --
 
 ## Prova 3D (recomeço em 3D anime)
 
-Cena `scenes/dev/prova_3d.tscn` (abra e aperte F6). Mover: A/D ou setas, ataque: Z,
+Cena `scenes/dev/prova_3d.tscn` (abra e aperte F6). Mover: A/D ou setas, pular: W, ataque: Z (combo de 3),
 1 adaga, 2 espada, 3 chapéu, 4 mochila. Encaixe de cada item (osso, posição, giro,
 escala) fica em `data/visual/`. Corpo e animações do Mixamo importam com o mesmo
 esqueleto humanoide pelo `assets/models/characters/mixamo_bone_map.tres`; ao trazer

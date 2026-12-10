@@ -30,6 +30,13 @@ static func make(texture: Texture2D, world_scale: float) -> ShaderMaterial:
 	return mat
 
 
+## Toon de cor solida (pecas feitas de primitivas, como o boneco de treino).
+static func make_color(color: Color, world_scale: float) -> ShaderMaterial:
+	var mat := make(null, world_scale)
+	mat.set_shader_parameter(&"albedo_tint", color)
+	return mat
+
+
 static func _albedo(src: Material) -> Texture2D:
 	var std := src as BaseMaterial3D
 	return std.albedo_texture if std else null

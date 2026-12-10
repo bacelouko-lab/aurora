@@ -12,6 +12,8 @@ uniform float softness : hint_range(0.0, 0.5) = 0.04;
 uniform vec4 rim_color : source_color = vec4(1.0, 0.93, 0.80, 1.0);
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.25;
 uniform float rim_width : hint_range(0.0, 1.0) = 0.35;
+// Piscar branco ao levar golpe (0 = normal, 1 = branco).
+uniform float flash : hint_range(0.0, 1.0) = 0.0;
 
 
 void fragment() {
@@ -19,6 +21,7 @@ void fragment() {
 	ALBEDO = base_color;
 	float rim = smoothstep(1.0 - rim_width, 1.0, 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0));
 	EMISSION = base_color * shadow_tint.rgb + rim_color.rgb * rim * rim_strength * base_color;
+	EMISSION = mix(EMISSION, vec3(1.0, 0.97, 0.9), flash);
 }
 
 void light() {

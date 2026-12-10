@@ -13,5 +13,8 @@ source_height = 1.0
 socket_bones = {&"back": "UpperChest", &"head": "Head", &"weapon": "RightHand"}
 idle_path = "res://assets/models/characters/aprendiz/anim/idle.fbx"
 run_path = "res://assets/models/characters/aprendiz/anim/run.fbx"
-attack_paths = {&"dagger": "res://assets/models/characters/aprendiz/anim/ataque1_adaga.fbx", &"sword": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx"}
+combos = {
+&"dagger": [{"anim": "res://assets/models/characters/aprendiz/anim/ataque1_adaga.fbx", "attack": "attack.sword3d_1", "start": 0.2, "impact": 0.4}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_2", "start": 0.42, "impact": 0.8}],
+&"sword": [{"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_1", "start": 0.42, "impact": 0.8}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_adaga.fbx", "attack": "attack.sword3d_2", "start": 0.22, "impact": 0.4}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_3", "start": 0.22, "impact": 0.8}]
+}
 default_family = &"dagger"
