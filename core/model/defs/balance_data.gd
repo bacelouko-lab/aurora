@@ -3,6 +3,10 @@
 class_name BalanceData
 extends GameData
 
+@export_group("Mundo 3D")
+## Conversao das medidas dos dados de combate (em pixels do 2D) para metros.
+@export var pixels_per_meter: float = 100.0
+
 @export_group("Progressao")
 @export var max_level: int = 20
 @export var stat_points_per_level: int = 5

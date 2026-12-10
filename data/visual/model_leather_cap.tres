@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ModelVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/model_visual_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"model.leather_cap"
+name_key = "ITEM_LEATHER_CAP"
+scene_path = "res://assets/models/items/leather_cap.glb"
+socket = &"head"
+offset = Vector3(0, 0.075, -0.015)
+rotation_deg = Vector3(0, 0, 0)
+scale = 0.28
+weapon_family = &""

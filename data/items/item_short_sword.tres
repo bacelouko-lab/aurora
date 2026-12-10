@@ -11,3 +11,4 @@ level = 4
 base_stats = {"attack": 16.0, "crit_chance": 0.02}
 buy_price = 180
 hides_hair = 0
+model_id = &"model.short_sword"

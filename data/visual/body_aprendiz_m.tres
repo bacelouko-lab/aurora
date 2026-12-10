@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterModelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/character_model_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"body.aprendiz_m"
+name_key = "CLASS_NOVICE"
+scene_path = "res://assets/models/characters/aprendiz/aprendiz_m.fbx"
+height_m = 1.5
+facing_yaw_deg = 75.0
+source_height = 1.0
+socket_bones = {&"back": "UpperChest", &"head": "Head", &"weapon": "RightHand"}
+idle_path = "res://assets/models/characters/aprendiz/anim/idle.fbx"
+run_path = "res://assets/models/characters/aprendiz/anim/run.fbx"
+combos = {
+&"dagger": [{"anim": "res://assets/models/characters/aprendiz/anim/ataque1_adaga.fbx", "attack": "attack.sword3d_1", "start": 0.2, "impact": 0.4}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_2", "start": 0.42, "impact": 0.8}],
+&"sword": [{"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_1", "start": 0.42, "impact": 0.8}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_adaga.fbx", "attack": "attack.sword3d_2", "start": 0.22, "impact": 0.4}, {"anim": "res://assets/models/characters/aprendiz/anim/ataque1_espada.fbx", "attack": "attack.sword3d_3", "start": 0.22, "impact": 0.8}]
+}
+default_family = &"dagger"

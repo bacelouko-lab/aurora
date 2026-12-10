@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ModelVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/model_visual_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"model.dagger_beginner"
+name_key = "ITEM_DAGGER_BEGINNER"
+scene_path = "res://assets/models/items/dagger_beginner.glb"
+socket = &"weapon"
+offset = Vector3(-0.035, 0.035, 0)
+rotation_deg = Vector3(0, 0, -90)
+scale = 0.2
+weapon_family = &"dagger"

@@ -11,7 +11,9 @@ const COMBO_TIMEOUT_FRAMES := 90
 const SLOT_ACTIONS: Array[StringName] = [&"skill_1", &"skill_2", &"skill_3", &"skill_4"]
 const PAD_SLOT_TEXT: Array[String] = ["LB+X", "LB+Y", "LB+A", "LB+B"]
 
-var player: Player
+## Jogador lido pelo HUD (Player 2D ou Player3D): precisa de hp, mp, energy,
+## loadout, special_id, skill_level(), attack_for_slot() e get_cooldown_left().
+var player: Node
 var _root := Control.new()
 var _bars: Array = []          # [TextureProgressBar, Label, pool getter name]
 var _skill_slots: Array = []   # Dictionary por slot (4 skills + especial)
@@ -196,8 +198,9 @@ func _process(_delta: float) -> void:
 		(b[0] as TextureProgressBar).value = pool.ratio() * 1000.0
 		(b[1] as Label).text = "%d / %d" % [roundi(pool.current), roundi(pool.maximum)] if b[2] != &"energy" else ""
 	for i in 4:
-		_update_skill_slot(_skill_slots[i], player.loadout[i], _slot_key(i))
-	_update_skill_slot(_skill_slots[4], player.special_id, InputRouter.get_prompt(&"special"))
+		var loadout: Array[StringName] = player.get(&"loadout")
+		_update_skill_slot(_skill_slots[i], loadout[i], _slot_key(i))
+	_update_skill_slot(_skill_slots[4], player.get(&"special_id") as StringName, InputRouter.get_prompt(&"special"))
 	_update_potions()
 	_update_exp()
 
@@ -210,14 +213,15 @@ func _update_skill_slot(slot: Dictionary, id: StringName, key: String) -> void:
 	var skill := def as SkillData
 	icon.texture = skill.icon if skill else null
 	var text: Label = slot["text"]
-	text.text = "" if skill == null or player.skill_level(id) <= 0 else "Nv %d" % player.skill_level(id)
+	var lv: int = player.call(&"skill_level", id)
+	text.text = "" if skill == null or lv <= 0 else "Nv %d" % lv
 	var ratio := 0.0
 	if slot["special"]:
-		ratio = 1.0 - player.energy.ratio()
+		ratio = 1.0 - (player.get(&"energy") as ResourcePool).ratio()
 	else:
-		var data := player.attack_for_slot(id)
+		var data := player.call(&"attack_for_slot", id) as AttackData
 		if data and data.cooldown > 0.0:
-			ratio = clampf(player.get_cooldown_left(id) / data.cooldown, 0.0, 1.0)
+			ratio = clampf((player.call(&"get_cooldown_left", id) as float) / data.cooldown, 0.0, 1.0)
 	cd.value = ratio * 1000.0
 	icon.modulate = Color.WHITE if ratio <= 0.0 else Color(0.75, 0.75, 0.75)
 
@@ -232,7 +236,7 @@ func _update_potions() -> void:
 		(slot["text"] as Label).text = "x%d" % n
 		_set_key(slot, InputRouter.get_prompt(actions[i]))
 		(slot["icon"] as TextureRect).modulate = Color.WHITE if n > 0 else Color(0.4, 0.4, 0.4)
-		(slot["cooldown"] as TextureProgressBar).value = clampf(player.get_cooldown_left(&"potion") / Player.POTION_COOLDOWN, 0.0, 1.0) * 1000.0
+		(slot["cooldown"] as TextureProgressBar).value = clampf((player.call(&"get_cooldown_left", &"potion") as float) / Player.POTION_COOLDOWN, 0.0, 1.0) * 1000.0
 
 
 func _update_exp() -> void:

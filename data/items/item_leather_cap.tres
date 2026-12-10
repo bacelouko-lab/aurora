@@ -11,3 +11,4 @@ level = 3
 base_stats = {"defense": 4.0, "max_hp": 10.0}
 buy_price = 90
 hides_hair = 1
+model_id = &"model.leather_cap"

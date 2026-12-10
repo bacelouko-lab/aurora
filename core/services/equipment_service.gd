@@ -51,6 +51,20 @@ func unequip(c: CharacterData, slot: Equipment.Slot) -> Result:
 	return Result.OK
 
 
+## Liga ou desliga um item pelo ID base: se esta equipado, volta para o
+## inventario; se esta no inventario, e equipado. Usado na sala de prova.
+func toggle_by_base_id(c: CharacterData, base_id: StringName) -> Result:
+	for slot: int in Equipment.Slot.size():
+		var it := c.equipment.get_item(slot as Equipment.Slot)
+		if it != null and it.base_id == base_id:
+			return unequip(c, slot as Equipment.Slot)
+	for i: int in c.inventory.slots.size():
+		var it := c.inventory.slots[i]
+		if it != null and it.base_id == base_id:
+			return equip_from_inventory(c, i)
+	return Result.NO_ITEM
+
+
 func _target_slot(c: CharacterData, item_slot: ItemData.Slot) -> Equipment.Slot:
 	var options := Equipment.slots_for(item_slot)
 	for s in options:

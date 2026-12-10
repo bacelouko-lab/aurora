@@ -35,6 +35,10 @@ static func _refs_of(data: GameData) -> Array[StringName]:
 		refs.append((data as EnemyData).summon_id)
 	elif data is SkillData:
 		refs.append((data as SkillData).attack_id)
+	elif data is CharacterModelData:
+		refs.append_array((data as CharacterModelData).attack_ids())
+	elif data is ItemData:
+		refs.append((data as ItemData).model_id)
 	elif data is ClassData:
 		refs.append_array((data as ClassData).skills)
 		refs.append((data as ClassData).previous_class)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ModelVisualData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/model/defs/model_visual_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"model.backpack_beginner"
+name_key = "ITEM_BACKPACK_BEGINNER"
+scene_path = "res://assets/models/items/backpack_beginner.glb"
+socket = &"back"
+offset = Vector3(0, -0.13, -0.09)
+rotation_deg = Vector3(0, 180, 0)
+scale = 0.28
+weapon_family = &""
