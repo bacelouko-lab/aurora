@@ -12,3 +12,4 @@ base_stats = {"attack": 6.0}
 buy_price = 40
 hides_hair = 0
 visual_id = &"weapon.dagger_beginner"
+model_id = &"model.dagger_beginner"

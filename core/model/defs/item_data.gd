@@ -11,6 +11,8 @@ enum Slot { WEAPON, HEAD, BACK, ARMOR, BOOTS, GLOVES, RING, NECKLACE, CONSUMABLE
 @export var allowed_classes: Array[StringName] = []
 ## ID do visual para slots visiveis (Arma, Topo, Costa).
 @export var visual_id: StringName = &""
+## ID do visual 3D (model.*) para slots visiveis. Vazio = item sem visual 3D.
+@export var model_id: StringName = &""
 @export var buy_price: int = 0
 ## Atributos base do item: chave (primaria ou derivada) -> valor.
 ## Ex.: {"attack": 8} numa arma, {"defense": 4, "max_hp": 10} numa armadura.
