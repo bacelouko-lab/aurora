@@ -12,6 +12,7 @@ const SCENES := [
 	["elmo_capa", 240, &"adaga", &"elmo", &"capa", 300, ["correr"]],
 	["chapeu_mochila", 320, &"adaga", &"chapeu", &"mochila", 400, ["parado", "dash"]],
 	["adaga_capa", 530, &"adaga", &"faixa", &"capa", 620, ["parado", "correr"]],
+	["combo_capa", 630, &"adaga", &"faixa", &"capa", 790, ["ataque", "pulo", "caindo", "aterrissar", "dash", "dano"]],
 	["elmo_capa_queda", 410, &"adaga", &"elmo", &"capa", 520, ["derrubado", "levantar"]],
 ]
 
@@ -29,6 +30,13 @@ class Script1:
 			cmd.move_x = 1.0 if frame < 270 else -1.0
 		if frame >= 570 and frame < 610:
 			cmd.move_x = 1.0
+		if frame in [640, 656, 674, 726]:
+			cmd.pressed.append(InputCommand.Action.ATTACK)
+		if frame == 716:
+			cmd.pressed.append(InputCommand.Action.JUMP)
+		cmd.jump_held = frame >= 716 and frame < 736
+		if frame == 756:
+			cmd.pressed.append(InputCommand.Action.DASH)
 		if frame == 370:
 			cmd.pressed.append(InputCommand.Action.DASH)
 		return cmd
@@ -71,12 +79,14 @@ func _physics_process(_delta: float) -> bool:
 		_maybe_grab()
 	if _frame == 420:
 		_knockdown()
-	return _frame > 622
+	if _frame == 776:
+		_knockdown(0)
+	return _frame > 792
 
 
-func _knockdown() -> void:
+func _knockdown(reaction: int = 3) -> void:
 	var atk: Resource = load("res://core/model/defs/attack_data.gd").new()
-	atk.set(&"reaction", 3)
+	atk.set(&"reaction", reaction)
 	atk.set(&"hitstun", 14)
 	atk.set(&"push", Vector2(120, 0))
 	var info: RefCounted = load("res://gameplay/combat/hit_info.gd").new()
@@ -98,7 +108,7 @@ func _begin(i: int) -> void:
 func _maybe_grab() -> void:
 	var spr: AnimatedSprite2D = _vis.get(&"_sprite")
 	var key := "%s/%d" % [spr.animation, spr.frame]
-	if _seen.has(key) or _shots.size() >= 16:
+	if _seen.has(key) or _shots.size() >= 30:
 		return
 	for prefix: String in SCENES[_scene][6]:
 		if String(spr.animation).begins_with(prefix):

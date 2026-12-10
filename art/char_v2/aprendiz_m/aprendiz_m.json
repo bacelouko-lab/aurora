@@ -2171,6 +2171,366 @@
      "mao": null
     }
    ]
+  },
+  "pulo_subindo_adaga_capa": {
+   "arquivo": "aprendiz_m_pulo_subindo_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 3,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 156,
+      "angulo": 3
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 253,
+      "y": 107,
+      "angulo": 3
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 121,
+      "angulo": 1
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "caindo_adaga_capa": {
+   "arquivo": "aprendiz_m_caindo_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 1,
+   "fps": 8,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 146,
+      "angulo": 5
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "aterrissar_adaga_capa": {
+   "arquivo": "aprendiz_m_aterrissar_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 2,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 128,
+      "angulo": 2
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 215,
+      "y": 93,
+      "angulo": 3
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "ataque1_adaga_capa": {
+   "arquivo": "aprendiz_m_ataque1_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 260,
+      "y": 102,
+      "angulo": 6
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 228,
+      "y": 104,
+      "angulo": 17
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 244,
+      "y": 109,
+      "angulo": 11
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 280,
+      "y": 106,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "ataque2_adaga_capa": {
+   "arquivo": "aprendiz_m_ataque2_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 102,
+      "angulo": 3
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 237,
+      "y": 105,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 238,
+      "y": 103,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 211,
+      "y": 100,
+      "angulo": -1
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "ataque3_adaga_capa": {
+   "arquivo": "aprendiz_m_ataque3_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 6,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 3,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 258,
+      "y": 148,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 244,
+      "y": 116,
+      "angulo": 5
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 205,
+      "y": 62,
+      "angulo": 21
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 195,
+      "y": 129,
+      "angulo": 20
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 268,
+      "y": 163,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 230,
+      "y": 102,
+      "angulo": 0
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "ataque_ar_adaga_capa": {
+   "arquivo": "aprendiz_m_ataque_ar_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 3,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 255,
+      "y": 34,
+      "angulo": 10
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 248,
+      "y": 49,
+      "angulo": 7
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 248,
+      "y": 37,
+      "angulo": 16
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "dash_adaga_capa": {
+   "arquivo": "aprendiz_m_dash_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 4,
+   "fps": 14,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 259,
+      "y": 139,
+      "angulo": 16
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 244,
+      "y": 138,
+      "angulo": 22
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 269,
+      "y": 163,
+      "angulo": 21
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 290,
+      "y": 153,
+      "angulo": 21
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
+  },
+  "dano_adaga_capa": {
+   "arquivo": "aprendiz_m_dano_adaga_capa.png",
+   "arma_desenhada": true,
+   "capa_desenhada": true,
+   "quadros": 2,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 198,
+      "y": 105,
+      "angulo": -19
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 256,
+      "y": 134,
+      "angulo": -15
+     },
+     "costas": null,
+     "mao": null
+    }
+   ]
   }
  },
  "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo.",
