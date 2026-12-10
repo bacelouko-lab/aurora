@@ -47,6 +47,9 @@ const DEFAULTS := {
 	&"debug_drop": [["key", KEY_F7]],
 	&"debug_save": [["key", KEY_F8]],
 	&"debug_look": [["key", KEY_F9]],
+	&"debug_weapon": [["key", KEY_F10]],
+	&"debug_head": [["key", KEY_F11]],
+	&"debug_back": [["key", KEY_F12]],
 }
 
 var current_device: Device = Device.KEYBOARD

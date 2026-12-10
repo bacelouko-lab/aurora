@@ -4,7 +4,7 @@
 extends Node2D
 
 const BOUNDS := Rect2(-200, -500, 3200, 1750)
-const HELP := "Mover: A/D  Pular: W  Descer: S  Ataque: Z  Dash: AA/DD  Esquiva: Espaco\nSkills: U I O P  Especial: Ç  Pocoes: 1 2  Personagem: Tab  Interagir: Y\nF3 debug  F4 hitboxes  F5 recolocar  F6 +EXP  F7 item  F8 salvar  F9 aparencia"
+const HELP := "Mover: A/D  Pular: W  Descer: S  Ataque: Z  Dash: AA/DD  Esquiva: Espaco\nSkills: U I O P  Especial: Ç  Pocoes: 1 2  Personagem: Tab  Interagir: Y\nF3 debug  F4 hitboxes  F5 recolocar  F6 +EXP  F7 item  F8 salvar  F9 aparencia  F10-F12 itens"
 
 var session: PlaySession
 var player: Player

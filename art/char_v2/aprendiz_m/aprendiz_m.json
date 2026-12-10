@@ -13,6 +13,7 @@
  "animacoes": {
   "parado": {
    "arquivo": "aprendiz_m_parado.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 6,
    "loop": true,
@@ -99,6 +100,7 @@
   },
   "correr": {
    "arquivo": "aprendiz_m_correr.png",
+   "arma_desenhada": false,
    "quadros": 8,
    "fps": 12,
    "loop": true,
@@ -144,8 +146,8 @@
     },
     {
      "cabeca": {
-      "x": 185,
-      "y": 327,
+      "x": 242,
+      "y": 89,
       "angulo": 0
      },
      "costas": {
@@ -261,6 +263,7 @@
   },
   "pulo_subindo": {
    "arquivo": "aprendiz_m_pulo_subindo.png",
+   "arma_desenhada": false,
    "quadros": 3,
    "fps": 10,
    "loop": false,
@@ -328,6 +331,7 @@
   },
   "caindo": {
    "arquivo": "aprendiz_m_caindo.png",
+   "arma_desenhada": false,
    "quadros": 1,
    "fps": 8,
    "loop": true,
@@ -357,6 +361,7 @@
   },
   "aterrissar": {
    "arquivo": "aprendiz_m_aterrissar.png",
+   "arma_desenhada": false,
    "quadros": 2,
    "fps": 12,
    "loop": false,
@@ -405,6 +410,7 @@
   },
   "ataque1": {
    "arquivo": "aprendiz_m_ataque1.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 12,
    "loop": false,
@@ -491,6 +497,7 @@
   },
   "ataque2": {
    "arquivo": "aprendiz_m_ataque2.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 12,
    "loop": false,
@@ -577,6 +584,7 @@
   },
   "ataque3": {
    "arquivo": "aprendiz_m_ataque3.png",
+   "arma_desenhada": false,
    "quadros": 5,
    "fps": 12,
    "loop": false,
@@ -584,8 +592,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 210,
-      "y": 356,
+      "x": 248,
+      "y": 186,
       "angulo": 0
      },
      "costas": {
@@ -682,6 +690,7 @@
   },
   "ataque_ar": {
    "arquivo": "aprendiz_m_ataque_ar.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 12,
    "loop": false,
@@ -768,6 +777,7 @@
   },
   "dash": {
    "arquivo": "aprendiz_m_dash.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 14,
    "loop": false,
@@ -832,8 +842,8 @@
     },
     {
      "cabeca": {
-      "x": 231,
-      "y": 222,
+      "x": 246,
+      "y": 192,
       "angulo": 0
      },
      "costas": {
@@ -854,6 +864,7 @@
   },
   "esquiva": {
    "arquivo": "aprendiz_m_esquiva.png",
+   "arma_desenhada": false,
    "quadros": 5,
    "fps": 14,
    "loop": false,
@@ -875,8 +886,8 @@
     },
     {
      "cabeca": {
-      "x": 176,
-      "y": 253,
+      "x": 174,
+      "y": 252,
       "angulo": 0
      },
      "costas": {
@@ -903,8 +914,8 @@
     },
     {
      "cabeca": {
-      "x": 127,
-      "y": 365,
+      "x": 216,
+      "y": 264,
       "angulo": 0
      },
      "costas": {
@@ -933,6 +944,7 @@
   },
   "dano": {
    "arquivo": "aprendiz_m_dano.png",
+   "arma_desenhada": false,
    "quadros": 2,
    "fps": 10,
    "loop": false,
@@ -981,6 +993,7 @@
   },
   "derrubado": {
    "arquivo": "aprendiz_m_derrubado.png",
+   "arma_desenhada": false,
    "quadros": 3,
    "fps": 10,
    "loop": false,
@@ -1032,6 +1045,7 @@
   },
   "levantar": {
    "arquivo": "aprendiz_m_levantar.png",
+   "arma_desenhada": false,
    "quadros": 4,
    "fps": 8,
    "loop": false,
@@ -1054,7 +1068,7 @@
     {
      "cabeca": {
       "x": 249,
-      "y": 238,
+      "y": 236,
       "angulo": 0
      },
      "costas": {
@@ -1095,22 +1109,37 @@
     }
    ]
   },
-  "morte": {
-   "arquivo": "aprendiz_m_morte.png",
-   "quadros": 5,
-   "fps": 8,
-   "loop": false,
+  "parado_adaga": {
+   "arquivo": "aprendiz_m_parado_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 4,
+   "fps": 6,
+   "loop": true,
    "quadro_acerto": null,
    "ancoras": [
     {
      "cabeca": {
-      "x": 201,
-      "y": 138,
+      "x": 239,
+      "y": 102,
       "angulo": 0
      },
      "costas": {
-      "x": 187,
-      "y": 190,
+      "x": 210,
+      "y": 167,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 238,
+      "y": 93,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 207,
+      "y": 165,
       "angulo": 0,
       "frente": false
      },
@@ -1119,12 +1148,12 @@
     {
      "cabeca": {
       "x": 235,
-      "y": 209,
+      "y": 91,
       "angulo": 0
      },
      "costas": {
-      "x": 202,
-      "y": 240,
+      "x": 207,
+      "y": 164,
       "angulo": 0,
       "frente": false
      },
@@ -1132,27 +1161,37 @@
     },
     {
      "cabeca": {
-      "x": 228,
-      "y": 266,
-      "angulo": 0
-     },
-     "costas": {
-      "x": 185,
-      "y": 277,
-      "angulo": 0,
-      "frente": false
-     },
-     "mao": null
-    },
-    {
-     "cabeca": {
-      "x": 260,
-      "y": 340,
+      "x": 238,
+      "y": 103,
       "angulo": 0
      },
      "costas": {
       "x": 211,
-      "y": 323,
+      "y": 167,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "correr_adaga": {
+   "arquivo": "aprendiz_m_correr_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 8,
+   "fps": 12,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 246,
+      "y": 148,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 188,
+      "y": 203,
       "angulo": 0,
       "frente": false
      },
@@ -1160,13 +1199,211 @@
     },
     {
      "cabeca": {
-      "x": 306,
-      "y": 352,
+      "x": 244,
+      "y": 159,
       "angulo": 0
      },
      "costas": {
-      "x": 258,
-      "y": 331,
+      "x": 209,
+      "y": 212,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 149,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 209,
+      "y": 204,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 246,
+      "y": 138,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 200,
+      "y": 190,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 241,
+      "y": 157,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 216,
+      "y": 209,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 246,
+      "y": 163,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 220,
+      "y": 212,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 158,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 215,
+      "y": 210,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 148,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 217,
+      "y": 202,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "pulo_subindo_adaga": {
+   "arquivo": "aprendiz_m_pulo_subindo_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 3,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 170,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 232,
+      "y": 217,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 237,
+      "y": 144,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 202,
+      "y": 201,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 197,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 220,
+      "y": 234,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "caindo_adaga": {
+   "arquivo": "aprendiz_m_caindo_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 1,
+   "fps": 8,
+   "loop": true,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 142,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 194,
+      "y": 200,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "aterrissar_adaga": {
+   "arquivo": "aprendiz_m_aterrissar_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 2,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 239,
+      "y": 205,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 214,
+      "y": 238,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 238,
+      "y": 149,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 200,
+      "y": 202,
       "angulo": 0,
       "frente": false
      },
@@ -1176,11 +1413,11 @@
   },
   "ataque1_adaga": {
    "arquivo": "aprendiz_m_ataque1_adaga.png",
+   "arma_desenhada": true,
    "quadros": 4,
    "fps": 12,
    "loop": false,
    "quadro_acerto": 1,
-   "arma_desenhada": true,
    "ancoras": [
     {
      "cabeca": {
@@ -1239,6 +1476,468 @@
      "mao": null
     }
    ]
+  },
+  "ataque2_adaga": {
+   "arquivo": "aprendiz_m_ataque2_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 240,
+      "y": 106,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 210,
+      "y": 172,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 202,
+      "y": 102,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 172,
+      "y": 171,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 202,
+      "y": 87,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 189,
+      "y": 154,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 214,
+      "y": 104,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 186,
+      "y": 171,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "ataque3_adaga": {
+   "arquivo": "aprendiz_m_ataque3_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 5,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 2,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 258,
+      "y": 184,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 188,
+      "y": 220,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 223,
+      "y": 142,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 166,
+      "y": 196,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 227,
+      "y": 153,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 199,
+      "y": 187,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 270,
+      "y": 209,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 138,
+      "y": 239,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 222,
+      "y": 131,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 190,
+      "y": 190,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "ataque_ar_adaga": {
+   "arquivo": "aprendiz_m_ataque_ar_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 255,
+      "y": 155,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 146,
+      "y": 208,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 160,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 128,
+      "y": 211,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 250,
+      "y": 195,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 165,
+      "y": 235,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 156,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 188,
+      "y": 212,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "dash_adaga": {
+   "arquivo": "aprendiz_m_dash_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 4,
+   "fps": 14,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 259,
+      "y": 159,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 181,
+      "y": 207,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 266,
+      "y": 182,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 122,
+      "y": 226,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 197,
+      "y": 341,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 108,
+      "y": 250,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 262,
+      "y": 185,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 184,
+      "y": 226,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "dano_adaga": {
+   "arquivo": "aprendiz_m_dano_adaga.png",
+   "arma_desenhada": true,
+   "quadros": 2,
+   "fps": 10,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 198,
+      "y": 126,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 184,
+      "y": 189,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 211,
+      "y": 127,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 190,
+      "y": 186,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "ataque2_espada": {
+   "arquivo": "aprendiz_m_ataque2_espada.png",
+   "arma_desenhada": true,
+   "quadros": 4,
+   "fps": 12,
+   "loop": false,
+   "quadro_acerto": 1,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 257,
+      "y": 213,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 166,
+      "y": 242,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 193,
+      "y": 195,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 168,
+      "y": 231,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 169,
+      "y": 182,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 129,
+      "y": 181,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 182,
+      "y": 193,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 164,
+      "y": 232,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
+  },
+  "morte": {
+   "arquivo": "aprendiz_m_morte.png",
+   "arma_desenhada": false,
+   "quadros": 5,
+   "fps": 8,
+   "loop": false,
+   "quadro_acerto": null,
+   "ancoras": [
+    {
+     "cabeca": {
+      "x": 201,
+      "y": 138,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 187,
+      "y": 190,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 235,
+      "y": 208,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 202,
+      "y": 240,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 228,
+      "y": 266,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 185,
+      "y": 277,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 260,
+      "y": 340,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 211,
+      "y": 323,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 306,
+      "y": 352,
+      "angulo": 0
+     },
+     "costas": {
+      "x": 258,
+      "y": 331,
+      "angulo": 0,
+      "frente": false
+     },
+     "mao": null
+    }
+   ]
   }
  },
  "nota_mao": "mao = null: esconder a arma nesse quadro (esquiva, derrubado, levantar, morte). Angulo em graus, 0 = apontando para a frente (direita), positivo = para baixo.",
@@ -1269,6 +1968,76 @@
     14
    ],
    "nota": "centro da imagem = ponto cabeca + deslocamento; desenhar por cima do corpo"
+  },
+  "espada": {
+   "arquivo": "item_espada.png",
+   "tamanho": [
+    200,
+    56
+   ],
+   "empunhadura": [
+    30,
+    28
+   ],
+   "aponta_para": "direita",
+   "ancora": "mao",
+   "nota": "reserva: so para animacoes sem arma desenhada; ataque2_espada ja tem a espada desenhada"
+  },
+  "elmo": {
+   "arquivo": "item_elmo.png",
+   "tamanho": [
+    104,
+    112
+   ],
+   "ancora": "cabeca",
+   "deslocamento_do_centro": [
+    2,
+    -20
+   ],
+   "camada": "frente",
+   "nota": "centro da imagem = ponto cabeca + deslocamento"
+  },
+  "chapeu": {
+   "arquivo": "item_chapeu.png",
+   "tamanho": [
+    140,
+    82
+   ],
+   "ancora": "cabeca",
+   "deslocamento_do_centro": [
+    2,
+    -26
+   ],
+   "camada": "frente"
+  },
+  "capa": {
+   "arquivo": "item_capa.png",
+   "tamanho": [
+    149,
+    200
+   ],
+   "ancora": "costas",
+   "deslocamento_do_centro": [
+    -25,
+    80
+   ],
+   "camada": "atras",
+   "nota": "desenhar ATRAS do corpo"
+  },
+  "mochila": {
+   "arquivo": "item_mochila.png",
+   "tamanho": [
+    103,
+    120
+   ],
+   "ancora": "costas",
+   "deslocamento_do_centro": [
+    -30,
+    40
+   ],
+   "camada": "atras",
+   "nota": "desenhar ATRAS do corpo"
   }
- }
+ },
+ "nota_arma_desenhada": "Animacoes *_adaga e *_espada ja trazem a arma desenhada (arma_desenhada=true, mao=null): com a adaga equipada use parado_adaga, correr_adaga, pulo_subindo_adaga, caindo_adaga, aterrissar_adaga, ataque1..3_adaga, ataque_ar_adaga, dash_adaga, dano_adaga, sem item de arma nem tira _mao. Esquiva, derrubado, levantar e morte sao iguais para todas as armas (sem arma). As animacoes sem sufixo continuam como reserva com item + tira _mao."
 }

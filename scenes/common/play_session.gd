@@ -1,6 +1,6 @@
 ## Monta o que toda area jogavel precisa: jogador ligado ao personagem salvo,
 ## visual, camera, HUDs, janela do personagem, drops e monstros que renascem.
-## Tambem trata os atalhos de teste do M2 (F6-F9) e os portais.
+## Tambem trata os atalhos de teste do M2 (F6-F12) e os portais.
 class_name PlaySession
 extends Node
 
@@ -62,6 +62,7 @@ func _refresh_visual() -> void:
 		visual.apply_character(GameState.character)
 		# Por enquanto so existe a ficha do Aprendiz masculino.
 		sheet_visual.enabled = GameState.character.body == &"m"
+		sheet_visual.apply_character(GameState.character)
 
 
 ## Coloca um monstro que renasce [param respawn] segundos depois de morrer
@@ -131,6 +132,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		EventBus.toast.emit("Jogo salvo (slot %d)" % (GameState.current_slot + 1), Color(0.6, 0.9, 1))
 	elif event.is_action_pressed(&"debug_look"):
 		_cycle_look()
+	else:
+		for slot: StringName in [&"weapon", &"head", &"back"]:
+			if event.is_action_pressed(StringName("debug_" + slot)):
+				var shown := sheet_visual.cycle_debug(slot)
+				EventBus.toast.emit("Teste visual: %s" % (shown if shown != &"" else &"nada"), Color(0.6, 0.9, 1))
 
 
 ## Percorre corpo x cabelo x cor (a tela de criacao chega no M3).

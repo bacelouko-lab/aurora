@@ -1,8 +1,10 @@
 ## Visual do personagem em sprite sheets (arte V2): le o JSON da ficha
-## (celula, pivo, animacoes, ancoras) e monta um AnimatedSprite2D. Golpes
-## seguem o tempo do AttackData (o quadro de acerto cai no primeiro quadro
-## ativo) e a arma fica presa na ancora "mao" de cada quadro. Onde a ficha
-## nao tem animacao, mostra o visual antigo ([member fallback]).
+## (celula, pivo, animacoes, ancoras, itens) e monta um AnimatedSprite2D.
+## Golpes seguem o tempo do AttackData (o quadro de acerto cai no primeiro
+## quadro ativo). A arma vem desenhada na tira (<anim>_<arma>) quando existe;
+## senao o item fica preso na ancora "mao" com a tira _mao por cima. Itens de
+## cabeca e costas ficam nas ancoras "cabeca" e "costas". Onde a ficha nao
+## tem animacao, mostra o visual antigo ([member fallback]).
 ## So mostra; nunca altera regras.
 class_name SheetCharacterVisual
 extends Node2D
@@ -16,13 +18,25 @@ const ATTACK_ANIMS := {
 	&"attack.sword_ground_3": &"ataque3", &"attack.skill_rising_slash": &"ataque3",
 	&"attack.special_fury_blade": &"ataque3", &"attack.skill_charge": &"ataque2",
 }
-## Pega da arma antiga (sem item na ficha): distancia do cabo a borda esquerda.
-const GRIP_FROM_LEFT := 18.0
-## Quadros com a cabeca deitada: a ancora cabeca ainda nao tem angulo, entao a
-## faixa some neles (provisorio ate a arte marcar o angulo).
-const HEADBAND_HIDDEN := {
+## visual_id do item equipado -> item da ficha.
+const SHEET_ITEMS := {
+	&"weapon.dagger_beginner": &"adaga", &"weapon.sword_wood": &"espada",
+	&"top.headband_beginner": &"faixa", &"top.leather_cap": &"chapeu",
+	&"back.cape_tattered": &"capa",
+}
+## Ciclos das teclas de teste (F10 arma, F11 cabeca, F12 costas).
+const DEBUG_CYCLES := {
+	&"weapon": [&"adaga", &"espada", &""],
+	&"head": [&"faixa", &"elmo", &"chapeu", &""],
+	&"back": [&"", &"capa", &"mochila"],
+}
+## Quadros com a cabeca deitada: a ancora cabeca ainda nao tem angulo, entao o
+## item de cabeca some neles (provisorio ate a arte marcar o angulo).
+const HEAD_ITEM_HIDDEN := {
 	&"esquiva": [1, 2], &"derrubado": [0, 1, 2], &"levantar": [0], &"morte": [3, 4],
 }
+## Pega da arma antiga (sem item na ficha): distancia do cabo a borda esquerda.
+const GRIP_FROM_LEFT := 18.0
 
 var player: Node2D
 ## Visual antigo usado quando falta animacao; tambem fornece a arma equipada.
@@ -30,19 +44,23 @@ var fallback: Node2D
 var sheet_id := "aprendiz_m"
 ## Desligado (ex.: corpo feminino ainda sem ficha): so o visual antigo aparece.
 var enabled := true
-## Teste A/B: golpe 1 com a adaga desenhada na tira (ataque1_adaga) em vez do
-## item preso na mao. false volta ao ataque1 antigo.
-var drawn_weapon_attack1 := true
+## Teste A/B: usa as tiras com a arma desenhada (<anim>_adaga, ataque2_espada).
+## false volta ao item preso na mao em todas as animacoes.
+var use_drawn_weapons := true
+## Itens da ficha mostrados ("" = nenhum). Vem do equipamento; F10-F12 trocam.
+var weapon_item: StringName = &""
+var head_item: StringName = &""
+var back_item: StringName = &""
 var _body := Node2D.new()          # vira com scale.x; tudo dentro olha para a direita
 var _sprite := AnimatedSprite2D.new()
+var _back := Sprite2D.new()
 var _weapon := Sprite2D.new()
 var _hand := AnimatedSprite2D.new()  # dedos e punho por cima do cabo (tira _mao)
-var _headband := Sprite2D.new()
-var _sheet_weapon: Texture2D       # adaga V2 da ficha; null = usa a do visual antigo
-var _sheet_grip := Vector2.ZERO
-var _headband_offset := Vector2.ZERO
+var _head := Sprite2D.new()
+var _items: Dictionary = {}        # nome -> {tex, grip, offset}
 var _anchors: Dictionary = {}      # animacao -> Array de ancoras por quadro
 var _hit_frame: Dictionary = {}    # animacao -> quadro do acerto
+var _drawn: Dictionary = {}        # animacoes com a arma desenhada
 var _pivot := Vector2.ZERO
 var _was_on_floor := true
 var _was_knocked := false
@@ -57,21 +75,14 @@ func _init(p_player: Node2D = null, p_fallback: Node2D = null) -> void:
 func _ready() -> void:
 	add_child(_body)
 	_body.add_child(ContactShadow.new(Vector2(34, 8)))
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_sprite.scale = Vector2.ONE * ART_SCALE
+	for s: Node2D in [_back, _sprite, _weapon, _hand, _head]:
+		s.set(&"texture_filter", CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS)
+		s.scale = Vector2.ONE * ART_SCALE
+		_body.add_child(s)
 	_sprite.centered = false
-	_body.add_child(_sprite)
-	_weapon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_weapon.scale = Vector2.ONE * ART_SCALE
-	_body.add_child(_weapon)
-	_hand.texture_filter = _sprite.texture_filter
-	_hand.scale = _sprite.scale
 	_hand.centered = false
-	_body.add_child(_hand)
-	_headband.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_headband.scale = Vector2.ONE * ART_SCALE
-	_headband.z_index = 2
-	_body.add_child(_headband)
+	_back.z_index = -2
+	_head.z_index = 2
 	load_sheet(sheet_id)
 	_sprite.animation_finished.connect(func() -> void: _oneshot = &"")
 
@@ -95,6 +106,8 @@ func load_sheet(id: String) -> bool:
 		_add_animation(frames, n, load(dir + String(a["arquivo"])) as Texture2D, cell, a)
 		if a.get("arquivo_mao") != null:
 			_add_animation(hand_frames, n, load(dir + String(a["arquivo_mao"])) as Texture2D, cell, a)
+		if bool(a.get("arma_desenhada", false)):
+			_drawn[n] = true
 		_anchors[n] = a.get("ancoras", [])
 		_hit_frame[n] = int(a["quadro_acerto"]) if a.get("quadro_acerto") != null else -1
 	_load_items(dir, d.get("itens", {}))
@@ -117,16 +130,42 @@ func _add_animation(frames: SpriteFrames, n: StringName, tex: Texture2D, cell: V
 		frames.add_frame(n, at)
 
 
-## Itens desenhados no estilo da ficha (adaga na mao, faixa na cabeca).
+## Itens desenhados no estilo da ficha: armas pela empunhadura, o resto pelo
+## centro da imagem mais o deslocamento.
 func _load_items(dir: String, items: Dictionary) -> void:
-	var adaga: Dictionary = items.get("adaga", {})
-	_sheet_weapon = load(dir + String(adaga["arquivo"])) as Texture2D if adaga else null
-	if adaga:
-		_sheet_grip = Vector2(float(adaga["empunhadura"][0]), float(adaga["empunhadura"][1]))
-	var faixa: Dictionary = items.get("faixa", {})
-	_headband.texture = load(dir + String(faixa["arquivo"])) as Texture2D if faixa else null
-	if faixa:
-		_headband_offset = Vector2(float(faixa["deslocamento_do_centro"][0]), float(faixa["deslocamento_do_centro"][1]))
+	_items.clear()
+	for item_name: String in items:
+		var it: Dictionary = items[item_name]
+		var grip: Array = it.get("empunhadura", [])
+		var off: Array = it.get("deslocamento_do_centro", [0, 0])
+		_items[StringName(item_name)] = {
+			"tex": load(dir + String(it["arquivo"])) as Texture2D,
+			"grip": Vector2(float(grip[0]), float(grip[1])) if grip.size() == 2 else Vector2(-1, -1),
+			"offset": Vector2(float(off[0]), float(off[1])),
+		}
+
+
+## Pega os itens visiveis do personagem salvo (arma, Topo, Costa).
+func apply_character(c: CharacterData) -> void:
+	weapon_item = _sheet_item(c, Equipment.Slot.WEAPON)
+	head_item = _sheet_item(c, Equipment.Slot.HEAD)
+	back_item = _sheet_item(c, Equipment.Slot.BACK)
+
+
+func _sheet_item(c: CharacterData, slot: Equipment.Slot) -> StringName:
+	var item := c.equipment.get_item(slot)
+	var def: ItemData = DataRegistry.get_item(item.base_id) if item else null
+	return SHEET_ITEMS.get(def.visual_id, &"") if def else &""
+
+
+## Teclas de teste: passa para o proximo item do slot [param slot]
+## (&"weapon", &"head" ou &"back") e devolve o nome mostrado.
+func cycle_debug(slot: StringName) -> StringName:
+	var cycle: Array = DEBUG_CYCLES[slot]
+	var prop := StringName("%s_item" % slot)
+	var next: StringName = cycle[(cycle.find(get(prop)) + 1) % cycle.size()]
+	set(prop, next)
+	return next
 
 
 func has_animation(n: StringName) -> bool:
@@ -150,7 +189,7 @@ func anchor(kind: String) -> Variant:
 func _process(_delta: float) -> void:
 	if player == null:
 		return
-	var want := _animation_for_state()
+	var want := _with_weapon(_animation_for_state())
 	var use_sheet := enabled and want != &"" and has_animation(want)
 	visible = use_sheet
 	if fallback:
@@ -164,7 +203,16 @@ func _process(_delta: float) -> void:
 	elif _sprite.animation != want or (not _sprite.is_playing() and _sprite.sprite_frames.get_animation_loop(want)):
 		_sprite.play(want)
 	_update_weapon()
-	_update_headband()
+	_update_attached(_head, head_item, anchor("cabeca"), HEAD_ITEM_HIDDEN.get(_sprite.animation, []))
+	_update_attached(_back, back_item, anchor("costas"), [])
+
+
+## Troca pela versao com a arma desenhada (<anim>_<arma>) quando a ficha tem.
+func _with_weapon(n: StringName) -> StringName:
+	if n == &"" or weapon_item == &"" or not use_drawn_weapons:
+		return n
+	var drawn := StringName("%s_%s" % [n, weapon_item])
+	return drawn if has_animation(drawn) else n
 
 
 ## Quadro do golpe pelo tempo do ataque: preparo ate o quadro de acerto,
@@ -184,34 +232,44 @@ func _show_attack_frame(n: StringName, a: AttackData, f: int) -> void:
 	_sprite.frame = frame
 
 
+## Item de arma preso na mao (so quando a tira nao traz a arma desenhada).
 func _update_weapon() -> void:
-	var src: Sprite2D = fallback.get(&"_weapon") if fallback else null
 	var hand: Variant = anchor("mao")
-	_weapon.visible = hand != null and src != null and src.texture != null
-	var has_hand := _hand.sprite_frames.has_animation(_sprite.animation)
-	_hand.visible = _weapon.visible and has_hand
+	var item: Dictionary = _items.get(weapon_item, {})
+	var tex: Texture2D = item.get("tex") if item else _fallback_weapon()
+	_weapon.visible = hand != null and tex != null and weapon_item != &"" \
+		and not _drawn.has(_sprite.animation)
+	_hand.visible = _weapon.visible and _hand.sprite_frames.has_animation(_sprite.animation)
 	if not _weapon.visible:
 		return
-	if has_hand:
-		_hand.animation = _sprite.animation
-		_hand.frame = _sprite.frame
-		_hand.z_index = 1 if hand["front"] else -1
-	# So existe uma arma V2 ate agora: qualquer arma equipada usa a adaga da ficha.
-	_weapon.texture = _sheet_weapon if _sheet_weapon else src.texture
-	var size := _weapon.texture.get_size()
-	_weapon.offset = size * 0.5 - _sheet_grip if _sheet_weapon \
-		else Vector2(size.x * 0.5 - GRIP_FROM_LEFT, 0.0)
+	_weapon.texture = tex
+	var grip: Vector2 = item.get("grip", Vector2(-1, -1)) if item else Vector2(-1, -1)
+	if grip.x < 0.0:
+		grip = Vector2(GRIP_FROM_LEFT, tex.get_height() * 0.5)
+	_weapon.offset = tex.get_size() * 0.5 - grip
 	_weapon.position = hand["pos"]
 	_weapon.rotation_degrees = hand["angle"]
 	_weapon.z_index = 1 if hand["front"] else -1
+	if _hand.visible:
+		_hand.animation = _sprite.animation
+		_hand.frame = _sprite.frame
+		_hand.z_index = _weapon.z_index
 
 
-func _update_headband() -> void:
-	var head: Variant = anchor("cabeca")
-	var hidden: Array = HEADBAND_HIDDEN.get(_sprite.animation, [])
-	_headband.visible = _headband.texture != null and head != null and not (_sprite.frame in hidden)
-	if _headband.visible:
-		_headband.position = head["pos"] + _headband_offset * ART_SCALE
+func _fallback_weapon() -> Texture2D:
+	var src: Sprite2D = fallback.get(&"_weapon") if fallback else null
+	return src.texture if src else null
+
+
+## Item de cabeca/costas: centro da imagem na ancora mais o deslocamento.
+func _update_attached(s: Sprite2D, item_name: StringName, at: Variant, hidden_frames: Array) -> void:
+	var item: Dictionary = _items.get(item_name, {})
+	s.visible = not item.is_empty() and at != null and not (_sprite.frame in hidden_frames)
+	if not s.visible:
+		return
+	s.texture = item["tex"]
+	s.rotation_degrees = at["angle"]
+	s.position = at["pos"] + (item["offset"] as Vector2).rotated(s.rotation) * ART_SCALE
 
 
 ## Animacao da ficha para o estado do jogador; vazio = sem animacao.
@@ -232,10 +290,7 @@ func _animation_for_state() -> StringName:
 		Player.State.ATTACK:
 			_oneshot = &""
 			var a := player.call(&"current_attack") as AttackData
-			var anim: StringName = ATTACK_ANIMS.get(a.id, &"ataque_ar" if not on_floor else &"ataque1") if a else &"ataque1"
-			if anim == &"ataque1" and drawn_weapon_attack1 and has_animation(&"ataque1_adaga"):
-				return &"ataque1_adaga"
-			return anim
+			return ATTACK_ANIMS.get(a.id, &"ataque_ar" if not on_floor else &"ataque1") if a else &"ataque1"
 		Player.State.DASH:
 			return &"dash"
 		Player.State.DODGE:

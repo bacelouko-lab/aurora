@@ -46,7 +46,7 @@ func _physics_process(_delta: float) -> bool:
 		input.at = 40
 		(_room.get(&"player") as Object).set(&"input_source", input)
 	if _frame == 80:
-		_vis.set(&"drawn_weapon_attack1", false)
+		_vis.set(&"use_drawn_weapons", false)
 		var input: RefCounted = (_room.get(&"player") as Object).get(&"input_source")
 		input.set(&"at", 160)
 	if _vis:
