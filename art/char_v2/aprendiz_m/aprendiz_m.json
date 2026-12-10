@@ -846,8 +846,8 @@
       "largura": 113
      },
      "costas": {
-      "x": 226,
-      "y": 236,
+      "x": 218,
+      "y": 237,
       "angulo": 42,
       "frente": false
      },
@@ -1679,13 +1679,13 @@
      "cabeca": {
       "x": 270,
       "y": 209,
-      "angulo": 22,
+      "angulo": 20,
       "largura": 104
      },
      "costas": {
-      "x": 176,
+      "x": 173,
       "y": 204,
-      "angulo": 31,
+      "angulo": 28,
       "frente": false
      },
      "mao": null
@@ -1817,15 +1817,15 @@
     },
     {
      "cabeca": {
-      "x": 197,
-      "y": 341,
-      "angulo": -56,
-      "largura": 95
+      "x": 273,
+      "y": 217,
+      "angulo": 21,
+      "largura": 109
      },
      "costas": {
-      "x": 185,
-      "y": 397,
-      "angulo": -80,
+      "x": 219,
+      "y": 234,
+      "angulo": 30,
       "frente": false
      },
      "mao": null

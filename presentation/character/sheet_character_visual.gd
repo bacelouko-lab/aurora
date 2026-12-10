@@ -30,6 +30,10 @@ const DEBUG_CYCLES := {
 	&"head": [&"faixa", &"elmo", &"chapeu", &""],
 	&"back": [&"", &"capa", &"mochila"],
 }
+## Quadros deitados: capa e mochila somem (atravessariam o chao).
+const BACK_ITEM_HIDDEN := {
+	&"esquiva": [1, 2], &"derrubado": [0, 1, 2], &"levantar": [0], &"morte": [3, 4],
+}
 ## Pega da arma antiga (sem item na ficha): distancia do cabo a borda esquerda.
 const GRIP_FROM_LEFT := 18.0
 
@@ -207,7 +211,8 @@ func _update_attachments() -> void:
 		return
 	_update_weapon()
 	_update_attached(_head, head_item, anchor("cabeca"))
-	_update_attached(_back, back_item, anchor("costas"))
+	var lying: Array = BACK_ITEM_HIDDEN.get(_sprite.animation, [])
+	_update_attached(_back, back_item, null if _sprite.frame in lying else anchor("costas"))
 
 
 ## Troca pela versao com a arma desenhada (<anim>_<arma>) quando a ficha tem.
