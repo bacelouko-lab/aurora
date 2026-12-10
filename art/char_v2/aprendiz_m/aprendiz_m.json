@@ -2054,7 +2054,7 @@
     {
      "cabeca": {
       "x": 238,
-      "y": 87,
+      "y": 81,
       "angulo": 2
      },
      "costas": null,
@@ -2063,7 +2063,7 @@
     {
      "cabeca": {
       "x": 239,
-      "y": 109,
+      "y": 103,
       "angulo": 2
      },
      "costas": null,
@@ -2072,7 +2072,7 @@
     {
      "cabeca": {
       "x": 238,
-      "y": 89,
+      "y": 83,
       "angulo": 0
      },
      "costas": null,
@@ -2081,7 +2081,7 @@
     {
      "cabeca": {
       "x": 234,
-      "y": 89,
+      "y": 83,
       "angulo": 2
      },
      "costas": null,
@@ -2101,7 +2101,7 @@
     {
      "cabeca": {
       "x": 242,
-      "y": 141,
+      "y": 135,
       "angulo": 8
      },
      "costas": null,
@@ -2110,7 +2110,7 @@
     {
      "cabeca": {
       "x": 246,
-      "y": 138,
+      "y": 132,
       "angulo": 8
      },
      "costas": null,
@@ -2119,7 +2119,7 @@
     {
      "cabeca": {
       "x": 234,
-      "y": 128,
+      "y": 122,
       "angulo": 9
      },
      "costas": null,
@@ -2128,7 +2128,7 @@
     {
      "cabeca": {
       "x": 241,
-      "y": 125,
+      "y": 119,
       "angulo": 9
      },
      "costas": null,
@@ -2137,7 +2137,7 @@
     {
      "cabeca": {
       "x": 236,
-      "y": 135,
+      "y": 129,
       "angulo": 5
      },
      "costas": null,
@@ -2146,7 +2146,7 @@
     {
      "cabeca": {
       "x": 244,
-      "y": 134,
+      "y": 128,
       "angulo": 8
      },
      "costas": null,
@@ -2155,7 +2155,7 @@
     {
      "cabeca": {
       "x": 242,
-      "y": 135,
+      "y": 129,
       "angulo": 8
      },
      "costas": null,
@@ -2164,7 +2164,7 @@
     {
      "cabeca": {
       "x": 243,
-      "y": 132,
+      "y": 126,
       "angulo": 7
      },
      "costas": null,
@@ -2184,7 +2184,7 @@
     {
      "cabeca": {
       "x": 242,
-      "y": 169,
+      "y": 163,
       "angulo": 3
      },
      "costas": null,
@@ -2193,7 +2193,7 @@
     {
      "cabeca": {
       "x": 255,
-      "y": 113,
+      "y": 107,
       "angulo": 3
      },
      "costas": null,
@@ -2202,7 +2202,7 @@
     {
      "cabeca": {
       "x": 214,
-      "y": 154,
+      "y": 148,
       "angulo": 1
      },
      "costas": null,
@@ -2222,7 +2222,7 @@
     {
      "cabeca": {
       "x": 212,
-      "y": 171,
+      "y": 165,
       "angulo": 5
      },
      "costas": null,
@@ -2242,7 +2242,7 @@
     {
      "cabeca": {
       "x": 242,
-      "y": 137,
+      "y": 131,
       "angulo": 2
      },
      "costas": null,
@@ -2251,7 +2251,7 @@
     {
      "cabeca": {
       "x": 215,
-      "y": 97,
+      "y": 91,
       "angulo": 3
      },
      "costas": null,
@@ -2271,7 +2271,7 @@
     {
      "cabeca": {
       "x": 255,
-      "y": 125,
+      "y": 119,
       "angulo": 6
      },
      "costas": null,
@@ -2280,7 +2280,7 @@
     {
      "cabeca": {
       "x": 210,
-      "y": 136,
+      "y": 130,
       "angulo": 17
      },
      "costas": null,
@@ -2289,7 +2289,7 @@
     {
      "cabeca": {
       "x": 206,
-      "y": 141,
+      "y": 135,
       "angulo": 11
      },
      "costas": null,
@@ -2298,7 +2298,7 @@
     {
      "cabeca": {
       "x": 269,
-      "y": 134,
+      "y": 128,
       "angulo": 0
      },
      "costas": null,
@@ -2318,7 +2318,7 @@
     {
      "cabeca": {
       "x": 233,
-      "y": 128,
+      "y": 122,
       "angulo": 3
      },
      "costas": null,
@@ -2327,7 +2327,7 @@
     {
      "cabeca": {
       "x": 203,
-      "y": 143,
+      "y": 133,
       "angulo": 0
      },
      "costas": null,
@@ -2336,7 +2336,7 @@
     {
      "cabeca": {
       "x": 223,
-      "y": 139,
+      "y": 129,
       "angulo": 0
      },
      "costas": null,
@@ -2345,7 +2345,7 @@
     {
      "cabeca": {
       "x": 207,
-      "y": 123,
+      "y": 117,
       "angulo": -1
      },
      "costas": null,
@@ -2365,7 +2365,7 @@
     {
      "cabeca": {
       "x": 251,
-      "y": 172,
+      "y": 166,
       "angulo": 8
      },
      "costas": null,
@@ -2374,7 +2374,7 @@
     {
      "cabeca": {
       "x": 245,
-      "y": 142,
+      "y": 136,
       "angulo": 5
      },
      "costas": null,
@@ -2383,8 +2383,9 @@
     {
      "cabeca": {
       "x": 213,
-      "y": 119,
-      "angulo": 21
+      "y": 113,
+      "angulo": 21,
+      "esconder_item": true
      },
      "costas": null,
      "mao": null
@@ -2401,7 +2402,7 @@
     {
      "cabeca": {
       "x": 258,
-      "y": 189,
+      "y": 183,
       "angulo": 0
      },
      "costas": null,
@@ -2410,7 +2411,7 @@
     {
      "cabeca": {
       "x": 230,
-      "y": 126,
+      "y": 120,
       "angulo": 0
      },
      "costas": null,
@@ -2430,16 +2431,17 @@
     {
      "cabeca": {
       "x": 238,
-      "y": 60,
-      "angulo": 10
+      "y": 54,
+      "angulo": 10,
+      "esconder_item": true
      },
      "costas": null,
      "mao": null
     },
     {
      "cabeca": {
-      "x": 247,
-      "y": 70,
+      "x": 261,
+      "y": 82,
       "angulo": 7
      },
      "costas": null,
@@ -2447,8 +2449,8 @@
     },
     {
      "cabeca": {
-      "x": 235,
-      "y": 58,
+      "x": 253,
+      "y": 65,
       "angulo": 16
      },
      "costas": null,
@@ -2468,7 +2470,7 @@
     {
      "cabeca": {
       "x": 218,
-      "y": 170,
+      "y": 164,
       "angulo": 16
      },
      "costas": null,
@@ -2477,7 +2479,7 @@
     {
      "cabeca": {
       "x": 202,
-      "y": 169,
+      "y": 163,
       "angulo": 22
      },
      "costas": null,
@@ -2486,7 +2488,7 @@
     {
      "cabeca": {
       "x": 216,
-      "y": 193,
+      "y": 187,
       "angulo": 21
      },
      "costas": null,
@@ -2495,7 +2497,7 @@
     {
      "cabeca": {
       "x": 240,
-      "y": 181,
+      "y": 175,
       "angulo": 21
      },
      "costas": null,
@@ -2515,7 +2517,7 @@
     {
      "cabeca": {
       "x": 199,
-      "y": 130,
+      "y": 120,
       "angulo": -19
      },
      "costas": null,
@@ -2524,7 +2526,7 @@
     {
      "cabeca": {
       "x": 235,
-      "y": 165,
+      "y": 155,
       "angulo": -15
      },
      "costas": null,
@@ -2634,5 +2636,6 @@
  },
  "nota_arma_desenhada": "Animacoes *_adaga e *_espada ja trazem a arma desenhada (arma_desenhada=true, mao=null): com a adaga equipada use parado_adaga, correr_adaga, pulo_subindo_adaga, caindo_adaga, aterrissar_adaga, ataque1..3_adaga, ataque_ar_adaga, dash_adaga, dano_adaga, sem item de arma nem tira _mao. Esquiva, derrubado, levantar e morte sao iguais para todas as armas (sem arma). As animacoes sem sufixo continuam como reserva com item + tira _mao.",
  "nota_encaixe": "Cada quadro tem cabeca.angulo e costas.angulo (graus, positivo = inclinado pra frente/horario). Para itens de cabeca e costas: gire o deslocamento_do_centro pelo angulo, some ao ponto da ancora, e desenhe o item girado pelo mesmo angulo (horario). Espelhar tudo quando virado pra esquerda.",
- "nota_capa_desenhada": "Animacoes *_capa ja tem a capa desenhada: com adaga + capa equipadas, use <anim>_adaga_capa quando existir e NAO desenhe item_capa. Se nao existir, cai para <anim>_adaga + item_capa por cima."
+ "nota_capa_desenhada": "Animacoes *_capa ja tem a capa desenhada: com adaga + capa equipadas, use <anim>_adaga_capa quando existir e NAO desenhe item_capa. Se nao existir, cai para <anim>_adaga + item_capa por cima.",
+ "nota_esconder_item": "Se ancoras[k].cabeca.esconder_item for true, nao desenhe o item de cabeca nesse quadro (o braco erguido passa na frente da cabeca)."
 }

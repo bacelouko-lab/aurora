@@ -187,7 +187,8 @@ func anchor(kind: String) -> Variant:
 		return null
 	var d: Dictionary = a
 	return {"pos": (Vector2(float(d["x"]), float(d["y"])) - _pivot) * ART_SCALE,
-		"angle": float(d.get("angulo", 0.0)), "front": bool(d.get("frente", true))}
+		"angle": float(d.get("angulo", 0.0)), "front": bool(d.get("frente", true)),
+		"hide_item": bool(d.get("esconder_item", false))}
 
 
 func _process(_delta: float) -> void:
@@ -278,11 +279,12 @@ func _fallback_weapon() -> Texture2D:
 	return src.texture if src else null
 
 
-## Item de cabeca/costas: o deslocamento gira pelo angulo da ancora e o item
+## Item de cabeca/costas (some quando a ancora tem esconder_item, ex.: braco
+## erguido na frente da cabeca): o deslocamento gira pelo angulo da ancora e o item
 ## gira junto (positivo = horario, inclinado para a frente).
 func _update_attached(s: Sprite2D, item_name: StringName, at: Variant) -> void:
 	var item: Dictionary = _items.get(item_name, {})
-	s.visible = not item.is_empty() and at != null
+	s.visible = not item.is_empty() and at != null and not at["hide_item"]
 	if not s.visible:
 		return
 	s.texture = item["tex"]
