@@ -2053,7 +2053,7 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 237,
+      "x": 238,
       "y": 87,
       "angulo": 2
      },
@@ -2062,8 +2062,8 @@
     },
     {
      "cabeca": {
-      "x": 241,
-      "y": 88,
+      "x": 239,
+      "y": 109,
       "angulo": 2
      },
      "costas": null,
@@ -2071,8 +2071,8 @@
     },
     {
      "cabeca": {
-      "x": 237,
-      "y": 88,
+      "x": 238,
+      "y": 89,
       "angulo": 0
      },
      "costas": null,
@@ -2081,7 +2081,7 @@
     {
      "cabeca": {
       "x": 234,
-      "y": 88,
+      "y": 89,
       "angulo": 2
      },
      "costas": null,
@@ -2100,8 +2100,17 @@
    "ancoras": [
     {
      "cabeca": {
+      "x": 242,
+      "y": 141,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
       "x": 246,
-      "y": 120,
+      "y": 138,
       "angulo": 8
      },
      "costas": null,
@@ -2109,17 +2118,8 @@
     },
     {
      "cabeca": {
-      "x": 252,
-      "y": 115,
-      "angulo": 8
-     },
-     "costas": null,
-     "mao": null
-    },
-    {
-     "cabeca": {
-      "x": 245,
-      "y": 102,
+      "x": 234,
+      "y": 128,
       "angulo": 9
      },
      "costas": null,
@@ -2127,8 +2127,8 @@
     },
     {
      "cabeca": {
-      "x": 239,
-      "y": 121,
+      "x": 241,
+      "y": 125,
       "angulo": 9
      },
      "costas": null,
@@ -2136,8 +2136,8 @@
     },
     {
      "cabeca": {
-      "x": 235,
-      "y": 130,
+      "x": 236,
+      "y": 135,
       "angulo": 5
      },
      "costas": null,
@@ -2145,17 +2145,8 @@
     },
     {
      "cabeca": {
-      "x": 243,
-      "y": 126,
-      "angulo": 8
-     },
-     "costas": null,
-     "mao": null
-    },
-    {
-     "cabeca": {
-      "x": 245,
-      "y": 116,
+      "x": 244,
+      "y": 134,
       "angulo": 8
      },
      "costas": null,
@@ -2164,7 +2155,16 @@
     {
      "cabeca": {
       "x": 242,
-      "y": 126,
+      "y": 135,
+      "angulo": 8
+     },
+     "costas": null,
+     "mao": null
+    },
+    {
+     "cabeca": {
+      "x": 243,
+      "y": 132,
       "angulo": 7
      },
      "costas": null,
@@ -2183,8 +2183,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 240,
-      "y": 156,
+      "x": 242,
+      "y": 169,
       "angulo": 3
      },
      "costas": null,
@@ -2192,8 +2192,8 @@
     },
     {
      "cabeca": {
-      "x": 253,
-      "y": 107,
+      "x": 255,
+      "y": 113,
       "angulo": 3
      },
      "costas": null,
@@ -2201,8 +2201,8 @@
     },
     {
      "cabeca": {
-      "x": 243,
-      "y": 121,
+      "x": 214,
+      "y": 154,
       "angulo": 1
      },
      "costas": null,
@@ -2221,8 +2221,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 240,
-      "y": 146,
+      "x": 212,
+      "y": 171,
       "angulo": 5
      },
      "costas": null,
@@ -2241,8 +2241,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 239,
-      "y": 128,
+      "x": 242,
+      "y": 137,
       "angulo": 2
      },
      "costas": null,
@@ -2251,7 +2251,7 @@
     {
      "cabeca": {
       "x": 215,
-      "y": 93,
+      "y": 97,
       "angulo": 3
      },
      "costas": null,
@@ -2270,8 +2270,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 260,
-      "y": 102,
+      "x": 255,
+      "y": 125,
       "angulo": 6
      },
      "costas": null,
@@ -2279,8 +2279,8 @@
     },
     {
      "cabeca": {
-      "x": 228,
-      "y": 104,
+      "x": 210,
+      "y": 136,
       "angulo": 17
      },
      "costas": null,
@@ -2288,8 +2288,8 @@
     },
     {
      "cabeca": {
-      "x": 244,
-      "y": 109,
+      "x": 206,
+      "y": 141,
       "angulo": 11
      },
      "costas": null,
@@ -2297,8 +2297,8 @@
     },
     {
      "cabeca": {
-      "x": 280,
-      "y": 106,
+      "x": 269,
+      "y": 134,
       "angulo": 0
      },
      "costas": null,
@@ -2317,8 +2317,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 240,
-      "y": 102,
+      "x": 233,
+      "y": 128,
       "angulo": 3
      },
      "costas": null,
@@ -2326,8 +2326,8 @@
     },
     {
      "cabeca": {
-      "x": 237,
-      "y": 105,
+      "x": 203,
+      "y": 143,
       "angulo": 0
      },
      "costas": null,
@@ -2335,8 +2335,8 @@
     },
     {
      "cabeca": {
-      "x": 238,
-      "y": 103,
+      "x": 223,
+      "y": 139,
       "angulo": 0
      },
      "costas": null,
@@ -2344,8 +2344,8 @@
     },
     {
      "cabeca": {
-      "x": 211,
-      "y": 100,
+      "x": 207,
+      "y": 123,
       "angulo": -1
      },
      "costas": null,
@@ -2364,8 +2364,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 258,
-      "y": 148,
+      "x": 251,
+      "y": 172,
       "angulo": 8
      },
      "costas": null,
@@ -2373,8 +2373,8 @@
     },
     {
      "cabeca": {
-      "x": 244,
-      "y": 116,
+      "x": 245,
+      "y": 142,
       "angulo": 5
      },
      "costas": null,
@@ -2382,8 +2382,8 @@
     },
     {
      "cabeca": {
-      "x": 205,
-      "y": 62,
+      "x": 213,
+      "y": 119,
       "angulo": 21
      },
      "costas": null,
@@ -2391,17 +2391,17 @@
     },
     {
      "cabeca": {
-      "x": 195,
-      "y": 129,
-      "angulo": 20
+      "x": 278,
+      "y": 206,
+      "angulo": 55
      },
      "costas": null,
      "mao": null
     },
     {
      "cabeca": {
-      "x": 268,
-      "y": 163,
+      "x": 258,
+      "y": 189,
       "angulo": 0
      },
      "costas": null,
@@ -2410,7 +2410,7 @@
     {
      "cabeca": {
       "x": 230,
-      "y": 102,
+      "y": 126,
       "angulo": 0
      },
      "costas": null,
@@ -2429,8 +2429,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 255,
-      "y": 34,
+      "x": 238,
+      "y": 60,
       "angulo": 10
      },
      "costas": null,
@@ -2438,8 +2438,8 @@
     },
     {
      "cabeca": {
-      "x": 248,
-      "y": 49,
+      "x": 247,
+      "y": 70,
       "angulo": 7
      },
      "costas": null,
@@ -2447,8 +2447,8 @@
     },
     {
      "cabeca": {
-      "x": 248,
-      "y": 37,
+      "x": 235,
+      "y": 58,
       "angulo": 16
      },
      "costas": null,
@@ -2467,8 +2467,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 259,
-      "y": 139,
+      "x": 218,
+      "y": 170,
       "angulo": 16
      },
      "costas": null,
@@ -2476,8 +2476,8 @@
     },
     {
      "cabeca": {
-      "x": 244,
-      "y": 138,
+      "x": 202,
+      "y": 169,
       "angulo": 22
      },
      "costas": null,
@@ -2485,8 +2485,8 @@
     },
     {
      "cabeca": {
-      "x": 269,
-      "y": 163,
+      "x": 216,
+      "y": 193,
       "angulo": 21
      },
      "costas": null,
@@ -2494,8 +2494,8 @@
     },
     {
      "cabeca": {
-      "x": 290,
-      "y": 153,
+      "x": 240,
+      "y": 181,
       "angulo": 21
      },
      "costas": null,
@@ -2514,8 +2514,8 @@
    "ancoras": [
     {
      "cabeca": {
-      "x": 198,
-      "y": 105,
+      "x": 199,
+      "y": 130,
       "angulo": -19
      },
      "costas": null,
@@ -2523,8 +2523,8 @@
     },
     {
      "cabeca": {
-      "x": 256,
-      "y": 134,
+      "x": 235,
+      "y": 165,
       "angulo": -15
      },
      "costas": null,
