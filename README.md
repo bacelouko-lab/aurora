@@ -61,6 +61,15 @@ godot --headless --script res://tools/validate_data.gd
 
 As teclas usam a posição física, então funcionam igual em teclados ABNT2 e US.
 
+## Visual feito por código (experimento)
+
+Arena `scenes/dev/vector_arena.tscn`: o Aprendiz desenhado e animado só com código, sem imagem nenhuma. Abra a cena no editor e aperte **F6** (rodar a cena atual). F5 roda o jogo normal.
+
+- `presentation/procedural/`: desenho vetorial com contorno e sombra (`VectorDraw`), esqueleto de ossos (`ApprenticeRig`), poses e golpes (`ApprenticePoses`, `ApprenticeMoves`), animador que lê o `Player` (`ApprenticeAnimator`), rastro da espada, efeitos de impacto, boneco de treino e cenário em parallax.
+- Usa o mesmo `Player`, `CommandBus` e os mesmos `AttackData` do jogo: tempos de golpe, hit-stop e dano continuam em `data/`.
+- Visual do Aprendiz: modelo "Aprendiz de Fantasia em Traje Azul e Dourado" (túnica creme com painéis azul-marinho e debrum dourado, calça larga, botas altas). Prévia: `docs/art/aprendiz_azul_dourado_preview.png`, gerada com `godot --path . --script res://tools/render_apprentice_preview.gd -- saida.png`.
+- Capturas e vídeo do roteiro: `godot --rendering-driver opengl3 --script res://tools/capture_vector_arena.gd` (com `--write-movie arena.avi --fixed-fps 60` grava vídeo).
+
 ## Estado atual: M2 (núcleo de RPG)
 
 O personagem agora é o Aprendiz desenhado (Skeleton2D com as peças do Art Bible) e é salvo.
