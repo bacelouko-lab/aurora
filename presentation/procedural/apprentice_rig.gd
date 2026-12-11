@@ -11,7 +11,7 @@ const Z_BASE := 10
 const FLASH_SHADER := preload("res://presentation/procedural/shaders/flash.gdshader")
 const CLOTH_SEGMENTS := 5
 const CLOTH_SEGMENT_LENGTH := 7.0
-const BACK_TINT := Color(0.8, 0.8, 0.88)
+const BACK_TINT := Color(0.84, 0.8, 0.79)
 
 var look := ApprenticeLook.new()
 var bones: Dictionary[StringName, RigPart] = {}
