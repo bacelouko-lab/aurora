@@ -59,9 +59,12 @@ var hair_lag := Vector2.ZERO
 var show_cloth := true
 
 ## Mechas do cabelo: cada uma e [poligono, ponta arroxeada ou vazio].
-var _locks_back: Array[Array] = []
-var _locks_front: Array[Array] = []
-var _hair_cap := PackedVector2Array()
+var _hair_mass := PackedVector2Array()
+var _bangs := PackedVector2Array()
+var _strands_back: Array[PackedVector2Array] = []
+var _strands_front: Array[PackedVector2Array] = []
+var _tips_back: Array[PackedVector2Array] = []
+var _tips_front: Array[PackedVector2Array] = []
 
 
 func _init() -> void:
@@ -299,7 +302,7 @@ func paint_head(n: Node2D) -> void:
 	VectorDraw.draw_shape(n, VectorDraw.ellipse(Vector2(-5, -20), Vector2(3.2, 4.6), 12), SKIN, SKIN_SHADE, 1.6)
 	n.draw_arc(Vector2(-5, -20), 1.8, -1.2, 1.4, 6, SKIN_SHADE.darkened(0.25), 1.0, true)
 	_paint_face(n)
-	_paint_hair_front(n)
+	_paint_hair_front(n, head)
 	_paint_brows(n)
 
 
@@ -372,24 +375,37 @@ func _paint_squint(n: Node2D, c: Vector2, w: float) -> void:
 	n.draw_polyline(PackedVector2Array([c + Vector2(-w, -2.2), c + Vector2(w * 0.6, 0), c + Vector2(-w, 2.2)]), VectorDraw.OUTLINE, 1.6, true)
 
 
+## Cabelo de tras + topo: uma silhueta unica (todas as mechas fundidas),
+## com um so contorno; as mechas viram so riscos finos por dentro.
 func _paint_hair_back(n: Node2D) -> void:
-	for lock in _locks_back:
-		_paint_lock(n, lock, HAIR_BACK, 1.3)
-	VectorDraw.draw_shape(n, _lagged(_hair_cap, 1.0), HAIR, HAIR_SHADE, LINE, HAIR_LIGHT, 3.0)
+	VectorDraw.draw_shape(n, _lagged(_hair_mass, 1.0), HAIR, HAIR_SHADE, LINE, HAIR_LIGHT, 3.0)
+	_paint_hair_details(n, _strands_back, _tips_back)
 
 
-func _paint_hair_front(n: Node2D) -> void:
-	for lock in _locks_front:
-		_paint_lock(n, lock, HAIR, 1.0)
+## Franja: mesma massa de cabelo; o contorno so aparece onde ela passa por
+## cima do rosto, para nao parecer uma peruca em cima da outra.
+func _paint_hair_front(n: Node2D, head: PackedVector2Array) -> void:
+	var bangs := _lagged(_bangs, 1.0)
+	VectorDraw.draw_shape(n, bangs, HAIR, HAIR_SHADE, 0.0, HAIR_LIGHT, 3.0)
+	_paint_hair_details(n, _strands_front, _tips_front)
+	var edge := bangs + PackedVector2Array([bangs[0]])
+	var parts: Array[PackedVector2Array] = [edge]
+	for behind in Geometry2D.clip_polygons(_lagged(_hair_mass, 1.0), head):
+		if Geometry2D.is_polygon_clockwise(behind):
+			continue
+		var kept: Array[PackedVector2Array] = []
+		for part in parts:
+			kept.append_array(Geometry2D.clip_polyline_with_polygon(part, behind))
+		parts = kept
+	for part in parts:
+		n.draw_polyline(part, VectorDraw.OUTLINE, LINE, true)
 
 
-func _paint_lock(n: Node2D, lock: Array, color: Color, lag: float) -> void:
-	var shade := HAIR_SHADE if color == HAIR else HAIR_BACK.darkened(0.3)
-	var light := HAIR_LIGHT if color == HAIR else HAIR
-	VectorDraw.draw_shape(n, _lagged(lock[0], lag), color, shade, 1.6, light, 2.2)
-	var tip: PackedVector2Array = lock[1]
-	if not tip.is_empty():
-		VectorDraw.fill(n, _lagged(tip, lag), Color(HAIR_TIP, 0.75))
+func _paint_hair_details(n: Node2D, strands: Array[PackedVector2Array], tips: Array[PackedVector2Array]) -> void:
+	for tip in tips:
+		VectorDraw.fill(n, _lagged(tip, 1.0), Color(HAIR_TIP, 0.7))
+	for strand in strands:
+		n.draw_polyline(_lagged(strand, 1.0), HAIR_SHADE.darkened(0.25), 1.1, true)
 
 
 ## Pontas do cabelo seguem a mola: quanto mais longe do centro, mais atrasam.
@@ -411,34 +427,75 @@ func _lagged(pts: PackedVector2Array, amount: float) -> PackedVector2Array:
 # entre os olhos, e uma mecha solta (antena) no topo.
 
 func _build_hair() -> void:
-	_hair_cap = VectorDraw.ellipse(Vector2(0, -40), Vector2(19, 15), 20)
-	_locks_back.clear()
-	_locks_front.clear()
+	var back: Array[Array] = []
 	for l: Array in [
 			[Vector2(2, -50), Vector2(-6, -62), Vector2(-17, -60), 18.0, false],
 			[Vector2(-2, -48), Vector2(-18, -54), Vector2(-29, -44), 20.0, false],
 			[Vector2(-4, -44), Vector2(-20, -46), Vector2(-31, -34), 18.0, true],
 			[Vector2(-6, -38), Vector2(-22, -36), Vector2(-30, -23), 18.0, true],
 			[Vector2(-8, -30), Vector2(-20, -22), Vector2(-25, -10), 16.0, true],
-			[Vector2(-6, -24), Vector2(-12, -14), Vector2(-14, -3), 12.0, true]]:
-		_locks_back.append(_lock(l[0], l[1], l[2], l[3], l[4]))
-	for l: Array in [
+			[Vector2(-6, -24), Vector2(-12, -14), Vector2(-14, -3), 12.0, true],
 			[Vector2(-4, -50), Vector2(-6, -60), Vector2(-15, -61), 16.0, false],
 			[Vector2(1, -51), Vector2(5, -66), Vector2(13, -66), 6.0, false],
 			[Vector2(2, -50), Vector2(10, -60), Vector2(20, -56), 18.0, false],
 			[Vector2(6, -48), Vector2(18, -52), Vector2(28, -44), 16.0, false],
-			[Vector2(8, -44), Vector2(21, -41), Vector2(26, -31), 13.0, true],
+			[Vector2(8, -44), Vector2(21, -41), Vector2(26, -31), 13.0, true]]:
+		back.append(l)
+	var front: Array[Array] = [
+			[Vector2(-9, -46), Vector2(-18, -32), Vector2(-15, -14), 13.0, true],
 			[Vector2(-8, -40), Vector2(-11, -27), Vector2(-9, -13), 11.0, true],
 			[Vector2(-6, -46), Vector2(-7, -34), Vector2(-5, -25), 13.0, false],
 			[Vector2(-2, -48), Vector2(0, -37), Vector2(1.5, -27), 13.0, false],
 			[Vector2(3, -48), Vector2(7, -37), Vector2(8.5, -29), 12.0, false],
 			[Vector2(10, -46), Vector2(16, -37), Vector2(18.5, -27), 12.0, false],
-			[Vector2(6, -48), Vector2(12, -34), Vector2(13, -17), 11.0, false]]:
-		_locks_front.append(_lock(l[0], l[1], l[2], l[3], l[4]))
+			[Vector2(6, -48), Vector2(12, -34), Vector2(13, -17), 11.0, false]]
+	_strands_back.clear()
+	_strands_front.clear()
+	_tips_back.clear()
+	_tips_front.clear()
+	_hair_mass = _fuse(back, VectorDraw.ellipse(Vector2(0, -40), Vector2(19, 15), 20), _strands_back, _tips_back)
+	_bangs = _fuse(front, PackedVector2Array(), _strands_front, _tips_front)
+
+
+## Funde as mechas numa silhueta so e guarda o risco central de cada uma
+## (detalhe interno) e as pontas roxas.
+func _fuse(locks: Array[Array], base: PackedVector2Array, strands: Array[PackedVector2Array],
+		tips: Array[PackedVector2Array]) -> PackedVector2Array:
+	var mass := base
+	for l: Array in locks:
+		var lock := _lock(l[0], l[1], l[2], l[3], l[4])
+		mass = _merge(mass, lock[0]) if not mass.is_empty() else lock[0]
+		strands.append(lock[2])
+		var tip: PackedVector2Array = lock[1]
+		if not tip.is_empty():
+			tips.append(tip)
+	# Fecha frestas finas entre mechas vizinhas.
+	var grown := Geometry2D.offset_polygon(mass, 1.5, Geometry2D.JOIN_ROUND)
+	if grown.is_empty():
+		return mass
+	var closed := Geometry2D.offset_polygon(_largest(grown), -1.5, Geometry2D.JOIN_ROUND)
+	return _largest(closed) if not closed.is_empty() else mass
+
+
+func _merge(a: PackedVector2Array, b: PackedVector2Array) -> PackedVector2Array:
+	return _largest(Geometry2D.merge_polygons(a, b))
+
+
+func _largest(polys: Array[PackedVector2Array]) -> PackedVector2Array:
+	var best := PackedVector2Array()
+	var best_area := -1.0
+	for poly in polys:
+		var area := 0.0
+		for i in poly.size():
+			area += poly[i].cross(poly[(i + 1) % poly.size()])
+		if absf(area) > best_area:
+			best_area = absf(area)
+			best = poly
+	return best
 
 
 ## Mecha curva (bezier quadratica) que afina ate a ponta. Devolve
-## [poligono, ponta] (ponta vazia se [param purple] for falso).
+## [poligono, ponta, risco central] (ponta vazia se [param purple] for falso).
 func _lock(root: Vector2, ctrl: Vector2, tip: Vector2, width: float, purple: bool) -> Array:
 	var left := PackedVector2Array()
 	var right := PackedVector2Array()
@@ -456,7 +513,11 @@ func _lock(root: Vector2, ctrl: Vector2, tip: Vector2, width: float, purple: boo
 	if purple:
 		var cut := 6
 		tip_poly = left.slice(cut) + right.slice(0, steps + 1 - cut)
-	return [poly, tip_poly]
+	var strand := PackedVector2Array()
+	for i in range(3, steps):
+		var t := float(i) / float(steps)
+		strand.append(root.lerp(ctrl, t).lerp(ctrl.lerp(tip, t), t))
+	return [poly, tip_poly, strand]
 
 
 # --- Espada ------------------------------------------------------------------
