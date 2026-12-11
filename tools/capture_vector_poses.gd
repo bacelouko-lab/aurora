@@ -35,7 +35,7 @@ func _initialize() -> void:
 		rig.scale = Vector2(1.3, 1.3)
 		root.add_child(rig)
 		rig.call(&"apply_pose", list[i])
-		rig.call(&"step_band", 1.0 / 60.0, Vector2.ZERO)
+		rig.call(&"step_cloth", 1.0 / 60.0, Vector2.ZERO)
 
 
 func _process(_delta: float) -> bool:

@@ -67,6 +67,7 @@ Arena `scenes/dev/vector_arena.tscn`: o Aprendiz desenhado e animado só com có
 
 - `presentation/procedural/`: desenho vetorial com contorno e sombra (`VectorDraw`), esqueleto de ossos (`ApprenticeRig`), poses e golpes (`ApprenticePoses`, `ApprenticeMoves`), animador que lê o `Player` (`ApprenticeAnimator`), rastro da espada, efeitos de impacto, boneco de treino e cenário em parallax.
 - Usa o mesmo `Player`, `CommandBus` e os mesmos `AttackData` do jogo: tempos de golpe, hit-stop e dano continuam em `data/`.
+- Visual do Aprendiz: modelo "Aprendiz de Fantasia em Traje Azul e Dourado" (túnica creme com painéis azul-marinho e debrum dourado, calça larga, botas altas). Prévia: `docs/art/aprendiz_azul_dourado_preview.png`, gerada com `godot --path . --script res://tools/render_apprentice_preview.gd -- saida.png`.
 - Capturas e vídeo do roteiro: `godot --rendering-driver opengl3 --script res://tools/capture_vector_arena.gd` (com `--write-movie arena.avi --fixed-fps 60` grava vídeo).
 
 ## Estado atual: M2 (núcleo de RPG)

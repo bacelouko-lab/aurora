@@ -3,7 +3,7 @@
 ## - golpes seguem os quadros do AttackData: antecipacao, corte explosivo,
 ##   continuacao; o rastro da espada e amostrado varias vezes por quadro;
 ## - hit-stop congela a pose no impacto; dano faz tremer e piscar;
-## - cabelo e faixa tem fisica de mola; pes levantam poeira (sinais abaixo).
+## - cabelo e aba da tunica tem fisica de mola; pes levantam poeira (sinais abaixo).
 class_name ApprenticeAnimator
 extends Node2D
 
@@ -17,7 +17,7 @@ signal swing_started(attack: AttackData)
 const TRAIL_SUBSTEPS := 6
 const LOCOMOTION_RATE := 16.0
 const AIR_RATE := 12.0
-const RUN_STRIDE := 170.0
+const RUN_STRIDE := 210.0
 const GHOST_EVERY := 3
 
 var player: Player
@@ -230,7 +230,7 @@ func _update_squash(delta: float) -> void:
 	_squash = clampf(_squash, -0.35, 0.35)
 
 
-## Cabelo e faixa: a cabeca puxa as pontas com atraso (mola).
+## Cabelo e aba da tunica: a cabeca puxa as pontas com atraso (mola).
 func _update_secondary(delta: float) -> void:
 	var head := rig.bones[&"head"]
 	var now := head.global_position
@@ -242,7 +242,7 @@ func _update_secondary(delta: float) -> void:
 	_hair += _hair_v * delta
 	rig.look.hair_lag = _hair
 	var wind := Vector2(-player.velocity.x * 0.6, -absf(player.velocity.x) * 0.15)
-	rig.step_band(delta, wind)
+	rig.step_cloth(delta, wind)
 
 
 func _update_face(delta: float) -> void:
@@ -281,7 +281,7 @@ func _update_ghosts() -> void:
 	ghost.top_level = true
 	ghost.global_transform = rig.global_transform
 	ghost.apply_pose(_out.add({&"sq": _squash}))
-	ghost.look.show_band = false
+	ghost.look.show_cloth = false
 	ghost.set_flash(0.75, Color(0.45, 0.8, 1.0) if not special else Color(1.0, 0.7, 0.25))
 	ghost.modulate.a = 0.4
 	add_child(ghost)
