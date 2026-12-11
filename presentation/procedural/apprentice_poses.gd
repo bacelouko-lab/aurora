@@ -7,8 +7,8 @@ class_name ApprenticePoses
 extends RefCounted
 
 const FOOT_GROUND_Y := -6.0
-const LEG_ATTACH_F := Vector2(5, 2)
-const LEG_ATTACH_B := Vector2(-6, 2)
+## Altura real do pivo do pe quando a bota toca o chao.
+const FOOT_PIVOT_Y := -16.0
 
 
 static func guard(time: float) -> RigPose:
@@ -98,13 +98,16 @@ static func hurt(knocked: bool, t: float) -> RigPose:
 
 ## Coloca os pes nos alvos (espaco do boneco) por IK de dois ossos.
 static func plant_feet(p: RigPose, foot_f: Vector2, foot_b: Vector2) -> void:
-	_leg_ik(p, &"f", LEG_ATTACH_F, foot_f)
-	_leg_ik(p, &"b", LEG_ATTACH_B, foot_b)
+	_leg_ik(p, &"f", ApprenticeRig.LEG_ATTACH_F, foot_f)
+	_leg_ik(p, &"b", ApprenticeRig.LEG_ATTACH_B, foot_b)
 
 
-static func _leg_ik(p: RigPose, side: StringName, attach: Vector2, target: Vector2) -> void:
+## Alvos em unidades de pose (x escalado, y relativo ao chao).
+static func _leg_ik(p: RigPose, side: StringName, attach: Vector2, foot: Vector2) -> void:
+	var k := ApprenticeRig.POSE_SCALE
+	var target := Vector2(foot.x * k, FOOT_PIVOT_Y + (foot.y - FOOT_GROUND_Y) * k)
 	var hip_rot := deg_to_rad(p.v[&"rot"])
-	var hip := ApprenticeRig.HIP_REST + Vector2(p.v[&"x"], p.v[&"y"])
+	var hip := ApprenticeRig.HIP_REST + Vector2(p.v[&"x"], p.v[&"y"]) * k
 	var root := hip + attach.rotated(hip_rot)
 	var a := TwoBoneIk.solve(root, target, ApprenticeLook.THIGH, ApprenticeLook.SHIN, -1.0)
 	var thigh_local := a[0] - PI / 2.0 - hip_rot

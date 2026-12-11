@@ -31,11 +31,10 @@ func _initialize() -> void:
 	var cols := 7
 	for i in list.size():
 		var rig: Node2D = rig_script.new()
-		rig.position = Vector2(150 + (i % cols) * 260, 330 + (i / cols) * 340)
-		rig.scale = Vector2(1.3, 1.3)
+		rig.position = Vector2(130 + (i % cols) * 255, 320 + (i / cols) * 340)
+		rig.scale = Vector2(1.1, 1.1)
 		root.add_child(rig)
 		rig.call(&"apply_pose", list[i])
-		rig.call(&"step_band", 1.0 / 60.0, Vector2.ZERO)
 
 
 func _process(_delta: float) -> bool:
