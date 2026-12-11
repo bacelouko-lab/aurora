@@ -30,8 +30,8 @@ func test_planted_feet_touch_the_target() -> void:
 	p.v[&"sq"] = 0.0   # o squash escala o corpo a partir dos pes; aqui so o IK
 	rig.apply_pose(p)
 	var foot := rig.bones[&"foot_f"].get_global_transform().origin
-	assert_almost_eq(foot.x, 18.0 * ApprenticeRig.POSE_SCALE, 0.5, "pe da frente no alvo x")
-	assert_almost_eq(foot.y, ApprenticePoses.FOOT_PIVOT_Y, 0.5, "pe da frente no chao")
+	assert_almost_eq(foot.x, 18.0, 0.5, "pe da frente no alvo x")
+	assert_almost_eq(foot.y, ApprenticePoses.FOOT_GROUND_Y, 0.5, "pe da frente no chao")
 
 
 func test_every_player_attack_has_three_keys() -> void:

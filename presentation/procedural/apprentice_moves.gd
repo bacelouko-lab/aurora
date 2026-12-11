@@ -6,7 +6,7 @@
 class_name ApprenticeMoves
 extends RefCounted
 
-const F := -6.0  # ApprenticePoses.FOOT_GROUND_Y
+const F := -ApprenticeLook.ANKLE
 
 
 ## Devolve [preparo, impacto, continuacao] para o ID do ataque.
