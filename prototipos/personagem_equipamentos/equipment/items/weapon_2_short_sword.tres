@@ -9,6 +9,7 @@ id = &"item.sword_short"
 display_name = "Espada curta"
 description = "Equilibrada. Bom alcance e bom ritmo."
 slot = 0
+rarity = 1
 visual = ExtResource("2")
 visual_params = {
 "length": 88.0,

@@ -77,7 +77,11 @@ func draw_front(ci: CanvasItem, joints: RigJoints, style: Style) -> void:
 		_strands(art, LIGHTS, palette.hair_light)
 	if style != Style.UNDER_HELMET:
 		_strands(art, LOW_LIGHTS, palette.hair_light)
-		_strands(art, CREASES, palette.hair_shade.darkened(0.25))
+		var creases := CREASES
+		if style == Style.UNDER_HAT:
+			# So os vincos que ficam abaixo da aba.
+			creases = CREASES.filter(func(crease: Array) -> bool: return crease[1].y > -56.0)
+		_strands(art, creases, palette.hair_shade.darkened(0.25))
 	art.draw(ci, joints.head)
 	_draw_ear(ci, joints, style)
 

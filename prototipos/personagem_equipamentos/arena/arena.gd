@@ -28,8 +28,15 @@ func _ready() -> void:
 	add_child(hero)
 	for foe: Foe in foes:
 		foe.hero = hero
+	_fill_bag()
+	var ghosts := Afterimages.new()
+	ghosts.hero = hero
+	add_child(ghosts)
 	fx = FxLayer.new()
 	add_child(fx)
+	var wave := ChargeWave.new()
+	wave.hero = hero
+	add_child(wave)
 	var trail := BladeTrail.new()
 	trail.hero = hero
 	add_child(trail)
@@ -39,6 +46,14 @@ func _ready() -> void:
 	camera.position = _camera_target()
 	_build_screens()
 	_connect_hero()
+
+
+## Na arena de teste o heroi ja possui todos os itens.
+func _fill_bag() -> void:
+	for item: EquipmentItem in ItemDatabase.all():
+		if not hero.bag.owns(item):
+			hero.bag.add(item)
+	hero.bag.sort()
 
 
 func _build_bounds() -> void:
@@ -98,6 +113,9 @@ func _connect_hero() -> void:
 	hero.dashed.connect(func() -> void:
 		fx.speed_lines(hero.global_position, hero.visual.facing)
 		fx.dust(hero.global_position, 6, 150.0))
+	hero.skill_released.connect(_on_skill_released)
+	hero.skill_denied.connect(func(_skill: HeroSkill, reason: String) -> void:
+		fx.message(hero.global_position + Vector2(0, -170), reason, Color("f2eee8")))
 	hero.landed.connect(func(speed: float) -> void:
 		if speed > 300.0:
 			fx.dust(hero.global_position, 8, 170.0))
@@ -111,8 +129,18 @@ func _on_hit_landed(hit: HeroHit, move: AttackMove) -> void:
 	var heavy := move.id == &"heavy_slam"
 	fx.hit(hit.position, hero.visual.facing, hit, heavy)
 	fx.number(hit.position + Vector2(hero.visual.facing * 22.0, -46), hit.damage, hit.critical)
+	if hero.current_skill():
+		fx.stars(hit.position, 6, Vector2(420, 340), hero.current_skill().glow)
 	shake(move.shake)
 	hud.add_combo()
+
+
+func _on_skill_released(skill: HeroSkill) -> void:
+	if skill.hop > 0.0:
+		fx.rising_wind(hero.global_position, hero.visual.facing, skill.glow)
+	else:
+		fx.dust(hero.global_position, 10, 230.0)
+		fx.speed_lines(hero.global_position, hero.visual.facing)
 
 
 func _on_slammed(at: Vector2) -> void:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/headband_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.headband_beginner"
+display_name = "Faixa de Aprendiz"
+description = "O símbolo da classe. As pontas voam na corrida."
+slot = 1
+rarity = 1
+visual = ExtResource("2")
+icon_center = Vector2(-10, -54)
+icon_scale = 0.6
+defense = 2
+move_speed = 0.05

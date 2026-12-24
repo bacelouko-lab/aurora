@@ -57,6 +57,14 @@ func take_hit(hit: HeroHit) -> void:
 		_on_zero_health()
 
 
+## Arrastado por uma investida, sem levar outro golpe.
+func shove(speed: float) -> void:
+	if _dead > 0.0:
+		return
+	velocity.x = speed * _knockback_scale()
+	_stun = maxf(_stun, 0.3)
+
+
 func _physics_process(delta: float) -> void:
 	_flash = maxf(_flash - delta * 10.0, 0.0)
 	var mat: ShaderMaterial = material

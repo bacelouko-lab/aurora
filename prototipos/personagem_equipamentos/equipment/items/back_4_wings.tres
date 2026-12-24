@@ -9,6 +9,7 @@ id = &"item.wings_feather"
 display_name = "Asas de penas"
 description = "Abrem no ar e deixam a queda mais leve."
 slot = 2
+rarity = 2
 visual = ExtResource("2")
 icon_center = Vector2(-30, 2)
 icon_scale = 0.55

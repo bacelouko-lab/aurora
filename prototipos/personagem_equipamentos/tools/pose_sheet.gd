@@ -31,6 +31,18 @@ const SHOTS: Array[Array] = [
 	["air", 0.16, [&"item.sword_short", &"item.backpack_adventurer"]],
 	["air", 0.27, [&"item.sword_short", &"item.backpack_adventurer"]],
 	["idle", 0.0, []],
+	["idle", 0.6, [&"item.sword_wood", &"item.headband_beginner"]],
+	["idle", 0.6, [&"item.club_simple", &"item.leather_cap", &"item.cape_tattered"]],
+	["idle", 0.6, [&"item.axe_hand", &"item.hat_wizard", &"item.quiver_leather"]],
+	["idle", 0.6, [&"item.sword_crystal", &"item.cap_slime", &"item.wings_bat"]],
+	["run", 0.0, [&"item.axe_hand", &"item.headband_beginner", &"item.quiver_leather"]],
+	["run", 0.5, [&"item.sword_crystal", &"item.hat_wizard", &"item.cape_tattered"]],
+	["jump", 0.2, [&"item.club_simple", &"item.cap_slime", &"item.wings_bat"]],
+	["fall", 0.2, [&"item.sword_wood", &"item.leather_cap", &"item.quiver_leather"]],
+	["a0", 0.07, [&"item.axe_hand", &"item.headband_beginner", &"item.cape_tattered"]],
+	["a0", 0.15, [&"item.axe_hand", &"item.headband_beginner", &"item.cape_tattered"]],
+	["a1", 0.15, [&"item.club_simple", &"item.cap_slime", &"item.quiver_leather"]],
+	["a2", 0.27, [&"item.sword_crystal", &"item.hat_wizard", &"item.wings_bat"]],
 ]
 
 

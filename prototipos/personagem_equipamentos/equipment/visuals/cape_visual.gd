@@ -106,10 +106,15 @@ func paint(ci: CanvasItem, layer: StringName) -> void:
 func _cloth(art: InkArt, left: PackedVector2Array, right: PackedVector2Array, cloth: Color) -> void:
 	var last := POINTS - 1
 	var dir := (_pos[last] - _pos[last - 1]).normalized()
+	var ragged: bool = params.get("ragged", false)
 	var sheet := left.duplicate()
 	for k: int in range(1, 4):
 		var t := k / 4.0
-		sheet.append(left[last].lerp(right[last], t) + dir * (7.0 if k != 2 else 1.0))
+		var tooth := 7.0 if k != 2 else 1.0
+		if ragged:
+			tooth = 5.0 if k == 2 else -9.0
+			sheet.append(left[last].lerp(right[last], t - 0.14) + dir * (13.0 if k != 2 else 9.0))
+		sheet.append(left[last].lerp(right[last], t) + dir * tooth)
 	var back := right.duplicate()
 	back.reverse()
 	sheet.append_array(back)
@@ -123,7 +128,17 @@ func _cloth(art: InkArt, left: PackedVector2Array, right: PackedVector2Array, cl
 		art.inside(poly, _fold(left, right, 0.62, 0.70), cloth.darkened(0.28))
 		art.inside(poly, _fold(left, right, 0.10, 0.17), cloth.lightened(0.16))
 		var hem := PackedVector2Array([left[last] - dir * 5.0, right[last] - dir * 5.0, right[last] + dir * 14.0, left[last] + dir * 14.0])
-		art.inside(poly, hem, color("hem", Color("ffcf56")))
+		if ragged:
+			_patch(art, left, right, cloth)
+		else:
+			art.inside(poly, hem, color("hem", Color("ffcf56")))
+
+
+## Remendo costurado da capa rasgada.
+func _patch(art: InkArt, left: PackedVector2Array, right: PackedVector2Array, cloth: Color) -> void:
+	var corners := PackedVector2Array([left[5].lerp(right[5], 0.12), left[5].lerp(right[5], 0.4), left[6].lerp(right[6], 0.42), left[6].lerp(right[6], 0.14)])
+	if not Geometry2D.triangulate_polygon(corners).is_empty():
+		art.shape(corners, cloth.lightened(0.25), Color.TRANSPARENT, Vector2.ZERO, 1.4)
 
 
 func _fold(left: PackedVector2Array, right: PackedVector2Array, a: float, b: float) -> PackedVector2Array:

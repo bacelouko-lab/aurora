@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/cape_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.cape_tattered"
+display_name = "Capa rasgada"
+description = "Já viu muitas aventuras. Ainda protege do vento."
+slot = 2
+rarity = 0
+visual = ExtResource("2")
+visual_params = {
+"cloth": Color(0.365, 0.490, 0.271, 1),
+"hem": Color(0.788, 0.631, 0.353, 1),
+"ragged": true
+}
+icon_center = Vector2(-14, -64)
+icon_scale = 0.55
+defense = 2

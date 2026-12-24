@@ -9,6 +9,7 @@ id = &"item.hat_leather"
 display_name = "Chapéu de couro"
 description = "Chapéu de aventureiro com uma pena clara."
 slot = 1
+rarity = 1
 visual = ExtResource("2")
 hair_style = 1
 icon_center = Vector2(0, -80)

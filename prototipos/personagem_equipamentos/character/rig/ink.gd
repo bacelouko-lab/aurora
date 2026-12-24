@@ -3,7 +3,7 @@
 class_name Ink
 extends RefCounted
 
-const OUTLINE := Color("2d1712")
+const OUTLINE := Color("3b2418")
 const OUTLINE_WIDTH := 2.7
 
 static var _path_cache: Dictionary[String, PackedVector2Array] = {}

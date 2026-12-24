@@ -33,7 +33,7 @@ func _is_cutting() -> bool:
 		return false
 	var time := hero.visual.animator.attack_time()
 	var move := hero.visual.animator.attack
-	return time >= move.hit_start - 0.06 and time <= move.hit_end + 0.05
+	return move.trail and time >= move.hit_start - 0.06 and time <= move.hit_end + 0.05
 
 
 func _record() -> void:
@@ -59,7 +59,10 @@ func _draw() -> void:
 	var weapon := hero.visual.equipment.get_equipped(EquipmentItem.Slot.WEAPON)
 	var tone := weapon.trail_color if weapon else Color.WHITE
 	var core := weapon.trail_core if weapon else Color.WHITE
-	_ribbon(0.30, 1.06, Color(tone, 0.62))
+	var skill := hero.current_skill()
+	if skill:
+		tone = skill.glow
+	_ribbon(0.12 if skill else 0.30, 1.06, Color(tone, 0.62))
 	_ribbon(0.62, 1.03, Color(tone.lerp(core, 0.55), 0.85))
 	_ribbon(0.86, 1.0, Color(core, 0.98))
 

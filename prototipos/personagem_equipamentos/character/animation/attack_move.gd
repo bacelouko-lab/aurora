@@ -18,6 +18,10 @@ var shake := 3.0
 ## Area de acerto relativa ao personagem: x e multiplicado pelo alcance.
 var arc_top := -150.0
 var arc_bottom := 0.0
+## Alcance minimo, mesmo com arma curta ou sem arma.
+var min_reach := 0.0
+## Desenha o rastro da lamina?
+var trail := true
 
 
 func sample(time: float) -> DollPose:

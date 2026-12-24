@@ -15,6 +15,11 @@ func layers() -> Array[StringName]:
 	return []
 
 
+## Camadas mostradas no icone (tira as que so fazem sentido no corpo).
+func icon_layers() -> Array[StringName]:
+	return layers()
+
+
 ## Desenha a peca. A origem e o ponto de encaixe do slot.
 func paint(_ci: CanvasItem, _layer: StringName) -> void:
 	pass

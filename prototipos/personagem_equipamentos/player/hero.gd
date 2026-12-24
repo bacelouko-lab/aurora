@@ -8,6 +8,9 @@ signal slammed(at: Vector2)
 signal dashed
 signal landed(speed: float)
 signal was_hurt(amount: int)
+## No quadro em que a habilidade solta o golpe.
+signal skill_released(skill: HeroSkill)
+signal skill_denied(skill: HeroSkill, reason: String)
 
 const WALK_SPEED := 170.0
 const RUN_SPEED := 360.0
@@ -23,6 +26,8 @@ const DOUBLE_TAP := 0.26
 const COYOTE := 0.09
 const BUFFER := 0.22
 const HIT_MASK := 1 << 3
+
+@export var skills: Array[HeroSkill] = []
 
 var controls_enabled := true
 var combo_index := -1
@@ -41,13 +46,21 @@ var _air_attack_used := false
 var _already_hit: Array[Object] = []
 var _slam_done := false
 var _flash := 0.0
+var _skill: HeroSkill
+var _skill_out := false
+var _shoving := false
+var _wanted_skill: HeroSkill
+var _wanted_left := 0.0
+var _cooldowns: Dictionary[StringName, float] = {}
 
 @onready var visual: PaperDoll = $Visual
 @onready var stats: HeroStats = $Stats
+@onready var bag: HeroBag = $Bag
 
 
 func _ready() -> void:
 	HeroInput.ensure_actions()
+	bag.bind(visual.equipment)
 
 
 func is_attacking() -> bool:
@@ -55,7 +68,26 @@ func is_attacking() -> bool:
 
 
 func is_invulnerable() -> bool:
-	return _safe_left > 0.0 or _dash_left > 0.0
+	return _safe_left > 0.0 or _dash_left > 0.0 or current_skill() != null
+
+
+func is_dashing() -> bool:
+	return _dash_left > 0.0
+
+
+## A habilidade em andamento, ou null.
+func current_skill() -> HeroSkill:
+	return _skill if is_attacking() else null
+
+
+## O avanco da habilidade esta acontecendo agora?
+func is_charging() -> bool:
+	var skill := current_skill()
+	return skill != null and skill.lunge > 0.0 and visual.animator.attack.is_active(visual.animator.attack_time())
+
+
+func cooldown_left(skill: HeroSkill) -> float:
+	return _cooldowns.get(skill.id, 0.0)
 
 
 func is_frozen() -> bool:
@@ -93,6 +125,9 @@ func _tick_timers(delta: float) -> void:
 	_jump_buffer = maxf(_jump_buffer - delta, 0.0)
 	_attack_buffer = maxf(_attack_buffer - delta, 0.0)
 	_tap_time = maxf(_tap_time - delta, 0.0)
+	_wanted_left = maxf(_wanted_left - delta, 0.0)
+	for id: StringName in _cooldowns:
+		_cooldowns[id] = maxf(_cooldowns[id] - delta, 0.0)
 	_land_left = maxf(_land_left - delta, 0.0)
 	_coyote_left = COYOTE if is_on_floor() else maxf(_coyote_left - delta, 0.0)
 
@@ -109,6 +144,9 @@ func _read_buttons() -> void:
 		_jump_buffer = 0.12
 	if Input.is_action_just_pressed(&"hero_attack"):
 		_attack_buffer = BUFFER
+	for skill: HeroSkill in skills:
+		if Input.is_action_just_pressed(skill.action):
+			_ask_skill(skill)
 	for dir: int in [-1, 1]:
 		if Input.is_action_just_pressed(&"hero_left" if dir < 0 else &"hero_right"):
 			if _tap_dir == dir and _tap_time > 0.0:
@@ -122,18 +160,18 @@ func _read_buttons() -> void:
 		_try_dash(int(signf(axis)) if axis != 0.0 else int(visual.facing))
 
 
-## A troca so conversa com o EquipmentManager: nunca mexe no estado do heroi.
+## A troca so conversa com a bolsa e o equipamento: nunca mexe no estado do heroi.
 func _read_equipment_keys() -> void:
 	if not controls_enabled:
 		return
 	var weapons := ItemDatabase.by_slot(EquipmentItem.Slot.WEAPON)
 	for i: int in mini(3, weapons.size()):
 		if Input.is_action_just_pressed(&"hero_weapon_%d" % (i + 1)):
-			visual.equipment.equip(weapons[i])
+			bag.equip_item(weapons[i])
 	if Input.is_action_just_pressed(&"hero_cycle_head"):
-		visual.equipment.cycle(EquipmentItem.Slot.HEAD)
+		bag.cycle(EquipmentItem.Slot.HEAD)
 	if Input.is_action_just_pressed(&"hero_cycle_back"):
-		visual.equipment.cycle(EquipmentItem.Slot.BACK)
+		bag.cycle(EquipmentItem.Slot.BACK)
 
 
 func _update_state(delta: float, direction: float) -> void:
@@ -144,12 +182,16 @@ func _update_state(delta: float, direction: float) -> void:
 	if _dash_left > 0.0:
 		_dash_left -= delta
 		velocity = Vector2(visual.facing * DASH_SPEED * clampf(_dash_left / DASH_TIME + 0.45, 0.0, 1.0), 0.0)
-		if _attack_buffer > 0.0:
+		if _attack_buffer > 0.0 or _wanted_left > 0.0:
 			_dash_left = 0.0
 		return
+	if _wanted_left > 0.0:
+		_try_skill(direction)
 	if _attack_buffer > 0.0:
 		_try_attack(direction)
-	if is_attacking() and is_on_floor():
+	if current_skill():
+		_move_with_skill(delta)
+	elif is_attacking() and is_on_floor():
 		velocity.x = move_toward(velocity.x, 0.0, 1100.0 * delta)
 		if _target_ahead():
 			velocity.x = 0.0
@@ -177,10 +219,10 @@ func _move(delta: float, direction: float) -> void:
 
 
 func _apply_gravity(delta: float) -> void:
-	if _dash_left > 0.0:
+	if _dash_left > 0.0 or is_charging():
 		return
 	var pull := GRAVITY
-	if velocity.y < 0.0 and controls_enabled and not Input.is_action_pressed(&"hero_jump"):
+	if velocity.y < 0.0 and controls_enabled and current_skill() == null and not Input.is_action_pressed(&"hero_jump"):
 		pull *= 1.8
 	if is_attacking() and not is_on_floor():
 		pull *= 0.6
@@ -225,7 +267,55 @@ func _try_attack(direction: float) -> void:
 	velocity.x = visual.facing * maxf(move.lunge, absf(velocity.x) * 0.8)
 
 
-func _start_attack(move: AttackMove, speed: float) -> void:
+## Guarda o pedido por um instante, para encaixar no fim do golpe atual.
+func _ask_skill(skill: HeroSkill) -> void:
+	if cooldown_left(skill) > 0.0:
+		skill_denied.emit(skill, "Recarregando")
+	elif stats.energy < skill.energy_cost:
+		skill_denied.emit(skill, "Sem energia")
+	else:
+		_wanted_skill = skill
+		_wanted_left = BUFFER
+
+
+func _try_skill(direction: float) -> void:
+	if not _can_cancel() or not stats.spend_energy(_wanted_skill.energy_cost):
+		return
+	_wanted_left = 0.0
+	if direction != 0.0:
+		visual.facing = signf(direction)
+	combo_index = -1
+	_cooldowns[_wanted_skill.id] = _wanted_skill.cooldown
+	_start_attack(_wanted_skill.move(), 1.0, _wanted_skill)
+
+
+func _move_with_skill(delta: float) -> void:
+	if is_charging():
+		velocity = Vector2(visual.facing * _skill.lunge, 0.0)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, 5200.0 * delta)
+
+
+func _process_skill(move: AttackMove, time: float) -> void:
+	if time >= move.hit_start and not _skill_out:
+		_skill_out = true
+		if _skill.hop > 0.0:
+			velocity.y = -_skill.hop
+		skill_released.emit(_skill)
+	if _skill.lunge <= 0.0:
+		return
+	# Leva junto quem foi atingido; no fim, solta com o empurrao da habilidade.
+	var speed := _skill.lunge if move.is_active(time) else _skill.knockback.x
+	if move.is_active(time) or _shoving:
+		for target: Object in _already_hit:
+			target.call(&"shove", visual.facing * speed)
+	_shoving = move.is_active(time)
+
+
+func _start_attack(move: AttackMove, speed: float, skill: HeroSkill = null) -> void:
+	_skill = skill
+	_skill_out = false
+	_shoving = false
 	_attack_buffer = 0.0
 	_already_hit.clear()
 	_slam_done = false
@@ -238,6 +328,8 @@ func _process_attack() -> void:
 	var time := animator.attack_time()
 	if move.is_active(time):
 		_check_hits(move)
+	if _skill:
+		_process_skill(move, time)
 	if move.id == &"heavy_slam" and time >= 0.26 and not _slam_done:
 		_slam_done = true
 		var weapon := visual.equipment.get_equipped(EquipmentItem.Slot.WEAPON)
@@ -255,7 +347,7 @@ func _end_attack(next: DollAnimator.State) -> void:
 
 func _check_hits(move: AttackMove) -> void:
 	var weapon := visual.equipment.get_equipped(EquipmentItem.Slot.WEAPON)
-	var reach := ((weapon.reach if weapon else 24.0) + 46.0) * visual.scale.x
+	var reach := maxf(((weapon.reach if weapon else 24.0) + 46.0) * visual.scale.x, move.min_reach)
 	var box := RectangleShape2D.new()
 	box.size = Vector2(reach + 24.0, move.arc_bottom - move.arc_top)
 	var query := PhysicsShapeQueryParameters2D.new()

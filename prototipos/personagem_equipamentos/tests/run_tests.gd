@@ -28,6 +28,8 @@ func _ready() -> void:
 	await _test_swaps_do_not_disturb_animation()
 	await _test_grip_and_sockets()
 	await _test_hurt()
+	_test_bag()
+	await _test_skills()
 	await _test_inventory()
 	_test_portability()
 	print("%d verificacoes, %d falhas" % [_checks, _failures])
@@ -195,6 +197,8 @@ func _test_grip_and_sockets() -> void:
 	add_child(visual)
 	var moves := AttackLibrary.combo().duplicate()
 	moves.append(AttackLibrary.air())
+	for skill: HeroSkill in _hero.skills:
+		moves.append(skill.move())
 	for weapon: EquipmentItem in ItemDatabase.by_slot(WEAPON):
 		visual.equipment.equip(weapon)
 		for slot_item: EquipmentItem in ItemDatabase.by_slot(HEAD) + ItemDatabase.by_slot(BACK):
@@ -226,30 +230,163 @@ func _test_hurt() -> void:
 	await _frames(90)
 
 
+## Bolsa sem tela: nada some, nada duplica, 20 espacos.
+func _test_bag() -> void:
+	var bag := _hero.bag
+	_check(HeroBag.CAPACITY == 20, "a bolsa tem 20 espacos")
+	_check(ItemDatabase.all().size() == 20, "20 itens no banco")
+	_check(_owned() == 20, "todos os itens na bolsa ou no corpo: %d" % _owned())
+	for item: EquipmentItem in ItemDatabase.all():
+		bag.equip_item(item)
+		_check(_hero.visual.equipment.get_equipped(item.slot) == item and bag.find(item) < 0, "equipar tira da bolsa: %s" % item.id)
+		_check(_owned() == 20, "item perdido ou repetido com %s" % item.id)
+	for slot: EquipmentItem.Slot in EquipmentItem.Slot.values():
+		_check(bag.unequip(slot), "guardar slot %d" % slot)
+	_check(bag.is_full() and bag.count() == 20, "bolsa cheia com 20")
+	_check(not bag.add(ItemDatabase.all()[0]), "bolsa cheia recusa o 21o item")
+	var first := bag.item_at(0)
+	bag.equip_from(0)
+	_check(bag.item_at(0) == null, "espaco liberado ao equipar")
+	var other := ItemDatabase.by_slot(first.slot).filter(func(i: EquipmentItem) -> bool: return i != first)[0] as EquipmentItem
+	var at := bag.find(other)
+	bag.equip_from(at)
+	_check(bag.item_at(at) == first, "a troca devolve ao mesmo espaco")
+	bag.move(at, 0)
+	_check(bag.item_at(0) == first and bag.item_at(at) == null, "mover para espaco vazio")
+	bag.add(other)
+	_check(bag.is_full() and not bag.unequip(other.slot), "bolsa cheia nao deixa desequipar")
+	_check(_hero.visual.equipment.get_equipped(other.slot) == other, "o item continua no corpo")
+	bag._cells[bag.find(other)] = null
+	bag.sort()
+	_check(_owned() == 20, "organizar nao perde itens")
+
+
+func _owned() -> int:
+	var seen: Dictionary[StringName, bool] = {}
+	var total := 0
+	for i: int in HeroBag.CAPACITY:
+		if _hero.bag.item_at(i):
+			seen[_hero.bag.item_at(i).id] = true
+			total += 1
+	for slot: EquipmentItem.Slot in EquipmentItem.Slot.values():
+		var item := _hero.visual.equipment.get_equipped(slot)
+		if item:
+			seen[item.id] = true
+			total += 1
+	return total if total == seen.size() else -1
+
+
+func _test_skills() -> void:
+	var rising := _hero.skills[0]
+	var charge := _hero.skills[1]
+	var slime := _arena.foes[1]
+	_check(_hero.skills.size() == 2 and rising.id == &"skill.rising_slash" and charge.id == &"skill.charge", "as 2 habilidades do Aprendiz")
+	await _reset()
+	await _face(slime, 80.0)
+	var energy := _hero.stats.energy
+	await _tap(&"hero_skill_1")
+	_check(_hero.current_skill() == rising, "Corte Ascendente comeca")
+	_check(_hero.stats.energy <= energy - rising.energy_cost + 2.0, "gasta energia")
+	var top := 0.0
+	for _i: int in 60:
+		await _frames(1)
+		top = minf(top, slime.global_position.y)
+	_check(top < -120.0, "inimigo vai para o alto: %f" % top)
+	_check(slime.health < slime.max_health, "Corte Ascendente causa dano")
+	_check(_hero.cooldown_left(rising) > 0.0, "entra em recarga")
+	await _tap(&"hero_skill_1")
+	await _frames(3)
+	_check(_hero.current_skill() == null, "nao repete durante a recarga")
+	await _reset()
+	await _face(slime, 100.0)
+	var start := _hero.global_position.x
+	var foe_start := slime.global_position.x
+	await _tap(&"hero_skill_2")
+	await _frames(40)
+	_check(_hero.global_position.x > start + 110.0, "Investida avanca: %f" % (_hero.global_position.x - start))
+	_check(slime.global_position.x > foe_start + 110.0, "Investida empurra: %f" % (slime.global_position.x - foe_start))
+	await _frames(220)
+	_hero.stats.energy = 2.0
+	await _tap(&"hero_skill_2")
+	await _frames(3)
+	_check(_hero.current_skill() == null, "sem energia nao usa")
+	await _reset()
+	await _tap(&"hero_skill_1")
+	var before := _hero.visual.animator.time
+	await _tap(&"hero_cycle_head")
+	_check(_hero.current_skill() == rising and _hero.visual.animator.time > before, "troca de item no meio da habilidade")
+	await _frames(60)
+
+
+func _face(foe: Foe, gap: float) -> void:
+	_hero.global_position = Vector2(1200, 0)
+	await _frames(2)
+	foe.health = foe.max_health
+	foe.velocity = Vector2.ZERO
+	foe.global_position = Vector2(1200 + gap, 0)
+
+
 func _test_inventory() -> void:
 	await _reset()
 	await _tap(&"hero_inventory")
-	_check(_arena.inventory.visible and get_tree().paused, "inventario abre e pausa")
-	for card: Dictionary in _arena.inventory._cards:
-		var button: Button = card["button"]
-		var slot: EquipmentItem.Slot = card["slot"]
-		await _click(button)
-		_check(_hero.visual.equipment.get_equipped(slot) == card["item"], "clique em %s" % button.name)
-		_check(_arena.inventory._preview.equipment.get_equipped(slot) == card["item"], "previa de %s" % button.name)
+	var panel := _arena.inventory
+	_check(panel.visible and get_tree().paused, "inventario abre e pausa")
+	_check(panel.bag_cells.size() == 20 and panel.body_cells.size() == 3, "20 espacos na bolsa e 3 no corpo")
+	for item: EquipmentItem in ItemDatabase.all():
+		if _hero.bag.find(item) < 0:
+			continue
+		await _click(panel.bag_cells[_hero.bag.find(item)])
+		_check(_hero.visual.equipment.get_equipped(item.slot) == item, "clique equipa %s" % item.id)
+		_check(panel._preview.equipment.get_equipped(item.slot) == item, "previa de %s" % item.id)
+	for cell: BagCell in panel.body_cells:
+		await _click(cell)
+		_check(_hero.visual.equipment.get_equipped(cell.slot) == null, "clique guarda slot %d" % cell.slot)
+	var helm := ItemDatabase.get_item(&"item.helm_knight")
+	await _drag(panel.bag_cells[_hero.bag.find(helm)], panel.body_cells[WEAPON])
+	_check(_hero.visual.equipment.get_equipped(WEAPON) == null, "elmo nao entra no espaco da arma")
+	await _drag(panel.bag_cells[_hero.bag.find(helm)], panel.body_cells[HEAD])
+	_check(_hero.visual.equipment.get_equipped(HEAD) == helm, "arrastar para o corpo equipa")
+	var free := _hero.bag.find(null)
+	await _drag(panel.body_cells[HEAD], panel.bag_cells[free])
+	_check(_hero.bag.item_at(free) == helm, "arrastar do corpo guarda no espaco escolhido")
+	var a := _hero.bag.item_at(0)
+	var b := _hero.bag.item_at(7)
+	await _drag(panel.bag_cells[0], panel.bag_cells[7])
+	_check(_hero.bag.item_at(0) == b and _hero.bag.item_at(7) == a, "arrastar troca os lugares")
+	_check(_owned() == 20, "nada se perdeu na tela")
 	await _tap(&"hero_inventory")
-	_check(not _arena.inventory.visible and not get_tree().paused, "inventario fecha")
+	_check(not panel.visible and not get_tree().paused, "inventario fecha")
 
 
-## Clique de mouse de verdade no centro do cartao.
-func _click(button: Button) -> void:
-	for pressed: bool in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = pressed
-		event.position = button.get_global_rect().get_center()
+func _drag(from: Control, to: Control) -> void:
+	var start := from.get_global_rect().get_center()
+	var finish := to.get_global_rect().get_center()
+	await _mouse(start, true)
+	for i: int in 6:
+		var event := InputEventMouseMotion.new()
+		event.position = start.lerp(finish, (i + 1) / 6.0)
 		event.global_position = event.position
+		event.relative = (finish - start) / 6.0
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT
 		get_viewport().push_input(event, true)
 		await _frames(1)
+	await _mouse(finish, false)
+
+
+func _mouse(at: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.position = at
+	event.global_position = at
+	get_viewport().push_input(event, true)
+	await _frames(1)
+
+
+## Clique de mouse de verdade no centro do espaco.
+func _click(target: Control) -> void:
+	for pressed: bool in [true, false]:
+		await _mouse(target.get_global_rect().get_center(), pressed)
 
 
 ## character/ e equipment/ nao podem depender do resto do prototipo, e o

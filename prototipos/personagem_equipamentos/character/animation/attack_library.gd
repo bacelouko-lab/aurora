@@ -19,6 +19,17 @@ static func air() -> AttackMove:
 	return _air
 
 
+## Poses das habilidades; dano, custo e impulso vem de fora.
+static func skill(move_id: StringName) -> AttackMove:
+	match move_id:
+		&"rising_slash":
+			return _rising_slash()
+		&"charge":
+			return _charge()
+	push_error("Habilidade sem poses: %s" % move_id)
+	return _slash_up()
+
+
 static func _key(time: float, curve: float, values: Dictionary) -> Array:
 	return [time, DollPose.make(values), curve]
 
@@ -121,5 +132,63 @@ static func _air_slash() -> AttackMove:
 			"weapon": 128.0, "stretch": -0.02, "spin": 14.0}.merged(feet)),
 		_key(0.4, 0.7, {"hip": Vector2(1, -2), "lean": 12.0, "head": 6.0, "hand_f": Vector2(-4, 38), "hand_b": Vector2(-10, 20),
 			"weapon": 140.0, "spin": 2.0}.merged(feet)),
+	]
+	return m
+
+
+## Corte Ascendente: agacha com a arma atras e sobe girando o braco inteiro.
+static func _rising_slash() -> AttackMove:
+	var m := AttackMove.new()
+	m.id = &"rising_slash"
+	m.duration = 0.46
+	m.hit_start = 0.12
+	m.hit_end = 0.2
+	m.chain_time = 0.26
+	m.arc_top = -200.0
+	var low := {"foot_f": Vector2(-30, -12), "foot_f_rot": 18.0, "foot_b": Vector2(28, -12)}
+	var up := {"foot_f": Vector2(-16, -20), "foot_f_rot": 52.0, "foot_b": Vector2(20, -42), "foot_b_rot": 18.0}
+	m.keys = [
+		_key(0.0, 1.0, {"hip": Vector2(2, 18), "lean": 24.0, "head": 4.0, "hand_f": Vector2(-22, 30), "hand_b": Vector2(24, 12),
+			"weapon": 150.0, "stretch": -0.09}.merged(low)),
+		_key(0.09, 0.5, {"hip": Vector2(0, 21), "lean": 28.0, "head": 2.0, "hand_f": Vector2(-28, 26), "hand_b": Vector2(26, 8),
+			"weapon": 172.0, "stretch": -0.11}.merged(low)),
+		_key(0.15, 1.3, {"hip": Vector2(12, 0), "lean": 4.0, "head": -8.0, "hand_f": Vector2(40, -4), "hand_b": Vector2(-20, 24),
+			"weapon": -8.0, "stretch": 0.08, "spin": -4.0}.merged(up)),
+		_key(0.22, 0.6, {"hip": Vector2(10, -8), "lean": -10.0, "head": -13.0, "hand_f": Vector2(14, -38), "hand_b": Vector2(-28, 20),
+			"weapon": -98.0, "stretch": 0.11, "spin": -8.0}.merged(up)),
+		_key(0.33, 0.35, {"hip": Vector2(8, -8), "lean": -12.0, "head": -12.0, "hand_f": Vector2(6, -40), "hand_b": Vector2(-28, 18),
+			"weapon": -112.0, "stretch": 0.07, "spin": -7.0}.merged(up)),
+		_key(0.46, 0.7, {"hip": Vector2(4, -3), "lean": -4.0, "head": -5.0, "hand_f": Vector2(2, -36), "hand_b": Vector2(-20, 20),
+			"weapon": -120.0, "stretch": 0.02}.merged(up)),
+	]
+	return m
+
+
+## Investida: recua, trava a arma na frente e dispara rente ao chao.
+static func _charge() -> AttackMove:
+	var m := AttackMove.new()
+	m.id = &"charge"
+	m.duration = 0.54
+	m.hit_start = 0.13
+	m.hit_end = 0.3
+	m.chain_time = 0.42
+	m.arc_top = -130.0
+	m.trail = false
+	var brace := {"foot_f": Vector2(-34, -12), "foot_f_rot": 10.0, "foot_b": Vector2(20, -12)}
+	var rush := {"foot_f": Vector2(-46, -24), "foot_f_rot": 50.0, "foot_b": Vector2(36, -20), "foot_b_rot": -14.0}
+	var skid := {"foot_f": Vector2(-34, -13), "foot_f_rot": 24.0, "foot_b": Vector2(38, -12), "foot_b_rot": -8.0}
+	m.keys = [
+		_key(0.0, 1.0, {"hip": Vector2(-8, 10), "lean": -6.0, "head": 2.0, "hand_f": Vector2(-28, 14), "hand_b": Vector2(26, 2),
+			"weapon": -6.0, "stretch": -0.05}.merged(brace)),
+		_key(0.1, 0.5, {"hip": Vector2(-14, 14), "lean": -10.0, "head": 5.0, "hand_f": Vector2(-34, 10), "hand_b": Vector2(30, -2),
+			"weapon": -4.0, "stretch": -0.08}.merged(brace)),
+		_key(0.15, 1.2, {"hip": Vector2(14, 13), "lean": 34.0, "head": -10.0, "hand_f": Vector2(40, 4), "hand_b": Vector2(-28, 12),
+			"weapon": 2.0, "stretch": -0.03}.merged(rush)),
+		_key(0.3, 1.0, {"hip": Vector2(16, 14), "lean": 37.0, "head": -12.0, "hand_f": Vector2(41, 2), "hand_b": Vector2(-32, 8),
+			"weapon": 0.0, "stretch": -0.03}.merged(rush)),
+		_key(0.38, 0.4, {"hip": Vector2(4, 14), "lean": 8.0, "head": 2.0, "hand_f": Vector2(36, 12), "hand_b": Vector2(-18, 22),
+			"weapon": 14.0, "stretch": -0.07}.merged(skid)),
+		_key(0.54, 0.7, {"hip": Vector2(2, 8), "lean": 6.0, "head": 2.0, "hand_f": Vector2(24, 26), "hand_b": Vector2(-8, 26),
+			"weapon": 34.0}.merged(skid)),
 	]
 	return m

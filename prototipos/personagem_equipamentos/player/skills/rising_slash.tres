@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HeroSkill" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/hero_skill.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"skill.rising_slash"
+display_name = "Corte Ascendente"
+description = "Golpe que joga o inimigo para o alto."
+move_id = &"rising_slash"
+action = &"hero_skill_1"
+key_hint = "X"
+energy_cost = 8.0
+cooldown = 3.0
+damage = 1.4
+knockback = Vector2(60, -1000)
+hop = 470.0
+min_reach = 96.0

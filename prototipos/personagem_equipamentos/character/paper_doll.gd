@@ -43,6 +43,16 @@ func advance(delta: float, motion: RigMotion) -> void:
 	equipment.tick(delta, motion)
 
 
+## Copia a aparencia do quadro atual de outro boneco (silhuetas de rastro).
+func mirror(other: PaperDoll) -> void:
+	facing = other.facing
+	_turn = other._turn
+	_turner.scale = other._turner.scale
+	equipment.copy_from(other.equipment)
+	rig.apply_pose(other.animator.pose)
+	equipment.refresh()
+
+
 ## Base e ponta da lamina em coordenadas globais (rastro e faiscas).
 func blade_segment() -> PackedVector2Array:
 	var weapon := equipment.get_equipped(EquipmentItem.Slot.WEAPON)

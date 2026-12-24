@@ -9,6 +9,8 @@ const ACTIONS: Dictionary[StringName, Array] = {
 	&"hero_jump": [KEY_W, KEY_UP],
 	&"hero_attack": [KEY_Z, KEY_J],
 	&"hero_dash": [KEY_SHIFT],
+	&"hero_skill_1": [KEY_X, KEY_K],
+	&"hero_skill_2": [KEY_C, KEY_L],
 	&"hero_weapon_1": [KEY_1, KEY_KP_1],
 	&"hero_weapon_2": [KEY_2, KEY_KP_2],
 	&"hero_weapon_3": [KEY_3, KEY_KP_3],

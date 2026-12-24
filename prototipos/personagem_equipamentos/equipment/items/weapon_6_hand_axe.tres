@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/axe_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.axe_hand"
+display_name = "Machadinha"
+description = "Corte curto e forte. Boa contra cascos duros."
+slot = 0
+rarity = 1
+visual = ExtResource("2")
+icon_center = Vector2(28, 6)
+icon_scale = 0.72
+icon_rotation_degrees = -45.0
+attack = 18
+attack_speed = 0.9
+reach = 74.0
+trail_color = Color(0.843, 0.925, 1.000, 1)

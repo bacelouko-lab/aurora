@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/bat_wings_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.wings_bat"
+display_name = "Asas de morcego"
+description = "Pequenas e ligeiras. Seguram a queda por um instante."
+slot = 2
+rarity = 2
+visual = ExtResource("2")
+icon_center = Vector2(-28, 4)
+icon_scale = 0.78
+move_speed = 0.06
+attack = 3
+glide = 0.35

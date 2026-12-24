@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/wizard_hat_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.hat_wizard"
+display_name = "Chapéu pontudo"
+description = "Torto de propósito. A ponta balança a cada passo."
+slot = 1
+rarity = 1
+visual = ExtResource("2")
+hair_style = 1
+icon_center = Vector2(-6, -92)
+icon_scale = 0.46
+attack = 4
+defense = 2

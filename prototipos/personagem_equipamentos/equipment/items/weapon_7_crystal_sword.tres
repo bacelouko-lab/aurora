@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/crystal_sword_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.sword_crystal"
+display_name = "Espada de cristal"
+description = "Lapidada nas Minas de Cristal. Rápida e brilhante."
+slot = 0
+rarity = 2
+visual = ExtResource("2")
+icon_center = Vector2(40, 0)
+icon_scale = 0.66
+icon_rotation_degrees = -45.0
+attack = 21
+attack_speed = 1.1
+reach = 100.0
+trail_color = Color(0.498, 0.902, 1.000, 1)

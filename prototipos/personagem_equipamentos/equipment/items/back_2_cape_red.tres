@@ -9,6 +9,7 @@ id = &"item.cape_red"
 display_name = "Capa vermelha"
 description = "Abre com o vento quando você corre."
 slot = 2
+rarity = 1
 visual = ExtResource("2")
 visual_params = {
 "cloth": Color(0.847, 0.208, 0.227, 1),

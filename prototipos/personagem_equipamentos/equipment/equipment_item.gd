@@ -4,11 +4,17 @@ class_name EquipmentItem
 extends Resource
 
 enum Slot { WEAPON, HEAD, BACK }
+enum Rarity { COMMON, UNCOMMON, RARE }
+
+## Cores de raridade do Art Bible.
+const RARITY_COLORS: Array[Color] = [Color("f2f2f2"), Color("5bd45b"), Color("4a9bff")]
+const RARITY_NAMES: Array[String] = ["Comum", "Incomum", "Raro"]
 
 @export var id: StringName
 @export var display_name := ""
 @export_multiline var description := ""
 @export var slot := Slot.WEAPON
+@export var rarity := Rarity.COMMON
 
 @export_group("Visual")
 ## Script que herda de EquipmentVisual e desenha a peca.
@@ -39,6 +45,10 @@ enum Slot { WEAPON, HEAD, BACK }
 @export var trail_color := Color(0.85, 0.95, 1.0)
 @export var trail_core := Color.WHITE
 @export var element := &"none"
+
+
+func rarity_color() -> Color:
+	return RARITY_COLORS[rarity]
 
 
 func attachment() -> Transform2D:

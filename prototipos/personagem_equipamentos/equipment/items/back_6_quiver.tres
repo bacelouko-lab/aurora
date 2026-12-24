@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/quiver_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.quiver_leather"
+display_name = "Aljava de couro"
+description = "Flechas prontas para quando você virar Arqueiro."
+slot = 2
+rarity = 0
+visual = ExtResource("2")
+icon_center = Vector2(-16, 2)
+icon_scale = 0.74
+attack = 3

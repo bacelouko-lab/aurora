@@ -30,7 +30,7 @@ func _build() -> InkArt:
 		length - half * 0.7, half * 0.7, tip, half * 0.92, half])
 	art.shape(blade, steel)
 	art.inside(blade, PackedVector2Array([Vector2(0, 0), Vector2(length + 5, 0), Vector2(length + 5, 30), Vector2(0, 30)]), steel_shade)
-	art.fill(Ink.leaf(Vector2(18, -half * 0.55), Vector2(tip, -half * 0.5), 0.0, half * 0.28), Color.WHITE)
+	art.fill(Ink.leaf(Vector2(18, -half * 0.55), Vector2(tip, -half * 0.5), 0.0, half * 0.28), color("shine", Color.WHITE))
 	art.line(PackedVector2Array([Vector2(16, 0), Vector2(tip - 2, 0)]), steel_shade.darkened(0.25), 1.4)
 	_hilt(art, guard, metal)
 	return art.bake()

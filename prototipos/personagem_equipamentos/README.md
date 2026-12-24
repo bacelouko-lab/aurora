@@ -16,10 +16,30 @@ Não há nenhuma imagem, sprite sheet ou modelo 3D no personagem.
 | A/D ou setas | andar (engata a corrida sozinho) |
 | W ou seta para cima | pular (segurar pula mais alto) |
 | Z ou J | atacar; repetir faz o combo de 3 golpes; no ar, ataque aéreo |
+| X ou K | **Corte Ascendente**: joga o inimigo para o alto (8 de energia, recarga de 3 s) |
+| C ou L | **Investida**: avança empurrando o inimigo (10 de energia, recarga de 4 s) |
 | Shift ou toque duplo em A/D | dash (gasta energia) |
 | 1 / 2 / 3 | adaga / espada curta / espada de fogo |
 | 4 / 5 | alternar cabeça / costas |
-| I ou Tab | inventário (clique nos itens; Esc também fecha) |
+| I ou Tab | inventário (Esc também fecha) |
+
+## Inventário
+
+A bolsa tem 20 espaços, mais os 3 do corpo (arma, cabeça e costas). Clicar em um item
+equipa, e o que estava no corpo volta para o mesmo espaço. Clicar no corpo guarda na
+bolsa. Também dá para arrastar entre os espaços. Passar o mouse mostra a ficha com a
+diferença para o item equipado. O fundo do espaço indica a raridade: creme é comum,
+verde é incomum e azul é raro.
+
+A arena entrega os 20 itens de uma vez. Com mais de 23 itens no banco, os que não
+couberem ficam de fora. `tests/run_tests.gd` confere o total de 20: atualize ao criar itens.
+
+## Habilidades
+
+Os números ficam em `player/skills/*.tres` e as poses em `AttackLibrary.skill()`. IDs,
+dano, custo, recarga e empurrão vêm de `class_novice` no Aurora. O pulo do herói no Corte Ascendente
+e a invulnerabilidade durante as habilidades são próprios deste protótipo, e aqui as
+duas já começam liberadas (no Aurora, a Investida pede nível 3).
 
 ## Onde fica cada coisa
 
@@ -32,7 +52,7 @@ Não há nenhuma imagem, sprite sheet ou modelo 3D no personagem.
 | `equipment/items/` | **dados dos itens**, um `.tres` por item |
 | `equipment/visuals/` | desenho dos equipamentos |
 | `equipment/equipment_manager.gd` | equipar e desequipar |
-| `player/` | teclado, física, vida e combate do herói |
+| `player/` | teclado, física, vida, combate, bolsa e habilidades do herói |
 | `arena/`, `ui/` | cenário, inimigos, efeitos, HUD e inventário |
 | `docs/capturas/` | capturas, GIF e vídeo |
 
@@ -86,7 +106,7 @@ func wear() -> void:
 ```
 
 Para levar também controle e combate, copie `player/`. Os alvos ficam na camada de
-física 4 e precisam de `take_hit(hit: HeroHit)` e `hit_center() -> Vector2`.
+física 4 e precisam de `take_hit(hit: HeroHit)`, `shove(speed: float)` e `hit_center() -> Vector2`.
 Ligue o MSAA 2D (Projeto > Configurações > Rendering > Anti Aliasing), senão as
 bordas ficam serrilhadas.
 
@@ -103,4 +123,4 @@ godot --path . res://tools/bench.tscn
 - Sem som.
 - Os golpes são os mesmos para todas as armas; mudam velocidade, alcance, dano e rastro.
 - O personagem é visto sempre em 3/4 de lado e é espelhado ao virar, então a arma troca de mão visualmente.
-- O equipamento não é salvo entre partidas.
+- O equipamento e a bolsa não são salvos entre partidas.

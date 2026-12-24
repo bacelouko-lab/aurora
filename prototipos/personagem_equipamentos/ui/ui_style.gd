@@ -2,11 +2,12 @@
 class_name UiStyle
 extends RefCounted
 
-const INK := Color("2d1712")
-const PAPER := Color("fbeecf")
-const PAPER_DARK := Color("ecd6a6")
-const WOOD := Color("8a5230")
-const GOLD := Color("ffcf56")
+const INK := Color("3b2418")
+const PAPER := Color("f2eee8")
+const PAPER_DARK := Color("ddd6ca")
+const NAVY := Color("2b3990")
+const GOLD := Color("e0a84a")
+const SOFT := Color("6d6a86")
 const SLOT_NAMES: Array[String] = ["Arma", "Cabeça", "Costas"]
 
 static var _bold: Font
@@ -29,6 +30,20 @@ static func box(color: Color, border: Color = INK, width: int = 3, radius: int =
 	style.set_corner_radius_all(radius)
 	style.set_content_margin_all(10)
 	return style
+
+
+## Caixa padrao do Art Bible: creme, borda azul-marinho e cantos dourados.
+static func frame(ci: CanvasItem, rect: Rect2, fill: Color, gold: bool, width: int = 3, radius: int = 12) -> void:
+	ci.draw_style_box(box(fill, NAVY, width, radius), rect)
+	if not gold:
+		return
+	var inner := rect.grow(-width * 0.5)
+	for corner: int in 4:
+		var side := Vector2(1 if corner in [1, 2] else -1, 1 if corner >= 2 else -1)
+		var middle := inner.get_center() + side * (inner.size * 0.5 - Vector2(radius, radius))
+		var start := PI + corner * PI * 0.5
+		ci.draw_arc(middle, radius, start - 0.25, start + PI * 0.5 + 0.25, 12, NAVY, width + 4.0, true)
+		ci.draw_arc(middle, radius, start - 0.12, start + PI * 0.5 + 0.12, 12, GOLD, width + 0.5, true)
 
 
 static func label(text: String, size: int, color: Color = INK, outline: int = 0) -> Label:

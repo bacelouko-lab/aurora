@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/blade_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.sword_wood"
+display_name = "Espada de madeira"
+description = "A primeira espada de todo Aprendiz. Leve e segura para treinar."
+slot = 0
+rarity = 0
+visual = ExtResource("2")
+visual_params = {
+"length": 82.0,
+"half_width": 6.4,
+"guard": 11.0,
+"steel": Color(0.851, 0.647, 0.400, 1),
+"steel_shade": Color(0.690, 0.478, 0.263, 1),
+"shine": Color(0.941, 0.804, 0.588, 1),
+"metal": Color(0.541, 0.353, 0.204, 1),
+"grip": Color(0.369, 0.196, 0.098, 1)
+}
+icon_center = Vector2(32, 0)
+icon_scale = 0.78
+icon_rotation_degrees = -45.0
+attack = 6
+attack_speed = 1.12
+reach = 82.0
+trail_color = Color(1.000, 0.941, 0.769, 1)

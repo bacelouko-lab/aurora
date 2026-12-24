@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/club_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.club_simple"
+display_name = "Bastão simples"
+description = "Madeira maciça com faixas de couro. Lento, mas pesa no golpe."
+slot = 0
+rarity = 0
+visual = ExtResource("2")
+icon_center = Vector2(32, 0)
+icon_scale = 0.78
+icon_rotation_degrees = -45.0
+attack = 12
+attack_speed = 0.94
+reach = 84.0
+trail_color = Color(1.000, 0.914, 0.722, 1)

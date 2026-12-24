@@ -7,8 +7,9 @@
 script = ExtResource("1")
 id = &"item.cape_blue"
 display_name = "Capa azul"
-description = "A mesma capa em azul: só mudam as cores nos dados."
+description = "Azul como o céu da Aurora, com barra clara."
 slot = 2
+rarity = 1
 visual = ExtResource("2")
 visual_params = {
 "cloth": Color(0.184, 0.435, 0.816, 1),

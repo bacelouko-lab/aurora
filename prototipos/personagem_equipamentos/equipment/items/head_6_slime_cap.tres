@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/slime_cap_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.cap_slime"
+display_name = "Touca de slime"
+description = "Uma Gotinha dorminhoca. Ela jura que está confortável."
+slot = 1
+rarity = 2
+visual = ExtResource("2")
+hair_style = 1
+icon_center = Vector2(0, -86)
+icon_scale = 0.54
+defense = 6

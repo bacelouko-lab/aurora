@@ -11,6 +11,8 @@ var _combo_pop := 0.0
 var _shown_health := 1.0
 var _icons: Array[ItemIcon] = []
 var _portrait: PaperDoll
+var _skill_icons: Array[SkillIcon] = []
+var _keys := Control.new()
 
 
 func setup(p_hero: Hero) -> void:
@@ -27,6 +29,15 @@ func setup(p_hero: Hero) -> void:
 	var weapons := ItemDatabase.by_slot(EquipmentItem.Slot.WEAPON)
 	for i: int in mini(3, weapons.size()):
 		_icons[i].item = weapons[i]
+	for skill: HeroSkill in hero.skills:
+		var icon := SkillIcon.new()
+		icon.skill = skill
+		icon.size = SLOT - Vector2(8, 8)
+		add_child(icon)
+		_skill_icons.append(icon)
+	_keys.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_keys.draw.connect(_draw_keys)
+	add_child(_keys)
 	hero.visual.equipment.equipment_changed.connect(_on_equipment_changed)
 	_icons[3].item = hero.visual.equipment.get_equipped(EquipmentItem.Slot.HEAD)
 	_icons[4].item = hero.visual.equipment.get_equipped(EquipmentItem.Slot.BACK)
@@ -82,23 +93,27 @@ func _process(delta: float) -> void:
 	_shown_health = maxf(ratio, move_toward(_shown_health, ratio, delta * 0.45))
 	for i: int in 5:
 		_icons[i].position = _slot_position(i)
+	for i: int in _skill_icons.size():
+		_skill_icons[i].position = _slot_position(5 + i) + Vector2(4, 4)
+	_update_skills()
+	_keys.queue_redraw()
 	queue_redraw()
 
 
 func _slot_position(i: int) -> Vector2:
-	return Vector2(size.x * 0.5 - 2.5 * 72.0 + i * 72.0 + 5.0 + (16.0 if i > 2 else 0.0), size.y - 82.0)
+	return Vector2(size.x * 0.5 - 3.5 * 72.0 + i * 72.0 + 5.0 + (16.0 if i > 2 else 0.0) + (16.0 if i > 4 else 0.0), size.y - 82.0)
 
 
 func _draw() -> void:
 	var stats := hero.stats
-	draw_style_box(UiStyle.box(Color("bfe3ec"), UiStyle.INK, 4, 14), Rect2(20, 18, 92, 92))
+	UiStyle.frame(self, Rect2(20, 18, 92, 92), Color("bfe3ec"), true, 4, 14)
 	_bar(Rect2(122, 24, 272, 24), float(stats.health) / stats.max_health, _shown_health, Color("f0524a"), "%d / %d" % [stats.health, stats.max_health])
 	_bar(Rect2(122, 54, 222, 18), stats.energy / stats.max_energy, 0.0, Color("3f9df0"), "%d / %d" % [int(stats.energy), int(stats.max_energy)])
 	_bar(Rect2(122, 78, 222, 11), float(stats.experience) / stats.experience_needed(), 0.0, Color("ffcf56"), "")
 	_text(Vector2(122, 108), "Nível %d     EXP %d / %d" % [stats.level, stats.experience, stats.experience_needed()], 14, Color.WHITE)
 	_draw_slots()
-	_text(Vector2(24, size.y - 42), "A/D andar     W pular     Z ou J atacar", 15, Color.WHITE)
-	_text(Vector2(24, size.y - 18), "Shift ou toque duplo: dash     I ou Tab: inventário", 15, Color.WHITE)
+	_text(Vector2(24, size.y - 42), "A/D andar   W pular   Z atacar   Shift dash", 15, Color.WHITE)
+	_text(Vector2(24, size.y - 18), "X e C habilidades   I inventário", 15, Color.WHITE)
 	if combo >= 2:
 		var pop := 1.0 + _combo_pop * 0.35
 		draw_set_transform(Vector2(size.x - 170, 130), -0.08, Vector2(pop, pop))
@@ -112,16 +127,36 @@ func _draw_slots() -> void:
 	for i: int in 5:
 		var rect := Rect2(_slot_position(i), SLOT)
 		var active := i < 3 and _icons[i].item == weapon
-		draw_style_box(UiStyle.box(UiStyle.PAPER if active or i > 2 else UiStyle.PAPER_DARK.darkened(0.12),
-				UiStyle.GOLD if active else UiStyle.INK, 4 if active else 3), rect)
-		if active:
-			draw_style_box(UiStyle.box(Color.TRANSPARENT, UiStyle.INK, 2, 14), rect.grow(2.5))
+		UiStyle.frame(self, rect.grow(3.0) if active else rect, Color("fff6d8") if active else (UiStyle.PAPER if i > 2 else UiStyle.PAPER_DARK), active)
 		_text(rect.position + Vector2(-2, 10), str(i + 1), 17, Color.WHITE)
+	for i: int in _skill_icons.size():
+		var rect := Rect2(_slot_position(5 + i), SLOT)
+		UiStyle.frame(self, rect, UiStyle.PAPER, _skill_icons[i].cooldown <= 0.0)
+
+
+## Letra da tecla por cima do icone.
+func _draw_keys() -> void:
+	for i: int in _skill_icons.size():
+		var at := _slot_position(5 + i) + Vector2(-2, 10)
+		_keys.draw_string_outline(UiStyle.bold(), at, _skill_icons[i].skill.key_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 6, UiStyle.INK)
+		_keys.draw_string(UiStyle.bold(), at, _skill_icons[i].skill.key_hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color.WHITE)
+
+
+func _update_skills() -> void:
+	for icon: SkillIcon in _skill_icons:
+		var left := hero.cooldown_left(icon.skill)
+		var usable := hero.stats.energy >= icon.skill.energy_cost
+		if left <= 0.0 and icon.cooldown <= 0.0 and usable == icon.usable:
+			continue
+		icon.seconds = left
+		icon.cooldown = left / icon.skill.cooldown
+		icon.usable = usable
+		icon.queue_redraw()
 
 
 func _bar(rect: Rect2, ratio: float, ghost: float, tone: Color, text: String) -> void:
 	var radius := int(rect.size.y * 0.5)
-	draw_style_box(UiStyle.box(Color("4a2c22"), UiStyle.INK, 3, radius), rect.grow(3))
+	draw_style_box(UiStyle.box(Color("3a3f63"), UiStyle.NAVY, 3, radius), rect.grow(3))
 	for part: Array in [[ghost, Color("ffe0a0")], [ratio, tone]]:
 		var amount: float = clampf(part[0], 0.0, 1.0)
 		if amount > 0.02:
