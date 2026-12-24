@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/blade_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.dagger_simple"
+display_name = "Adaga simples"
+description = "Leve e muito rápida, mas de alcance curto."
+slot = 0
+visual = ExtResource("2")
+visual_params = {
+"length": 52.0,
+"half_width": 6.0,
+"guard": 9.0,
+"metal": Color(0.722, 0.639, 0.565, 1),
+"steel": Color(0.875, 0.902, 0.918, 1),
+"steel_shade": Color(0.604, 0.655, 0.690, 1),
+"grip": Color(0.478, 0.247, 0.133, 1)
+}
+icon_center = Vector2(18, 0)
+icon_scale = 1.05
+icon_rotation_degrees = -45.0
+attack = 8
+attack_speed = 1.28
+reach = 52.0
+trail_color = Color(0.812, 0.918, 0.961, 1)

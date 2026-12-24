@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/cape_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.cape_blue"
+display_name = "Capa azul"
+description = "A mesma capa em azul: só mudam as cores nos dados."
+slot = 2
+visual = ExtResource("2")
+visual_params = {
+"cloth": Color(0.184, 0.435, 0.816, 1),
+"hem": Color(0.910, 0.945, 0.984, 1)
+}
+icon_center = Vector2(-14, -64)
+icon_scale = 0.55
+defense = 2
+move_speed = 0.06

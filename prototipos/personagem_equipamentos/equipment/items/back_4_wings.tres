@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/wings_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.wings_feather"
+display_name = "Asas de penas"
+description = "Abrem no ar e deixam a queda mais leve."
+slot = 2
+visual = ExtResource("2")
+icon_center = Vector2(-30, 2)
+icon_scale = 0.55
+move_speed = 0.08
+glide = 0.45

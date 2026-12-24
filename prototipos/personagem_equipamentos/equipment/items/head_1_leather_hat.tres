@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/leather_hat_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.hat_leather"
+display_name = "Chapéu de couro"
+description = "Chapéu de aventureiro com uma pena clara."
+slot = 1
+visual = ExtResource("2")
+hair_style = 1
+icon_center = Vector2(0, -80)
+icon_scale = 0.55
+defense = 3
+move_speed = 0.04

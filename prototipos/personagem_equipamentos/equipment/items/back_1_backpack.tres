@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://equipment/equipment_item.gd" id="1"]
+[ext_resource type="Script" path="res://equipment/visuals/backpack_visual.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"item.backpack_adventurer"
+display_name = "Mochila de aventureiro"
+description = "Cabe tudo, até o saco de dormir."
+slot = 2
+visual = ExtResource("2")
+offset = Vector2(-7, 3)
+icon_center = Vector2(-14, 4)
+icon_scale = 0.75
+defense = 4
